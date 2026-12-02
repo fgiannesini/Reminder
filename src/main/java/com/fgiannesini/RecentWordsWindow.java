@@ -6,7 +6,7 @@ import java.util.Deque;
 import java.util.List;
 
 public class RecentWordsWindow {
-    static final int WINDOW_SIZE = 20;
+    static final int WINDOW_SIZE = 50;
     private final Deque<String> recentWords = new ArrayDeque<>();
 
     public void add(String word) {
