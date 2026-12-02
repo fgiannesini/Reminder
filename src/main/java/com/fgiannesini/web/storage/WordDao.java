@@ -21,8 +21,7 @@ public final class WordDao {
     private int smRepetitions;
     private float easeFactor;
     private int intervalDays;
-    // Nullable: rows created before the language was persisted are backfilled at startup (Dictionary.load)
-    private Boolean wordToLearnPortuguese;
+    private boolean wordToLearnPortuguese;
 
     public WordDao(
             String word,
@@ -32,7 +31,7 @@ public final class WordDao {
             int smRepetitions,
             float easeFactor,
             int intervalDays,
-            Boolean wordToLearnPortuguese
+            boolean wordToLearnPortuguese
     ) {
         this.word = word;
         this.translation = translation;
@@ -47,14 +46,6 @@ public final class WordDao {
     public WordDao() {
     }
 
-    public String getWord() {
-        return word;
-    }
-
-    public void setWordToLearnPortuguese(Boolean wordToLearnPortuguese) {
-        this.wordToLearnPortuguese = wordToLearnPortuguese;
-    }
-
     public static WordDao fromWord(Word word) {
         var sm = word.smRepetition();
         return new WordDao(word.wordToLearn(), word.translation(), word.checkedCount(),
@@ -64,7 +55,7 @@ public final class WordDao {
     public Word toWord() {
         return new Word(word, translation, checkedCount,
                 new SmRepetition(nextReview, smRepetitions, easeFactor, intervalDays),
-                wordToLearnPortuguese == null || wordToLearnPortuguese);
+                wordToLearnPortuguese);
     }
 
     @Override

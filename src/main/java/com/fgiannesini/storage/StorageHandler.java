@@ -18,9 +18,6 @@ public interface StorageHandler {
     List<Word> getNextWords(int limit, LocalDateTime localDateTime, Collection<String> excludedTranslations);
 
     void delete(List<WordKey> words);
-
-    void updateLanguages(List<WordKey> words);
-
     long getRemainingWordsCountToLearn();
 
     long getRemainingWordsCountToConfirm();

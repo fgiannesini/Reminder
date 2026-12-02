@@ -45,19 +45,6 @@ class DictionaryTest {
         Assertions.assertFalse(sitio.translationPortuguese());
     }
 
-    @Test
-    void should_backfill_language_of_words_stored_without_it() {
-        var storageHandler = new MemoryStorageHandler(
-                new Word("ou seja", "c'est à dire"),
-                new Word("c'est à dire", "ou seja")
-        ).withUnknownLanguage();
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
-
-        dictionary.load(List.of(new Word("ou seja", "c'est à dire")));
-
-        Assertions.assertEquals(List.of(new Word("ou seja", "c'est à dire"), inverse("c'est à dire", "ou seja", 0)), storageHandler.getWords());
-    }
-
     private static Word inverse(String wordToLearn, String translation, int checkedCount) {
         return new Word(wordToLearn, translation, checkedCount, SmRepetition.DEFAULT, false);
     }

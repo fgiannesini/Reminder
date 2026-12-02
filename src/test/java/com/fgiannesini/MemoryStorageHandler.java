@@ -13,7 +13,6 @@ import java.util.stream.Collectors;
 public class MemoryStorageHandler implements StorageHandler {
 
     private final List<Word> words;
-    private final Set<String> unknownLanguage = new java.util.HashSet<>();
     private Word updatedWord;
 
     public MemoryStorageHandler(Word... words) {
@@ -27,25 +26,8 @@ public class MemoryStorageHandler implements StorageHandler {
     @Override
     public List<WordKey> loadKeys() {
         return this.words.stream()
-                .map(w -> new WordKey(w.wordToLearn(), w.translation(),
-                        unknownLanguage.contains(w.wordToLearn()) ? null : w.wordToLearnPortuguese()))
+                .map(w -> new WordKey(w.wordToLearn(), w.translation()))
                 .toList();
-    }
-
-    /** Simulates rows stored before the language was persisted. */
-    public MemoryStorageHandler withUnknownLanguage() {
-        words.forEach(w -> unknownLanguage.add(w.wordToLearn()));
-        return this;
-    }
-
-    @Override
-    public void updateLanguages(List<WordKey> keys) {
-        keys.forEach(key -> {
-            unknownLanguage.remove(key.wordToLearn());
-            words.replaceAll(w -> w.wordToLearn().equals(key.wordToLearn())
-                    ? new Word(w.wordToLearn(), w.translation(), w.checkedCount(), w.smRepetition(), key.wordToLearnPortuguese())
-                    : w);
-        });
     }
 
     @Override

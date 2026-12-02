@@ -1,8 +1,6 @@
 package com.fgiannesini;
 
 import com.fgiannesini.storage.StorageHandler;
-import com.fgiannesini.storage.WordKey;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -57,19 +55,7 @@ public final class Dictionary {
         var wordsToRemove = existingKeys.stream()
                 .filter(wk -> !originalKeySet.contains(key(wk.wordToLearn(), wk.translation())))
                 .toList();
-        storageHandler.delete(wordsToRemove);
-
-        var portugueseKeySet = originalWords.stream()
-                .map(w -> key(w.wordToLearn(), w.translation()))
-                .collect(Collectors.toSet());
-        var languagesToBackfill = existingKeys.stream()
-                .filter(wk -> wk.wordToLearnPortuguese() == null)
-                .filter(wk -> originalKeySet.contains(key(wk.wordToLearn(), wk.translation())))
-                .map(wk -> new WordKey(wk.wordToLearn(), wk.translation(),
-                        portugueseKeySet.contains(key(wk.wordToLearn(), wk.translation()))))
-                .toList();
-        storageHandler.updateLanguages(languagesToBackfill);
-    }
+        storageHandler.delete(wordsToRemove);    }
 
     public Word next() {
         var now = LocalDateTime.now();
