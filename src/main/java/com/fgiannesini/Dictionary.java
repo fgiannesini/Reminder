@@ -1,11 +1,10 @@
 package com.fgiannesini;
 
 import com.fgiannesini.storage.StorageHandler;
+import com.fgiannesini.storage.WordKey;
 
 import java.time.LocalDateTime;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.NoSuchElementException;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
@@ -17,7 +16,6 @@ public final class Dictionary {
     private final RandomGenerator randomProvider;
     private final StorageHandler storageHandler;
     private final RecentWordsWindow recentWordsWindow;
-    private final Set<String> portugueseWords = new HashSet<>();
 
     public Dictionary(RandomGenerator randomProvider, StorageHandler storageHandler, RecentWordsWindow recentWordsWindow) {
         this.randomProvider = randomProvider;
@@ -34,7 +32,7 @@ public final class Dictionary {
     }
 
     private static Word buildDuplicate(Word word) {
-        return new Word(word.translation(), word.wordToLearn(), word.checkedCount(), SmRepetition.DEFAULT);
+        return word.inverse();
     }
 
     private static String key(String wordToLearn, String translation) {
@@ -42,7 +40,6 @@ public final class Dictionary {
     }
 
     public void load(List<Word> originalWords) {
-        originalWords.forEach(word -> portugueseWords.add(word.wordToLearn()));
         var existingKeys = storageHandler.loadKeys();
 
         var existingKeySet = existingKeys.stream()
@@ -61,6 +58,17 @@ public final class Dictionary {
                 .filter(wk -> !originalKeySet.contains(key(wk.wordToLearn(), wk.translation())))
                 .toList();
         storageHandler.delete(wordsToRemove);
+
+        var portugueseKeySet = originalWords.stream()
+                .map(w -> key(w.wordToLearn(), w.translation()))
+                .collect(Collectors.toSet());
+        var languagesToBackfill = existingKeys.stream()
+                .filter(wk -> wk.wordToLearnPortuguese() == null)
+                .filter(wk -> originalKeySet.contains(key(wk.wordToLearn(), wk.translation())))
+                .map(wk -> new WordKey(wk.wordToLearn(), wk.translation(),
+                        portugueseKeySet.contains(key(wk.wordToLearn(), wk.translation()))))
+                .toList();
+        storageHandler.updateLanguages(languagesToBackfill);
     }
 
     public Word next() {
@@ -79,10 +87,6 @@ public final class Dictionary {
 
     public void update(Word newWord) {
         storageHandler.update(newWord);
-    }
-
-    public boolean isPortuguese(String text) {
-        return portugueseWords.contains(text);
     }
 
     public Word find(String wordToLearn) {

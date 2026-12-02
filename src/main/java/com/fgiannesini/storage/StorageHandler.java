@@ -19,6 +19,8 @@ public interface StorageHandler {
 
     void delete(List<WordKey> words);
 
+    void updateLanguages(List<WordKey> words);
+
     long getRemainingWordsCountToLearn();
 
     long getRemainingWordsCountToConfirm();

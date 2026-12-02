@@ -23,7 +23,7 @@ public class ReminderController {
     @GetMapping("/next")
     public WordDto next() {
         var word = dictionary.next();
-        return new WordDto(word.wordToLearn(), dictionary.isPortuguese(word.wordToLearn()));
+        return new WordDto(word.wordToLearn(), word.wordToLearnPortuguese());
     }
 
     @PostMapping("/check")
@@ -34,7 +34,7 @@ public class ReminderController {
         Word newWord = wordToLearn.respond(matching, LocalDateTime.now());
         dictionary.update(newWord);
         return new TranslationResponseDto(matching, newWord.translation(), !newWord.isLearningPhase(),
-                dictionary.isPortuguese(newWord.translation()));
+                newWord.translationPortuguese());
     }
 
     @GetMapping("/remaining")

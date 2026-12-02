@@ -4,4 +4,6 @@ public interface WordKeyProjection {
     String getWord();
 
     String getTranslation();
+
+    Boolean getWordToLearnPortuguese();
 }

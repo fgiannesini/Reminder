@@ -15,29 +15,62 @@ class DictionaryTest {
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
         dictionary.load(List.of(new Word("ao inves, em vez de", "au lieu de"), new Word("ou seja", "c'est à dire")));
 
-        var expected = List.of(new Word("ao inves, em vez de", "au lieu de"), new Word("au lieu de", "ao inves, em vez de"), new Word("ou seja", "c'est à dire"), new Word("c'est à dire", "ou seja"));
+        var expected = List.of(new Word("ao inves, em vez de", "au lieu de"), inverse("au lieu de", "ao inves, em vez de", 0), new Word("ou seja", "c'est à dire"), inverse("c'est à dire", "ou seja", 0));
 
         Assertions.assertEquals(expected, storageHandler.getWords());
     }
 
     @Test
-    void should_tell_if_a_text_is_portuguese() {
-        var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(), new RecentWordsWindow());
+    void should_flag_original_words_as_portuguese_and_their_duplicates_as_not() {
+        var storageHandler = new MemoryStorageHandler();
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
         dictionary.load(List.of(new Word("ou seja", "c'est à dire")));
 
-        Assertions.assertTrue(dictionary.isPortuguese("ou seja"));
-        Assertions.assertFalse(dictionary.isPortuguese("c'est à dire"));
+        var words = storageHandler.getWords();
+        Assertions.assertTrue(words.get(0).wordToLearnPortuguese());
+        Assertions.assertFalse(words.get(0).translationPortuguese());
+        Assertions.assertFalse(words.get(1).wordToLearnPortuguese());
+        Assertions.assertTrue(words.get(1).translationPortuguese());
+    }
+
+    @Test
+    void should_not_flag_a_french_translation_as_portuguese_when_it_is_also_a_portuguese_headword() {
+        var storageHandler = new MemoryStorageHandler();
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        dictionary.load(List.of(new Word("local", "lieu"), new Word("sítio", "local")));
+
+        var sitio = storageHandler.getWords().stream()
+                .filter(w -> w.wordToLearn().equals("sítio"))
+                .findFirst().orElseThrow();
+        Assertions.assertFalse(sitio.translationPortuguese());
+    }
+
+    @Test
+    void should_backfill_language_of_words_stored_without_it() {
+        var storageHandler = new MemoryStorageHandler(
+                new Word("ou seja", "c'est à dire"),
+                new Word("c'est à dire", "ou seja")
+        ).withUnknownLanguage();
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+
+        dictionary.load(List.of(new Word("ou seja", "c'est à dire")));
+
+        Assertions.assertEquals(List.of(new Word("ou seja", "c'est à dire"), inverse("c'est à dire", "ou seja", 0)), storageHandler.getWords());
+    }
+
+    private static Word inverse(String wordToLearn, String translation, int checkedCount) {
+        return new Word(wordToLearn, translation, checkedCount, SmRepetition.DEFAULT, false);
     }
 
     @Test
     void should_synchronize_words() {
-        var storageHandler = new MemoryStorageHandler(new Word("ao inves, em vez de", "au lieu de", 1, new SmRepetition(null, 0, 2.5f, 1)), new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1)), new Word("acender", "allumer", 0, new SmRepetition(null, 1, 2.5f, 1)), new Word("allumer", "acender", 0, new SmRepetition(null, 1, 2.5f, 1)));
+        var storageHandler = new MemoryStorageHandler(new Word("ao inves, em vez de", "au lieu de", 1, new SmRepetition(null, 0, 2.5f, 1)), new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1), false), new Word("acender", "allumer", 0, new SmRepetition(null, 1, 2.5f, 1)), new Word("allumer", "acender", 0, new SmRepetition(null, 1, 2.5f, 1), false));
 
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
 
         dictionary.load(List.of(new Word("ao inves, em vez de", "au lieu de"), new Word("ou seja", "c'est à dire")));
 
-        var expected = List.of(new Word("ao inves, em vez de", "au lieu de", 1, new SmRepetition(null, 0, 2.5f, 1)), new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1)), new Word("ou seja", "c'est à dire", 0, new SmRepetition(null, 0, 2.5f, 1)), new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1)));
+        var expected = List.of(new Word("ao inves, em vez de", "au lieu de", 1, new SmRepetition(null, 0, 2.5f, 1)), new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1), false), new Word("ou seja", "c'est à dire", 0, new SmRepetition(null, 0, 2.5f, 1)), new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1), false));
         Assertions.assertEquals(expected, storageHandler.getWords());
     }
 

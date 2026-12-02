@@ -32,8 +32,8 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
 
         var actual = wordRepository.findAll().stream().map(WordDao::toWord).toList();
         var expected = List.of(
-                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1)),
-                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1)),
+                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1), false),
+                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1), false),
                 new Word("ao inves, em vez de", "au lieu de", 2, new SmRepetition(null, 0, 2.5f, 1)),
                 new Word("ou seja", "c'est à dire", 5, new SmRepetition(LocalDateTime.of(2024, 7, 3, 13, 18, 0), 1, 2.5f, 1))
         );
@@ -60,15 +60,15 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
     void should_get_confirmation_words_before_learning_words_ordered_by_checked_count() {
         storageHandler.update(new Word("ao inves, em vez de", "au lieu de", 3, new SmRepetition(LocalDateTime.of(2024, 7, 3, 13, 18, 0), 1, 2.5f, 1)));
         storageHandler.update(new Word("ou seja", "c'est à dire", 3, new SmRepetition(LocalDateTime.of(2024, 7, 2, 13, 18, 0), 1, 2.5f, 1)));
-        storageHandler.update(new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1)));
+        storageHandler.update(new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1), false));
 
         var actual = storageHandler.getNextWords(4, LocalDateTime.of(2024, 7, 11, 0, 0), List.of());
 
         var expected = List.of(
                 new Word("ou seja", "c'est à dire", 3, new SmRepetition(LocalDateTime.of(2024, 7, 2, 13, 18, 0), 1, 2.5f, 1)),
                 new Word("ao inves, em vez de", "au lieu de", 3, new SmRepetition(LocalDateTime.of(2024, 7, 3, 13, 18, 0), 1, 2.5f, 1)),
-                new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1)),
-                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1))
+                new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1), false),
+                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1), false)
         );
         Assertions.assertEquals(expected, actual);
     }
@@ -82,8 +82,8 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
         var actual = storageHandler.getNextWords(4, LocalDateTime.now(), List.of());
 
         var expected = List.of(
-                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1)),
-                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1))
+                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1), false),
+                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1), false)
         );
         Assertions.assertEquals(expected, actual);
     }
@@ -97,8 +97,8 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
         var actual = storageHandler.getNextWords(4, LocalDateTime.of(2024, 7, 9, 0, 0), List.of());
 
         var expected = List.of(
-                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1)),
-                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1))
+                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1), false),
+                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1), false)
         );
         Assertions.assertEquals(expected, actual);
     }
@@ -110,8 +110,8 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
 
         var expected = List.of(
                 new Word("ao inves, em vez de", "au lieu de", 0, new SmRepetition(null, 0, 2.5f, 1)),
-                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1)),
-                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1))
+                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1), false),
+                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1), false)
         );
         Assertions.assertEquals(expected, actual);
     }
@@ -133,8 +133,8 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
 
         var actual = wordRepository.findAll().stream().map(WordDao::toWord).toList();
         var expected = List.of(
-                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1)),
-                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1))
+                new Word("au lieu de", "ao inves, em vez de", 0, new SmRepetition(null, 0, 2.5f, 1), false),
+                new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1), false)
         );
         Assertions.assertEquals(expected, actual);
     }

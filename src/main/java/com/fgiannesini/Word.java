@@ -5,7 +5,8 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.regex.Pattern;
 
-public record Word(String wordToLearn, String translation, int checkedCount, SmRepetition smRepetition) {
+public record Word(String wordToLearn, String translation, int checkedCount, SmRepetition smRepetition,
+                   boolean wordToLearnPortuguese) {
 
     private static final int repetitionLimitToLearn = 3;
     private static final Pattern NON_LETTER = Pattern.compile("[^\\p{L}]");
@@ -13,6 +14,18 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
 
     public Word(String word, String translation) {
         this(word, translation, 0, SmRepetition.DEFAULT);
+    }
+
+    public Word(String word, String translation, int checkedCount, SmRepetition smRepetition) {
+        this(word, translation, checkedCount, smRepetition, true);
+    }
+
+    public boolean translationPortuguese() {
+        return !wordToLearnPortuguese || wordToLearn.equals(translation);
+    }
+
+    public Word inverse() {
+        return new Word(translation, wordToLearn, checkedCount, SmRepetition.DEFAULT, !wordToLearnPortuguese);
     }
 
     private static String cleanPunctuationAndSpaces(String string) {
@@ -62,7 +75,7 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
 
     public Word reset() {
         if (isLearningPhase()) {
-            return new Word(wordToLearn, translation, 0, smRepetition.reset());
+            return new Word(wordToLearn, translation, 0, smRepetition.reset(), wordToLearnPortuguese);
         }
         return this;
     }
@@ -72,11 +85,11 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
             int newCount = checkedCount + 1;
             if (newCount == repetitionLimitToLearn) {
                 return new Word(wordToLearn, translation, newCount,
-                        smRepetition.apply(quality, now));
+                        smRepetition.apply(quality, now), wordToLearnPortuguese);
             }
-            return new Word(wordToLearn, translation, newCount, smRepetition);
+            return new Word(wordToLearn, translation, newCount, smRepetition, wordToLearnPortuguese);
         }
-        return new Word(wordToLearn, translation, checkedCount, smRepetition.apply(quality, now));
+        return new Word(wordToLearn, translation, checkedCount, smRepetition.apply(quality, now), wordToLearnPortuguese);
     }
 
     public Word respond(Matching matching, LocalDateTime now) {

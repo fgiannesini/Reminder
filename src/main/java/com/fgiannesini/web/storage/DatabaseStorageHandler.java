@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 
 public class DatabaseStorageHandler implements StorageHandler {
 
@@ -21,7 +22,7 @@ public class DatabaseStorageHandler implements StorageHandler {
     @Override
     public List<WordKey> loadKeys() {
         return wordRepository.findAllProjectedBy().stream()
-                .map(p -> new WordKey(p.getWord(), p.getTranslation()))
+                .map(p -> new WordKey(p.getWord(), p.getTranslation(), p.getWordToLearnPortuguese()))
                 .toList();
     }
 
@@ -57,6 +58,15 @@ public class DatabaseStorageHandler implements StorageHandler {
     @Override
     public void delete(List<WordKey> wordsToDelete) {
         wordRepository.deleteAllById(wordsToDelete.stream().map(WordKey::wordToLearn).toList());
+    }
+
+    @Override
+    public void updateLanguages(List<WordKey> words) {
+        var languageByWord = words.stream()
+                .collect(Collectors.toMap(WordKey::wordToLearn, WordKey::wordToLearnPortuguese, (a, b) -> a));
+        var wordDaos = wordRepository.findAllById(languageByWord.keySet());
+        wordDaos.forEach(dao -> dao.setWordToLearnPortuguese(languageByWord.get(dao.getWord())));
+        wordRepository.saveAll(wordDaos);
     }
 
     @Override
