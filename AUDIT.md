@@ -6,7 +6,7 @@ Méthode : un point à la fois, validé avant de passer au suivant. Après chaqu
 ## Avancement
 
 - [x] **1. Thread-safety de `RecentWordsWindow`** — `add` / `getWordsForExclusion` synchronisés, `contains()` supprimé (inutile en prod), test de concurrence ajouté.
-- [x] **2. `Dictionary.check(...)` + transaction** — logique find → match → respond → update déplacée dans `Dictionary.check` (retourne `CheckResult`), `Dictionary.find` supprimé, `@Transactional` sur `ReminderController.check` (évite le SELECT avant UPDATE). `MemoryStorageHandler.find` implémenté.
+- [x] **2. `Dictionary.check(...)` + transaction** — logique find → match → respond → update déplacée dans `Dictionary.check` (retourne `CheckResult`), `Dictionary.find` supprimé, `@Transactional` sur `ReminderController.check` (évite le SELECT avant UPDATE; vérifié par `CheckQueryCountIntegrationTest` : 3 requêtes sans, 2 avec). `MemoryStorageHandler.find` implémenté.
 - [ ] **3. `Dictionary.load`** — remplacer les clés `String` concaténées par un `record`; activer `hibernate.jdbc.batch_size` / `order_inserts`; `delete` en masse via `@Modifying DELETE ... WHERE word IN` au lieu de `deleteAllById`.
 - [ ] **4. Nettoyage `Word` / `SmRepetition`** — `REPETITION_LIMIT_TO_LEARN`, méthodes `with*` pour éviter les `new Word(...)` dupliqués, extraire `graduate(...)`, constantes nommées SM-2 (`PASSING_QUALITY = 3`, `MAX_QUALITY = 5`, 0.08f / 0.02f), commenter `translationPortuguese()`, inliner `Dictionary.buildDuplicate`, corriger l'accolade ligne 58 de `Dictionary`.
 - [ ] **5. Requête `getTopOrderByNextReview`** — supprimer la sentinelle `List.of("")` dans `DatabaseStorageHandler.getNextWords`, gérer `NOT IN` + `translation` nullable (`nullable = false`). Index : mesurer avec `EXPLAIN` avant de toucher.
