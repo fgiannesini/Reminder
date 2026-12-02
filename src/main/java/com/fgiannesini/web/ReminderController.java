@@ -1,13 +1,10 @@
 package com.fgiannesini.web;
 
 import com.fgiannesini.Dictionary;
-import com.fgiannesini.Matching;
 import com.fgiannesini.RemainingStats;
-import com.fgiannesini.Word;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDateTime;
 
 @RestController
 @RequestMapping("/reminder/word")
@@ -26,15 +23,14 @@ public class ReminderController {
         return new WordDto(word.wordToLearn(), word.wordToLearnPortuguese());
     }
 
+    // One transaction around find + update: the entity stays managed, so save() does not re-SELECT it
+    @Transactional
     @PostMapping("/check")
     public TranslationResponseDto check(@RequestBody TranslationDto translation) {
-        Word wordToLearn = dictionary.find(translation.wordToLearn());
-        Matching matching = wordToLearn.getMatching(translation.proposedTranslation());
-
-        Word newWord = wordToLearn.respond(matching, LocalDateTime.now());
-        dictionary.update(newWord);
-        return new TranslationResponseDto(matching, newWord.translation(), !newWord.isLearningPhase(),
-                newWord.translationPortuguese());
+        var result = dictionary.check(translation.wordToLearn(), translation.proposedTranslation());
+        var word = result.word();
+        return new TranslationResponseDto(result.matching(), word.translation(), !word.isLearningPhase(),
+                word.translationPortuguese());
     }
 
     @GetMapping("/remaining")

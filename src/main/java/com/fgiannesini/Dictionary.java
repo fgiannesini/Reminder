@@ -75,8 +75,12 @@ public final class Dictionary {
         storageHandler.update(newWord);
     }
 
-    public Word find(String wordToLearn) {
-        return storageHandler.find(wordToLearn);
+    public CheckResult check(String wordToLearn, String proposedTranslation) {
+        var word = storageHandler.find(wordToLearn);
+        var matching = word.getMatching(proposedTranslation);
+        var updatedWord = word.respond(matching, LocalDateTime.now());
+        storageHandler.update(updatedWord);
+        return new CheckResult(matching, updatedWord);
     }
 
     public RemainingStats remainingStats() {

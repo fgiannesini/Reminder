@@ -110,6 +110,29 @@ class DictionaryTest {
     }
 
     @Test
+    void should_check_and_store_the_updated_word() {
+        var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre"));
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+
+        var result = dictionary.check("desligar", "eteindre");
+
+        Assertions.assertEquals(Matching.CLOSED, result.matching());
+        Assertions.assertEquals(1, result.word().checkedCount());
+        Assertions.assertEquals(result.word(), storageHandler.getUpdatedWord());
+    }
+
+    @Test
+    void should_reset_learning_when_check_does_not_match() {
+        var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre", 2, SmRepetition.DEFAULT));
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+
+        var result = dictionary.check("desligar", "autre");
+
+        Assertions.assertEquals(Matching.NOT_MATCHED, result.matching());
+        Assertions.assertEquals(0, result.word().checkedCount());
+    }
+
+    @Test
     void should_get_first_words() {
         var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(new Word("desligar", "éteindre"), new Word("acender", "allumer")), new RecentWordsWindow());
         Assertions.assertEquals(new Word("desligar", "éteindre"), dictionary.next());

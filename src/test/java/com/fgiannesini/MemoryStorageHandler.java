@@ -37,7 +37,10 @@ public class MemoryStorageHandler implements StorageHandler {
 
     @Override
     public Word find(String wordToLearn) {
-        return null;
+        return this.words.stream()
+                .filter(w -> w.wordToLearn().equals(wordToLearn))
+                .findFirst()
+                .orElseThrow();
     }
 
     @Override
