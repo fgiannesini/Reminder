@@ -15,7 +15,7 @@ class DictionaryTest {
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
         dictionary.load(List.of(new Word("ao inves, em vez de", "au lieu de"), new Word("ou seja", "c'est à dire")));
 
-        var expected = List.of(new Word("ao inves, em vez de", "au lieu de"), inverse("au lieu de", "ao inves, em vez de", 0), new Word("ou seja", "c'est à dire"), inverse("c'est à dire", "ou seja", 0));
+        var expected = List.of(new Word("ao inves, em vez de", "au lieu de"), inverse("au lieu de", "ao inves, em vez de"), new Word("ou seja", "c'est à dire"), inverse("c'est à dire", "ou seja"));
 
         Assertions.assertEquals(expected, storageHandler.getWords());
     }
@@ -45,8 +45,8 @@ class DictionaryTest {
         Assertions.assertFalse(sitio.translationPortuguese());
     }
 
-    private static Word inverse(String wordToLearn, String translation, int checkedCount) {
-        return new Word(wordToLearn, translation, checkedCount, SmRepetition.DEFAULT, false);
+    private static Word inverse(String wordToLearn, String translation) {
+        return new Word(wordToLearn, translation, 0, SmRepetition.DEFAULT, false);
     }
 
     @Test
