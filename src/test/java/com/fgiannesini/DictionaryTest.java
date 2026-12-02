@@ -21,6 +21,15 @@ class DictionaryTest {
     }
 
     @Test
+    void should_tell_if_a_text_is_portuguese() {
+        var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(), new RecentWordsWindow());
+        dictionary.load(List.of(new Word("ou seja", "c'est à dire")));
+
+        Assertions.assertTrue(dictionary.isPortuguese("ou seja"));
+        Assertions.assertFalse(dictionary.isPortuguese("c'est à dire"));
+    }
+
+    @Test
     void should_synchronize_words() {
         var storageHandler = new MemoryStorageHandler(new Word("ao inves, em vez de", "au lieu de", 1, new SmRepetition(null, 0, 2.5f, 1)), new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1)), new Word("acender", "allumer", 0, new SmRepetition(null, 1, 2.5f, 1)), new Word("allumer", "acender", 0, new SmRepetition(null, 1, 2.5f, 1)));
 

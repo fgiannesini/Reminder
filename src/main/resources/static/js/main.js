@@ -1,4 +1,5 @@
 import {createApi} from './api.js';
+import {createSpeaker} from './speech.js';
 import {applySystemTheme} from './theme.js';
 import {createView} from './view.js';
 
@@ -20,7 +21,8 @@ const loadNextWord = async () => {
     view.clearError();
     view.setNextLoading(true);
     try {
-        view.showWord(await api.fetchNextWord());
+        const {value, portuguese} = await api.fetchNextWord();
+        view.showWord(value, portuguese);
     } catch (error) {
         view.showError(error.message);
     } finally {
@@ -42,6 +44,13 @@ const submitTranslation = async () => {
         view.setInputDisabled(false);
     }
 };
+
+const speaker = createSpeaker();
+if (speaker.isSupported) {
+    view.enableSpeech();
+    view.onSpeakWord(() => speaker.speak(view.getWord()));
+    view.onSpeakTranslation(() => speaker.speak(view.getRealTranslation()));
+}
 
 view.onSubmit(submitTranslation);
 view.onNext(loadNextWord);

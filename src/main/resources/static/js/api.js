@@ -10,7 +10,7 @@ const parse = async (response) => {
 export const createApi = (fetchFn = (...args) => fetch(...args)) => ({
     fetchRemaining: async () => parse(await fetchFn(`${BASE_URL}/remaining`)),
 
-    fetchNextWord: async () => (await parse(await fetchFn(`${BASE_URL}/next`))).value,
+    fetchNextWord: async () => parse(await fetchFn(`${BASE_URL}/next`)),
 
     checkTranslation: async (wordToLearn, proposedTranslation) =>
         parse(await fetchFn(`${BASE_URL}/check`, {

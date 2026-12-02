@@ -13,6 +13,14 @@ export const createView = (doc = document) => {
         feedback: byId('result-feedback'),
         realTranslation: byId('real-translation-span'),
         learnedBadge: byId('learned-badge'),
+        speakWord: byId('speak-word-button'),
+        speakTranslation: byId('speak-translation-button'),
+    };
+
+    // Speak buttons stay hidden unless speech is enabled (see enableSpeech) and the text is Portuguese
+    let speechEnabled = false;
+    const setSpeakVisible = (button, visible) => {
+        button.hidden = !(speechEnabled && visible);
     };
 
     // A single action button is shown at a time: "Valider" while answering, "Suivant" once checked
@@ -25,9 +33,13 @@ export const createView = (doc = document) => {
         setStep(false);
         el.feedback.style.visibility = 'hidden';
         el.feedback.classList.remove(...ALL_FEEDBACK_CLASSES);
+        el.speakTranslation.hidden = true;
     };
 
     return {
+        enableSpeech: () => {
+            speechEnabled = true;
+        },
         showError: (text) => {
             el.error.style.display = 'block';
             el.error.textContent = text;
@@ -47,8 +59,10 @@ export const createView = (doc = document) => {
         },
 
         getWord: () => el.word.textContent,
-        showWord: (word) => {
+        getRealTranslation: () => el.realTranslation.textContent,
+        showWord: (word, portuguese = false) => {
             el.word.textContent = word;
+            setSpeakVisible(el.speakWord, portuguese);
             hideFeedback();
             el.input.value = '';
             el.input.focus();
@@ -68,7 +82,8 @@ export const createView = (doc = document) => {
         isNextEnabled: () => !el.next.disabled,
 
         isFeedbackVisible: () => el.feedback.style.visibility !== 'hidden',
-        showFeedback: ({matching, realTranslation, learned}) => {
+        showFeedback: ({matching, realTranslation, learned, translationPortuguese = false}) => {
+            setSpeakVisible(el.speakTranslation, translationPortuguese);
             setStep(true);
             el.feedback.style.visibility = 'visible';
             el.feedback.classList.remove(...ALL_FEEDBACK_CLASSES);
@@ -92,6 +107,8 @@ export const createView = (doc = document) => {
             });
         },
         onNext: (handler) => el.next.addEventListener('click', handler),
+        onSpeakWord: (handler) => el.speakWord.addEventListener('click', handler),
+        onSpeakTranslation: (handler) => el.speakTranslation.addEventListener('click', handler),
         onEnterOutsideInput: (handler) => doc.addEventListener('keydown', (event) => {
             if (event.key !== 'Enter' || el.input === doc.activeElement) return;
             if (handler()) event.preventDefault();

@@ -9,8 +9,13 @@ const pressEnter = () => document.dispatchEvent(new KeyboardEvent('keydown', {ke
 
 const routes = {
     '/reminder/word/remaining': () => json({countToLearn: 2, countToConfirm: 1}),
-    '/reminder/word/next': () => json({value: 'dog'}),
-    '/reminder/word/check': () => json({matching: 'MATCHED', realTranslation: 'chien', learned: true}),
+    '/reminder/word/next': () => json({value: 'dog', portuguese: false}),
+    '/reminder/word/check': () => json({
+        matching: 'MATCHED',
+        realTranslation: 'chien',
+        learned: true,
+        translationPortuguese: false
+    }),
 };
 
 const stubFetch = (overrides = {}) => {
@@ -63,6 +68,34 @@ describe('main (whole page)', () => {
         expect(byId('learned-badge').style.display).toBe('');
         expect(byId('translation-input').disabled).toBe(false);
         expect(byId('submit-button').classList.contains('loading')).toBe(false);
+    });
+
+    it('speaks the Portuguese word when the speak button is clicked', async () => {
+        const speak = vi.fn();
+        const cancel = vi.fn();
+        vi.stubGlobal('speechSynthesis', {speak, cancel});
+        vi.stubGlobal('SpeechSynthesisUtterance', class {
+            constructor(text) {
+                this.text = text;
+            }
+        });
+        stubFetch({'/reminder/word/next': () => json({value: 'cão', portuguese: true})});
+        await startApp();
+
+        expect(byId('speak-word-button').hidden).toBe(false);
+        byId('speak-word-button').click();
+
+        expect(speak).toHaveBeenCalledTimes(1);
+        expect(speak.mock.calls[0][0]).toMatchObject({text: 'cão', lang: 'pt-PT'});
+    });
+
+    it('keeps the speak buttons hidden when speech is not supported', async () => {
+        vi.stubGlobal('speechSynthesis', undefined);
+        stubFetch({'/reminder/word/next': () => json({value: 'cão', portuguese: true})});
+
+        await startApp();
+
+        expect(byId('speak-word-button').hidden).toBe(true);
     });
 
     it('moves to the next word with Enter once the feedback is visible', async () => {

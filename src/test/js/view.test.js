@@ -54,6 +54,43 @@ describe('view', () => {
         });
     });
 
+    describe('speak buttons', () => {
+        it('stay hidden until speech is enabled', () => {
+            view.showWord('cão', true);
+            expect(byId('speak-word-button').hidden).toBe(true);
+        });
+
+        it('show only for Portuguese texts once enabled', () => {
+            view.enableSpeech();
+
+            view.showWord('cão', true);
+            expect(byId('speak-word-button').hidden).toBe(false);
+
+            view.showWord('chien', false);
+            expect(byId('speak-word-button').hidden).toBe(true);
+
+            view.showFeedback({matching: 'MATCHED', realTranslation: 'cão', learned: false, translationPortuguese: true});
+            expect(byId('speak-translation-button').hidden).toBe(false);
+            expect(view.getRealTranslation()).toBe('cão');
+
+            view.showWord('chien', false);
+            expect(byId('speak-translation-button').hidden).toBe(true);
+        });
+
+        it('call their handlers on click', () => {
+            const onWord = vi.fn();
+            const onTranslation = vi.fn();
+            view.onSpeakWord(onWord);
+            view.onSpeakTranslation(onTranslation);
+
+            byId('speak-word-button').click();
+            byId('speak-translation-button').click();
+
+            expect(onWord).toHaveBeenCalledTimes(1);
+            expect(onTranslation).toHaveBeenCalledTimes(1);
+        });
+    });
+
     describe('showFeedback', () => {
         it.each([
             ['MATCHED', 'matched'],

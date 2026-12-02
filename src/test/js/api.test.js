@@ -12,10 +12,10 @@ describe('api', () => {
         expect(fetchFn).toHaveBeenCalledWith('/reminder/word/remaining');
     });
 
-    it('fetches the next word value', async () => {
-        const fetchFn = vi.fn().mockResolvedValue(ok({value: 'dog'}));
+    it('fetches the next word with its language flag', async () => {
+        const fetchFn = vi.fn().mockResolvedValue(ok({value: 'dog', portuguese: true}));
 
-        expect(await createApi(fetchFn).fetchNextWord()).toBe('dog');
+        expect(await createApi(fetchFn).fetchNextWord()).toEqual({value: 'dog', portuguese: true});
         expect(fetchFn).toHaveBeenCalledWith('/reminder/word/next');
     });
 

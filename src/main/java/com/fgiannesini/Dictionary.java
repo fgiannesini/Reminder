@@ -3,7 +3,9 @@ package com.fgiannesini;
 import com.fgiannesini.storage.StorageHandler;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.NoSuchElementException;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
@@ -15,6 +17,7 @@ public final class Dictionary {
     private final RandomGenerator randomProvider;
     private final StorageHandler storageHandler;
     private final RecentWordsWindow recentWordsWindow;
+    private final Set<String> portugueseWords = new HashSet<>();
 
     public Dictionary(RandomGenerator randomProvider, StorageHandler storageHandler, RecentWordsWindow recentWordsWindow) {
         this.randomProvider = randomProvider;
@@ -39,6 +42,7 @@ public final class Dictionary {
     }
 
     public void load(List<Word> originalWords) {
+        originalWords.forEach(word -> portugueseWords.add(word.wordToLearn()));
         var existingKeys = storageHandler.loadKeys();
 
         var existingKeySet = existingKeys.stream()
@@ -75,6 +79,10 @@ public final class Dictionary {
 
     public void update(Word newWord) {
         storageHandler.update(newWord);
+    }
+
+    public boolean isPortuguese(String text) {
+        return portugueseWords.contains(text);
     }
 
     public Word find(String wordToLearn) {

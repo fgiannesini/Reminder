@@ -25,7 +25,12 @@
              style="display: none"></article>
 
     <article class="border">
-        <h5 id="word-to-learn-span"></h5>
+        <nav>
+            <h5 class="max" id="word-to-learn-span"></h5>
+            <button aria-label="Écouter la prononciation" class="circle transparent" hidden
+                    id="speak-word-button" type="button">🔊
+            </button>
+        </nav>
     </article>
 
     <div class="field large border">
@@ -38,6 +43,9 @@
         <nav>
             <span aria-label="Résultat" class="feedback-icon" role="img"></span>
             <h5 class="max" id="real-translation-span"></h5>
+            <button aria-label="Écouter la prononciation" class="circle transparent" hidden
+                    id="speak-translation-button" type="button">🔊
+            </button>
             <span class="chip small primary no-border" id="learned-badge" style="display: none">appris !</span>
         </nav>
     </article>

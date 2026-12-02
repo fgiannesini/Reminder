@@ -37,7 +37,7 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
                 .body(new TranslationDto("ou seja", "c'est à dire"))
                 .exchange()
                 .expectStatus().isOk()
-                .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "c'est à dire", false));
+                .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "c'est à dire", false, false));
     }
 
     @Test

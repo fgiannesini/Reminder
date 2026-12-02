@@ -1,4 +1,4 @@
 package com.fgiannesini.web;
 
-public record WordDto(String value) {
+public record WordDto(String value, boolean portuguese) {
 }
