@@ -1,0 +1,19 @@
+# Suivi de l'audit clarté & performances
+
+Détail complet des constats : `C:\Users\john7\.claude\plans\je-voudrai-un-audit-glittery-petal.md`
+Méthode : un point à la fois, validé avant de passer au suivant. Après chaque point : `./gradlew test` (+ `npm test` pour le front).
+
+## Avancement
+
+- [x] **1. Thread-safety de `RecentWordsWindow`** — `add` / `getWordsForExclusion` synchronisés, `contains()` supprimé (inutile en prod), test de concurrence ajouté.
+- [x] **2. `Dictionary.check(...)` + transaction** — logique find → match → respond → update déplacée dans `Dictionary.check` (retourne `CheckResult`), `Dictionary.find` supprimé, `@Transactional` sur `ReminderController.check` (évite le SELECT avant UPDATE). `MemoryStorageHandler.find` implémenté.
+- [ ] **3. `Dictionary.load`** — remplacer les clés `String` concaténées par un `record`; activer `hibernate.jdbc.batch_size` / `order_inserts`; `delete` en masse via `@Modifying DELETE ... WHERE word IN` au lieu de `deleteAllById`.
+- [ ] **4. Nettoyage `Word` / `SmRepetition`** — `REPETITION_LIMIT_TO_LEARN`, méthodes `with*` pour éviter les `new Word(...)` dupliqués, extraire `graduate(...)`, constantes nommées SM-2 (`PASSING_QUALITY = 3`, `MAX_QUALITY = 5`, 0.08f / 0.02f), commenter `translationPortuguese()`, inliner `Dictionary.buildDuplicate`, corriger l'accolade ligne 58 de `Dictionary`.
+- [ ] **5. Requête `getTopOrderByNextReview`** — supprimer la sentinelle `List.of("")` dans `DatabaseStorageHandler.getNextWords`, gérer `NOT IN` + `translation` nullable (`nullable = false`). Index : mesurer avec `EXPLAIN` avant de toucher.
+- [ ] **6. Chargement du CSV** — `SpringMain.originalDictionary` : `ClassPathResource` + échec explicite si absent (au lieu de `getResourceAsStream` → `null`); remplacer le `peek(CsvOriginalWord::check)` dans `OriginalDictionary.load`.
+- [ ] **7. Frontend** — déclarer `speaker` avant `loadNextWord` dans `main.js`; rafraîchir les compteurs (`loadRemaining`) après un `/check`.
+- [ ] **8. Divers / doc** — `Matching.from` plus concis; `getRemainingWordsCountToConfirm` : `1` en dur + nom de méthode illisible (`@Query`); mettre à jour `CLAUDE.md` (taille de `RecentWordsWindow` : 50 dans le code, 10 dans la doc; `Dictionary.check`).
+
+## Notes
+- Points écartés (rien à faire) : requête de repli dans `/next`, coût de `Word.getMatching`, reflow dans `view.js`.
+- Index `(smRepetitions, nextReview)` : à réévaluer seulement si le dictionnaire grossit fortement.
