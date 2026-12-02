@@ -23,6 +23,7 @@ const loadNextWord = async () => {
     try {
         const {value, portuguese} = await api.fetchNextWord();
         view.showWord(value, portuguese);
+        if (portuguese) speaker.speak(value);
     } catch (error) {
         view.showError(error.message);
     } finally {
@@ -36,7 +37,9 @@ const submitTranslation = async () => {
     const proposedTranslation = view.getProposedTranslation();
     view.setInputDisabled(true);
     try {
-        view.showFeedback(await api.checkTranslation(view.getWord(), proposedTranslation));
+        const result = await api.checkTranslation(view.getWord(), proposedTranslation);
+        view.showFeedback(result);
+        if (result.translationPortuguese) speaker.speak(result.realTranslation);
     } catch (error) {
         view.showError(error.message);
     } finally {

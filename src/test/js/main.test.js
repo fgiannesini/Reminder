@@ -70,20 +70,54 @@ describe('main (whole page)', () => {
         expect(byId('submit-button').classList.contains('loading')).toBe(false);
     });
 
-    it('speaks the Portuguese word when the speak button is clicked', async () => {
+    const stubSpeech = () => {
         const speak = vi.fn();
-        const cancel = vi.fn();
-        vi.stubGlobal('speechSynthesis', {speak, cancel});
+        vi.stubGlobal('speechSynthesis', {speak, cancel: vi.fn()});
         vi.stubGlobal('SpeechSynthesisUtterance', class {
             constructor(text) {
                 this.text = text;
             }
         });
+        return speak;
+    };
+
+    it('speaks a Portuguese word automatically and again on button click', async () => {
+        const speak = stubSpeech();
         stubFetch({'/reminder/word/next': () => json({value: 'cão', portuguese: true})});
         await startApp();
 
+        expect(speak).toHaveBeenCalledTimes(1);
+        expect(speak.mock.calls[0][0]).toMatchObject({text: 'cão', lang: 'pt-PT'});
+
         expect(byId('speak-word-button').hidden).toBe(false);
         byId('speak-word-button').click();
+
+        expect(speak).toHaveBeenCalledTimes(2);
+    });
+
+    it('does not speak a French word automatically', async () => {
+        const speak = stubSpeech();
+        stubFetch();
+
+        await startApp();
+
+        expect(speak).not.toHaveBeenCalled();
+    });
+
+    it('speaks a Portuguese correction automatically after checking', async () => {
+        const speak = stubSpeech();
+        stubFetch({
+            '/reminder/word/check': () => json({
+                matching: 'MATCHED',
+                realTranslation: 'cão',
+                learned: false,
+                translationPortuguese: true
+            }),
+        });
+        await startApp();
+
+        byId('submit-button').click();
+        await flush();
 
         expect(speak).toHaveBeenCalledTimes(1);
         expect(speak.mock.calls[0][0]).toMatchObject({text: 'cão', lang: 'pt-PT'});
