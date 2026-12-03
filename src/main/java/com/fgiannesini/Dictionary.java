@@ -27,12 +27,8 @@ public final class Dictionary {
         return words.stream()
                 .flatMap(word -> word.wordToLearn().equals(word.translation())
                         ? Stream.of(word)
-                        : Stream.of(word, buildDuplicate(word)))
+                        : Stream.of(word, word.inverse()))
                 .toList();
-    }
-
-    private static Word buildDuplicate(Word word) {
-        return word.inverse();
     }
 
     public void load(List<Word> originalWords) {

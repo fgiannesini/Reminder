@@ -3,8 +3,8 @@ package com.fgiannesini;
 import java.util.List;
 
 public enum Matching {
-    MATCHED(5),
-    CLOSED(3),
+    MATCHED(SmRepetition.MAX_QUALITY),
+    CLOSED(SmRepetition.PASSING_QUALITY),
     NOT_MATCHED(0);
 
     private final int quality;

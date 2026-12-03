@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 public record Word(String wordToLearn, String translation, int checkedCount, SmRepetition smRepetition,
                    boolean wordToLearnPortuguese) {
 
-    private static final int repetitionLimitToLearn = 3;
+    private static final int REPETITION_LIMIT_TO_LEARN = 3;
     private static final Pattern NON_LETTER = Pattern.compile("[^\\p{L}]");
     private static final Pattern ACCENT_MARK = Pattern.compile("\\p{M}");
 
@@ -20,6 +20,7 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
         this(word, translation, checkedCount, smRepetition, true);
     }
 
+    // One side of a pair is Portuguese, except for words spelled the same in both languages
     public boolean translationPortuguese() {
         return !wordToLearnPortuguese || wordToLearn.equals(translation);
     }
@@ -62,7 +63,7 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
     }
 
     public boolean isLearningPhase() {
-        return checkedCount < repetitionLimitToLearn;
+        return checkedCount < REPETITION_LIMIT_TO_LEARN;
     }
 
     public boolean isMastered() {
@@ -75,21 +76,28 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
 
     public Word reset() {
         if (isLearningPhase()) {
-            return new Word(wordToLearn, translation, 0, smRepetition.reset(), wordToLearnPortuguese);
+            return withCheckedCount(0).withSmRepetition(smRepetition.reset());
         }
         return this;
     }
 
     public Word checked(int quality, LocalDateTime now) {
-        if (isLearningPhase()) {
-            int newCount = checkedCount + 1;
-            if (newCount == repetitionLimitToLearn) {
-                return new Word(wordToLearn, translation, newCount,
-                        smRepetition.apply(quality, now), wordToLearnPortuguese);
-            }
-            return new Word(wordToLearn, translation, newCount, smRepetition, wordToLearnPortuguese);
-        }
-        return new Word(wordToLearn, translation, checkedCount, smRepetition.apply(quality, now), wordToLearnPortuguese);
+        if (!isLearningPhase()) return applySm(quality, now);
+        var checkedWord = withCheckedCount(checkedCount + 1);
+        // Graduation: the last learning answer starts the SM-2 schedule
+        return checkedWord.isLearningPhase() ? checkedWord : checkedWord.applySm(quality, now);
+    }
+
+    private Word applySm(int quality, LocalDateTime now) {
+        return withSmRepetition(smRepetition.apply(quality, now));
+    }
+
+    private Word withCheckedCount(int newCheckedCount) {
+        return new Word(wordToLearn, translation, newCheckedCount, smRepetition, wordToLearnPortuguese);
+    }
+
+    private Word withSmRepetition(SmRepetition newSmRepetition) {
+        return new Word(wordToLearn, translation, checkedCount, newSmRepetition, wordToLearnPortuguese);
     }
 
     public Word respond(Matching matching, LocalDateTime now) {

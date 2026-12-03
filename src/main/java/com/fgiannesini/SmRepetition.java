@@ -6,12 +6,17 @@ public record SmRepetition(LocalDateTime nextReview, int repetitions, float ease
 
     public static final int MASTERY_REPETITIONS = 8;
     public static final SmRepetition DEFAULT = new SmRepetition(null, 0, 2.5f, 1);
+    // SM-2 grades an answer from 0 to MAX_QUALITY; below PASSING_QUALITY it is a failure
+    static final int MAX_QUALITY = 5;
+    static final int PASSING_QUALITY = 3;
 
     private static final int FIRST_INTERVAL_DAYS = 1;
     private static final int SECOND_INTERVAL_DAYS = 6;
     private static final float MIN_EASE_FACTOR = 1.3f;
     private static final float EF_SUCCESS_DELTA = 0.1f;
     private static final float EF_FAILURE_PENALTY = 0.2f;
+    private static final float EF_LINEAR_PENALTY = 0.08f;
+    private static final float EF_QUADRATIC_PENALTY = 0.02f;
 
     public boolean isMastered() {
         return repetitions >= MASTERY_REPETITIONS;
@@ -22,7 +27,7 @@ public record SmRepetition(LocalDateTime nextReview, int repetitions, float ease
     }
 
     public SmRepetition apply(int quality, LocalDateTime now) {
-        if (quality >= 3) {
+        if (quality >= PASSING_QUALITY) {
             int newRep = repetitions + 1;
             int newInterval = switch (repetitions) {
                 case 0 -> FIRST_INTERVAL_DAYS;
@@ -42,7 +47,7 @@ public record SmRepetition(LocalDateTime nextReview, int repetitions, float ease
     }
 
     private float qualityPenalty(int quality) {
-        int gap = 5 - quality;
-        return gap * (0.08f + gap * 0.02f);
+        int gap = MAX_QUALITY - quality;
+        return gap * (EF_LINEAR_PENALTY + gap * EF_QUADRATIC_PENALTY);
     }
 }
