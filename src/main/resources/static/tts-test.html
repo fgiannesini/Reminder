@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Temporary diagnostic page for the Android voice problem: delete once solved -->
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Test de la voix</title>
+    <style>
+        body { font-family: sans-serif; margin: 1rem; }
+        button { display: block; width: 100%; margin: .5rem 0; padding: 1rem; font-size: 1rem; }
+        pre { white-space: pre-wrap; word-break: break-all; }
+    </style>
+</head>
+<body>
+<h1>Test de la voix</h1>
+
+<button id="lang-only" type="button">1. Langue seule pt-PT</button>
+<button id="app" type="button">2. Comme l'application (voix imposée)</button>
+
+<h2>3. Chaque voix portugaise</h2>
+<div id="voices"></div>
+
+<h2>Rapport</h2>
+<pre id="report"></pre>
+
+<script type="module">
+    import {createSpeaker, PORTUGUESE_LANG} from './js/speech.js';
+
+    const TEXT = 'Bom dia, a equipa está no autocarro.';
+    const synth = globalThis.speechSynthesis;
+    const report = document.getElementById('report');
+    const voicesBlock = document.getElementById('voices');
+
+    const log = (line) => report.textContent += line + '\n';
+    const describe = (voice) => voice
+        ? `${voice.lang} | ${voice.name} | ${voice.voiceURI} | défaut: ${voice.default}`
+        : 'aucune voix imposée';
+
+    const speak = (label, utterance) => {
+        log(`${label} -> lang demandée: ${utterance.lang} ; ${describe(utterance.voice)}`);
+        utterance.onerror = (event) => log(`erreur: ${event.error}`);
+        synth.cancel();
+        synth.speak(utterance);
+    };
+
+    const utteranceFor = (lang, voice) => {
+        const utterance = new SpeechSynthesisUtterance(TEXT);
+        utterance.lang = lang;
+        if (voice) utterance.voice = voice;
+        utterance.rate = 0.9;
+        return utterance;
+    };
+
+    const listVoices = () => {
+        const all = synth.getVoices();
+        const portuguese = all.filter((voice) => /^(pt|por)/i.test(voice.lang));
+        log(`Voix: ${all.length} au total, ${portuguese.length} portugaise(s)`);
+        portuguese.forEach((voice) => log('  ' + describe(voice)));
+        voicesBlock.replaceChildren(...portuguese.map((voice) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = `${voice.lang} - ${voice.name}`;
+            button.onclick = () => speak('Bouton 3', utteranceFor(voice.lang, voice));
+            return button;
+        }));
+    };
+
+    if (!synth) {
+        log('Synthèse vocale non disponible dans ce navigateur.');
+    } else {
+        log(navigator.userAgent);
+        listVoices();
+        synth.addEventListener?.('voiceschanged', listVoices);
+
+        document.getElementById('lang-only').onclick = () => speak('Bouton 1', utteranceFor(PORTUGUESE_LANG));
+        // Runs the application code, and logs what it hands to the browser
+        const appSpeaker = createSpeaker({
+            getVoices: () => synth.getVoices(),
+            cancel: () => {},
+            speak: (utterance) => speak('Bouton 2', utterance),
+        });
+        document.getElementById('app').onclick = () => appSpeaker.speak(TEXT);
+    }
+</script>
+</body>
+</html>
