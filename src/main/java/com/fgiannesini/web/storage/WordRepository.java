@@ -19,11 +19,11 @@ public interface WordRepository extends JpaRepository<WordDao, String> {
             FROM word w
             WHERE w.sm_repetitions < :masteryRepetitions
               AND (w.next_review is null or w.next_review <= :now)
-              AND w.translation NOT IN (:excluded)
+              AND w.translation <> ALL (:excluded)
             ORDER BY w.next_review IS NULL, w.next_review, w.checked_count DESC
             LIMIT :limit
             """, nativeQuery = true)
-    List<WordDao> getTopOrderByNextReview(@Param("limit") int limit, @Param("now") LocalDateTime now, @Param("masteryRepetitions") int masteryRepetitions, @Param("excluded") Collection<String> excluded);
+    List<WordDao> getTopOrderByNextReview(@Param("limit") int limit, @Param("now") LocalDateTime now, @Param("masteryRepetitions") int masteryRepetitions, @Param("excluded") String[] excluded);
 
     // Bulk delete: deleteAllById would load every entity and delete them one by one
     @Transactional

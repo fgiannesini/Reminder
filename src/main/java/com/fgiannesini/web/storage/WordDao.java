@@ -2,6 +2,7 @@ package com.fgiannesini.web.storage;
 
 import com.fgiannesini.SmRepetition;
 import com.fgiannesini.Word;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
@@ -15,6 +16,7 @@ import java.util.Objects;
 public final class WordDao {
     @Id
     private String word;
+    @Column(nullable = false)
     private String translation;
     private int checkedCount;
     private LocalDateTime nextReview;

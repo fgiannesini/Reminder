@@ -11,6 +11,7 @@ import org.hibernate.SessionFactory;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -184,6 +185,15 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
 
         Assertions.assertEquals(new Word("ou seja", "autrement dit"), storageHandler.find("ou seja"));
         Assertions.assertEquals(new Word("um", "une"), storageHandler.find("um"));
+    }
+
+    @Test
+    @Transactional
+    void should_reject_a_word_without_translation() {
+        Assertions.assertThrows(DataIntegrityViolationException.class, () -> {
+            storageHandler.save(List.of(new Word("um", null, 0, SmRepetition.DEFAULT)));
+            wordRepository.flush();
+        });
     }
 
     @Test

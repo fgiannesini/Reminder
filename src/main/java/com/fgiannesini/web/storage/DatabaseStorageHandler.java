@@ -47,8 +47,7 @@ public class DatabaseStorageHandler implements StorageHandler {
 
     @Override
     public List<Word> getNextWords(int limit, LocalDateTime localDateTime, Collection<String> excludedTranslations) {
-        var exclusion = excludedTranslations.isEmpty() ? List.of("") : excludedTranslations;
-        return wordRepository.getTopOrderByNextReview(limit, localDateTime, SmRepetition.MASTERY_REPETITIONS, exclusion)
+        return wordRepository.getTopOrderByNextReview(limit, localDateTime, SmRepetition.MASTERY_REPETITIONS, excludedTranslations.toArray(String[]::new))
                 .stream()
                 .map(WordDao::toWord)
                 .toList();
