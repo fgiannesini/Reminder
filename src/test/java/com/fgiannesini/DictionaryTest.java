@@ -62,6 +62,16 @@ class DictionaryTest {
     }
 
     @Test
+    void should_keep_a_word_whose_translation_changed() {
+        var storageHandler = new MemoryStorageHandler(new Word("casa", "maison"), inverse("maison", "casa"));
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+
+        dictionary.load(List.of(new Word("casa", "demeure")));
+
+        Assertions.assertEquals(List.of(new Word("casa", "demeure"), inverse("demeure", "casa")), storageHandler.getWords());
+    }
+
+    @Test
     void should_get_next_word() {
         var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(), new RecentWordsWindow());
         dictionary.load(List.of(new Word("desligar", "éteindre"), new Word("acender", "allumer")));

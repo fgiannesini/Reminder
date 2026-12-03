@@ -5,7 +5,9 @@ import com.fgiannesini.Word;
 import com.fgiannesini.storage.StorageHandler;
 import com.fgiannesini.storage.WordKey;
 import com.fgiannesini.web.TestContainerIntegrationTest;
+import jakarta.persistence.EntityManagerFactory;
 import jakarta.transaction.Transactional;
+import org.hibernate.SessionFactory;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +22,9 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
 
     @Autowired
     private WordRepository wordRepository;
+
+    @Autowired
+    private EntityManagerFactory entityManagerFactory;
 
     @Test
     @Transactional
@@ -137,6 +142,48 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
                 new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1), false)
         );
         Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    @Transactional
+    void should_delete_all_words_with_a_single_statement() {
+        var statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+        long before = statistics.getPrepareStatementCount();
+
+        storageHandler.delete(List.of(
+                new WordKey("ao inves, em vez de", "au lieu de"),
+                new WordKey("ou seja", "c'est à dire")
+        ));
+        wordRepository.flush();
+
+        Assertions.assertEquals(1, statistics.getPrepareStatementCount() - before);
+    }
+
+    @Test
+    @Transactional
+    void should_select_each_word_then_insert_them_in_one_batch() {
+        var statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+        long before = statistics.getPrepareStatementCount();
+
+        storageHandler.save(List.of(new Word("um", "un"), new Word("dois", "deux"), new Word("três", "trois")));
+        wordRepository.flush();
+
+        // one SELECT per word (merge of an assigned id), then a single batched INSERT
+        Assertions.assertEquals(4,statistics.getPrepareStatementCount() - before);
+    }
+
+    @Test
+    @Transactional
+    void should_save_a_mix_of_new_and_existing_words_keeping_the_last_value() {
+        storageHandler.save(List.of(
+                new Word("ou seja", "autrement dit"),
+                new Word("um", "un"),
+                new Word("um", "une")
+        ));
+        wordRepository.flush();
+
+        Assertions.assertEquals(new Word("ou seja", "autrement dit"), storageHandler.find("ou seja"));
+        Assertions.assertEquals(new Word("um", "une"), storageHandler.find("um"));
     }
 
     @Test

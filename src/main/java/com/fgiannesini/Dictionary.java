@@ -1,7 +1,9 @@
 package com.fgiannesini;
 
 import com.fgiannesini.storage.StorageHandler;
+import com.fgiannesini.storage.WordKey;
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.random.RandomGenerator;
@@ -33,29 +35,24 @@ public final class Dictionary {
         return word.inverse();
     }
 
-    private static String key(String wordToLearn, String translation) {
-        return wordToLearn + "|" + translation;
-    }
-
     public void load(List<Word> originalWords) {
         var existingKeys = storageHandler.loadKeys();
 
-        var existingKeySet = existingKeys.stream()
-                .map(wk -> key(wk.wordToLearn(), wk.translation()))
-                .collect(Collectors.toSet());
+        var existingKeySet = new HashSet<>(existingKeys);
         var wordsToAdd = originalWords.stream()
-                .filter(w -> !existingKeySet.contains(key(w.wordToLearn(), w.translation()))
-                        && !existingKeySet.contains(key(w.translation(), w.wordToLearn())))
+                .filter(w -> !existingKeySet.contains(new WordKey(w.wordToLearn(), w.translation()))
+                        && !existingKeySet.contains(new WordKey(w.translation(), w.wordToLearn())))
                 .toList();
-        storageHandler.save(addDuplicates(wordsToAdd));
-
         var originalKeySet = originalWords.stream()
-                .flatMap(w -> Stream.of(key(w.wordToLearn(), w.translation()), key(w.translation(), w.wordToLearn())))
+                .flatMap(w -> Stream.of(new WordKey(w.wordToLearn(), w.translation()), new WordKey(w.translation(), w.wordToLearn())))
                 .collect(Collectors.toSet());
         var wordsToRemove = existingKeys.stream()
-                .filter(wk -> !originalKeySet.contains(key(wk.wordToLearn(), wk.translation())))
+                .filter(key -> !originalKeySet.contains(key))
                 .toList();
-        storageHandler.delete(wordsToRemove);    }
+        // Delete first: deletion is by word, so it would also remove a word re-added with a new translation
+        storageHandler.delete(wordsToRemove);
+        storageHandler.save(addDuplicates(wordsToAdd));
+    }
 
     public Word next() {
         var now = LocalDateTime.now();

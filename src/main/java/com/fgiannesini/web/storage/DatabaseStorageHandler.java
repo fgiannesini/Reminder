@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 import java.util.NoSuchElementException;
+
 public class DatabaseStorageHandler implements StorageHandler {
 
     private final WordRepository wordRepository;
@@ -55,7 +56,7 @@ public class DatabaseStorageHandler implements StorageHandler {
 
     @Override
     public void delete(List<WordKey> wordsToDelete) {
-        wordRepository.deleteAllById(wordsToDelete.stream().map(WordKey::wordToLearn).toList());
+        wordRepository.deleteByWordIn(wordsToDelete.stream().map(WordKey::wordToLearn).toList());
     }
 
     @Override

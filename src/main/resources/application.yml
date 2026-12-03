@@ -2,6 +2,9 @@ server.port: ${PORT:8080}
 spring.main.banner-mode: off
 spring.jpa.open-in-view: false
 spring.jpa.hibernate.ddl-auto: update
+spring.jpa.properties.hibernate:
+  jdbc.batch_size: 50
+  order_inserts: true
 
 spring.datasource:
   url: ${POSTGRES_url}

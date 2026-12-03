@@ -1,9 +1,11 @@
 package com.fgiannesini.web.storage;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -22,6 +24,12 @@ public interface WordRepository extends JpaRepository<WordDao, String> {
             LIMIT :limit
             """, nativeQuery = true)
     List<WordDao> getTopOrderByNextReview(@Param("limit") int limit, @Param("now") LocalDateTime now, @Param("masteryRepetitions") int masteryRepetitions, @Param("excluded") Collection<String> excluded);
+
+    // Bulk delete: deleteAllById would load every entity and delete them one by one
+    @Transactional
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("DELETE FROM WordDao w WHERE w.word IN :words")
+    void deleteByWordIn(@Param("words") Collection<String> words);
 
     List<WordKeyProjection> findAllProjectedBy();
 
