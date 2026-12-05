@@ -48,16 +48,17 @@ wrappers, injectable `fetch`), `js/view.js` (the only DOM access), `js/theme.js`
 
 | Layer    | Classes                                                                                 | Role                                                     |
 |----------|-----------------------------------------------------------------------------------------|----------------------------------------------------------|
-| Domain   | `Word`, `Dictionary`, `Matching`, `RemainingStats`, `SmRepetition`, `RecentWordsWindow` | Core learning logic; no framework dependencies           |
-| Storage  | `StorageHandler` (interface), `DatabaseStorageHandler`                                  | Persistence abstraction                                  |
+| Domain   | `Word`, `Dictionary`, `Matching`, `CheckResult`, `RemainingStats`, `SmRepetition`, `RecentWordsWindow` | Core learning logic; no framework dependencies |
+| Storage  | `storage.StorageHandler` (interface), `storage.WordKey`, `web.storage.DatabaseStorageHandler` | Persistence abstraction and its JPA implementation |
 | Web      | `ReminderController`, DTOs, `SpringMain`                                                | REST API and Spring Boot wiring                          |
-| Original | `OriginalDictionary`, `CsvOriginalWord`                                                 | Loads `dictionary.csv` at startup for seeding/validation |
-| Console  | `Main`                                                                                  | Utility for detecting duplicate words in the CSV         |
+| Original | `OriginalDictionary`, `CsvOriginalWord`                                                 | Loads `dictionary.csv` at startup (duplicates are logged) |
 
 **REST API** (`/reminder/word/`):
 
 - `GET /next` — picks next word to study (top 5 candidates: non-mastered, due or unlearned, null `next_review` first)
-- `POST /check` — evaluates a translation attempt; returns `MATCHED`, `CLOSED`, or `NOT_MATCHED`
+- `POST /check` — evaluates a translation attempt; returns `MATCHED`, `CLOSED`, or `NOT_MATCHED`. The logic lives in
+  `Dictionary.check` (find → match → respond → update, returns a `CheckResult`); the controller method is
+  `@Transactional` to avoid a second `SELECT` before the `UPDATE`
 - `GET /remaining` — learning statistics
 
 **Word lifecycle — 3 phases:**
@@ -72,13 +73,15 @@ wrappers, injectable `fetch`), `js/view.js` (the only DOM access), `js/theme.js`
 **Duplicate words:** on CSV load, each entry is stored twice — `word→translation` and `translation→word` — so both
 directions are practiced.
 
-**`RecentWordsWindow`:** sliding window of 10 recently-seen `wordToLearn` values. `next()` filters out candidates whose
-`translation` matches any recent `wordToLearn`, preventing showing the inverse of a word seen in the last 10 turns.
+**`RecentWordsWindow`:** sliding window of 50 recently-seen `wordToLearn` values. `next()` filters out candidates whose
+`translation` matches any recent `wordToLearn`, preventing showing the inverse of a word seen in the last 50 turns. If
+that leaves no candidate, it queries again without exclusion.
 
 **Data model** (`WordDao` JPA entity, PostgreSQL):
 
 - PK: `word` (String)
-- `translation`, `checked_count`, `next_review`, `sm_repetitions`, `ease_factor`, `interval_days`
+- `translation` (not null), `checked_count`, `next_review`, `sm_repetitions`, `ease_factor`, `interval_days`,
+  `word_to_learn_portuguese`
 - DDL: `spring.jpa.hibernate.ddl-auto=update`
 
 **Tech stack:** Java 25, Spring Boot 4.x, Spring Data JPA / Hibernate, PostgreSQL, OpenCSV, JUnit 5, TestContainers.
