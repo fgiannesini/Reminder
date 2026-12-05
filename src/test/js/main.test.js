@@ -70,6 +70,17 @@ describe('main (whole page)', () => {
         expect(byId('submit-button').classList.contains('loading')).toBe(false);
     });
 
+    it('refreshes the stats after checking a translation', async () => {
+        let countToLearn = 2;
+        stubFetch({'/reminder/word/remaining': () => json({countToLearn: countToLearn--, countToConfirm: 1})});
+        await startApp();
+
+        byId('submit-button').click();
+        await flush();
+
+        expect(byId('remaining-words-count-to-learn-span').textContent).toBe('1 à apprendre');
+    });
+
     const stubSpeech = () => {
         const speak = vi.fn();
         vi.stubGlobal('speechSynthesis', {speak, cancel: vi.fn()});

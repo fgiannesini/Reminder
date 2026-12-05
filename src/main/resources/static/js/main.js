@@ -7,9 +7,9 @@ applySystemTheme();
 
 const api = createApi();
 const view = createView();
+const speaker = createSpeaker();
 
-const loadRemaining = async () => {
-    view.setStatsLoading();
+const refreshRemaining = async () => {
     try {
         view.setStats(await api.fetchRemaining());
     } catch (error) {
@@ -40,6 +40,7 @@ const submitTranslation = async () => {
         const result = await api.checkTranslation(view.getWord(), proposedTranslation);
         view.showFeedback(result);
         if (result.translationPortuguese) speaker.speak(result.realTranslation);
+        void refreshRemaining();
     } catch (error) {
         view.showError(error.message);
     } finally {
@@ -48,7 +49,6 @@ const submitTranslation = async () => {
     }
 };
 
-const speaker = createSpeaker();
 if (speaker.isSupported) {
     view.enableSpeech();
     view.onSpeakWord(() => speaker.speak(view.getWord()));
@@ -63,4 +63,6 @@ view.onEnterOutsideInput(() => {
     return true;
 });
 
-await Promise.all([loadRemaining(), loadNextWord()]);
+// The placeholder is only shown on start, later refreshes replace the counts in place
+view.setStatsLoading();
+await Promise.all([refreshRemaining(), loadNextWord()]);
