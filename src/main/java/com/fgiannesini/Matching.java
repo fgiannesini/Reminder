@@ -1,5 +1,6 @@
 package com.fgiannesini;
 
+import java.util.Comparator;
 import java.util.List;
 
 public enum Matching {
@@ -17,13 +18,8 @@ public enum Matching {
         return quality;
     }
 
+    // The best match wins: constants are declared from best to worst
     static Matching from(List<Matching> list) {
-        if (list.stream().anyMatch(match -> match == MATCHED)) {
-            return MATCHED;
-        }
-        if (list.stream().anyMatch(match -> match == CLOSED)) {
-            return CLOSED;
-        }
-        return NOT_MATCHED;
+        return list.stream().min(Comparator.naturalOrder()).orElse(NOT_MATCHED);
     }
 }

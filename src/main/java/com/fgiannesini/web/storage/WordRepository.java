@@ -35,5 +35,7 @@ public interface WordRepository extends JpaRepository<WordDao, String> {
 
     long countByNextReviewIsNull();
 
-    long countBySmRepetitionsGreaterThanEqualAndSmRepetitionsLessThan(int minSmRepetitions, int maxSmRepetitions);
+    // To confirm: SM-2 has started (at least one repetition) and the word is not mastered yet
+    @Query("SELECT COUNT(w) FROM WordDao w WHERE w.smRepetitions > 0 AND w.smRepetitions < :masteryRepetitions")
+    long countWordsToConfirm(@Param("masteryRepetitions") int masteryRepetitions);
 }

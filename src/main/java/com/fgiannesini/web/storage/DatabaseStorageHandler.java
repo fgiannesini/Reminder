@@ -65,6 +65,6 @@ public class DatabaseStorageHandler implements StorageHandler {
 
     @Override
     public long getRemainingWordsCountToConfirm() {
-        return wordRepository.countBySmRepetitionsGreaterThanEqualAndSmRepetitionsLessThan(1, SmRepetition.MASTERY_REPETITIONS);
+        return wordRepository.countWordsToConfirm(SmRepetition.MASTERY_REPETITIONS);
     }
 }
