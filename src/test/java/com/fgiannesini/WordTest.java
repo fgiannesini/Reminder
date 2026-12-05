@@ -49,6 +49,21 @@ class WordTest {
         Assertions.assertEquals(Matching.MATCHED, word.getMatching("vérifier, confirmer"));
     }
 
+    // 0: learning phase, 2: graduation, 3: review phase
+    @ParameterizedTest
+    @ValueSource(ints = {0, 2, 3})
+    void should_keep_a_french_word_french_after_an_answer(int checkedCount) {
+        Word word = new Word("c'est à dire", "ou seja", checkedCount, SmRepetition.DEFAULT, false);
+        Word actual = word.respond(Matching.MATCHED, LocalDateTime.now());
+        Assertions.assertFalse(actual.wordToLearnPortuguese());
+    }
+
+    @Test
+    void should_consider_the_translation_portuguese_when_spelled_the_same_in_both_languages() {
+        Word word = new Word("volume", "volume");
+        Assertions.assertTrue(word.translationPortuguese());
+    }
+
     @Test
     void should_start_with_zero_checked_count() {
         Word word = new Word("ou seja", "c'est à dire");
