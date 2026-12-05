@@ -1,19 +1,28 @@
 package com.fgiannesini.web;
 
+import com.fgiannesini.Dictionary;
 import com.fgiannesini.Matching;
 import com.fgiannesini.RemainingStats;
+import com.fgiannesini.SmRepetition;
+import com.fgiannesini.Word;
+import com.fgiannesini.storage.StorageHandler;
+import com.fgiannesini.web.storage.WordRepository;
 import jakarta.persistence.EntityManagerFactory;
-import jakarta.transaction.Transactional;
 import org.hibernate.SessionFactory;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
+import java.io.IOException;
+import java.util.List;
+
 
 @AutoConfigureRestTestClient
-@Transactional
 public class ReminderControllerIntegrationTest implements TestContainerIntegrationTest {
 
     @Autowired
@@ -22,17 +31,33 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
     @Autowired
     private EntityManagerFactory entityManagerFactory;
 
-    @Test
-    public void Should_get_next_word_to_translate() {
+    @Autowired
+    private WordRepository wordRepository;
+
+    @Autowired
+    private StorageHandler storageHandler;
+
+    @Autowired
+    private Dictionary dictionary;
+
+    // The server commits in its own thread, a test transaction would not roll it back: restore the seed by hand
+    @AfterEach
+    void restoreDatabase() throws IOException {
+        wordRepository.deleteAll();
+        // A new instance: OriginalDictionary reads its stream only once
+        dictionary.load(new ReminderConfigurationForTest().originalDictionary().load());
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    public void Should_get_next_word_with_its_language(boolean portuguese) {
+        givenOnlyWord(new Word("ou seja", "c'est à dire", 0, SmRepetition.DEFAULT, portuguese));
+
         restTestClient
                 .get().uri("/reminder/word/next")
                 .exchange()
                 .expectStatus().isOk()
-                .expectBody(WordDto.class)
-                .value(dto -> {
-                    Assertions.assertNotNull(dto);
-                    Assertions.assertFalse(dto.value().isBlank());
-                });
+                .expectBody(WordDto.class).isEqualTo(new WordDto("ou seja", portuguese));
     }
 
     @Test
@@ -45,9 +70,19 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
                 .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "c'est à dire", false, false));
     }
 
-    // Outside the class-level transaction, so that we count the statements really issued by the server thread
     @Test
-    @Transactional(Transactional.TxType.NOT_SUPPORTED)
+    public void Should_tell_when_a_word_is_learned_and_its_translation_is_portuguese() {
+        givenOnlyWord(new Word("c'est à dire", "ou seja", 2, SmRepetition.DEFAULT, false));
+
+        restTestClient
+                .post().uri("/reminder/word/check")
+                .body(new TranslationDto("c'est à dire", "ou seja"))
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "ou seja", true, true));
+    }
+
+    @Test
     public void Should_check_a_word_with_one_select_and_one_update() {
         var statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
         long before = statistics.getPrepareStatementCount();
@@ -68,5 +103,10 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(RemainingStats.class).isEqualTo(new RemainingStats(4, 0));
+    }
+
+    private void givenOnlyWord(Word word) {
+        wordRepository.deleteAll();
+        storageHandler.save(List.of(word));
     }
 }
