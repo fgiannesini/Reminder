@@ -36,8 +36,7 @@ public final class Dictionary {
 
         var existingKeySet = new HashSet<>(existingKeys);
         var wordsToAdd = originalWords.stream()
-                .filter(w -> !existingKeySet.contains(new WordKey(w.wordToLearn(), w.translation()))
-                        && !existingKeySet.contains(new WordKey(w.translation(), w.wordToLearn())))
+                .filter(w -> !existingKeySet.contains(new WordKey(w.wordToLearn(), w.translation())))
                 .toList();
         var originalKeySet = originalWords.stream()
                 .flatMap(w -> Stream.of(new WordKey(w.wordToLearn(), w.translation()), new WordKey(w.translation(), w.wordToLearn())))

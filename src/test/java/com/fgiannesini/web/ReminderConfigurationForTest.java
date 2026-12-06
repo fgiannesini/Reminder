@@ -13,8 +13,7 @@ public class ReminderConfigurationForTest {
 
     @Bean
     public OriginalDictionary originalDictionary() {
-        var originalFileInputStream = getClass().getClassLoader().getResourceAsStream("dictionary-for-test.csv");
-        return new OriginalDictionary(originalFileInputStream);
+        return new OriginalDictionary(getClass().getClassLoader().getResource("dictionary-for-test.csv"));
     }
 
     @Bean

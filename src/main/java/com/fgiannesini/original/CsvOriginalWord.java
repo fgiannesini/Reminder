@@ -14,7 +14,7 @@ public class CsvOriginalWord {
     }
 
     public Word toWord() {
-        if (word == null || translation == null) {
+        if (word == null || word.isBlank() || translation == null || translation.isBlank()) {
             throw new IllegalWordFormatException("word: " + this.word + " | translation:" + this.translation);
         }
         return new Word(word, translation);

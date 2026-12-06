@@ -36,7 +36,7 @@ public class SpringMain {
 
         @Bean
         public OriginalDictionary originalDictionary() throws IOException {
-            return new OriginalDictionary(new ClassPathResource("dictionary.csv").getInputStream());
+            return new OriginalDictionary(new ClassPathResource("dictionary.csv").getURL());
         }
 
         @Bean

@@ -44,7 +44,6 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
     @AfterEach
     void restoreDatabase() throws IOException {
         wordRepository.deleteAll();
-        // A new instance: OriginalDictionary reads its stream only once
         dictionary.load(new ReminderConfigurationForTest().originalDictionary().load());
     }
 

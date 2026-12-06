@@ -4,18 +4,24 @@ import com.fgiannesini.Word;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 class OriginalDictionaryTest {
 
+    @TempDir
+    Path tempDir;
+
     @Test
     void should_load_from_resource_file() throws IOException {
-        var dict = new OriginalDictionary(ClassLoader.getSystemResourceAsStream("dictionary-for-test.csv"));
+        var dict = new OriginalDictionary(ClassLoader.getSystemResource("dictionary-for-test.csv"));
         List<Word> wordList = dict.load();
 
         var expected = List.of(
@@ -27,11 +33,29 @@ class OriginalDictionaryTest {
     }
 
     @Test
-    void should_throw_an_exception_if_format_is_incorrect() {
-        InputStream is = new ByteArrayInputStream("porém, pourtant".getBytes(StandardCharsets.UTF_8));
-        var dict = new OriginalDictionary(is);
+    void should_load_the_same_words_each_time() throws IOException {
+        var dict = new OriginalDictionary(ClassLoader.getSystemResource("dictionary-for-test.csv"));
+
+        Assertions.assertEquals(dict.load(), dict.load());
+    }
+
+    @Test
+    void should_throw_an_exception_if_translation_is_missing() throws IOException {
+        var dict = csv("porém, pourtant");
         var exception = Assertions.assertThrows(IllegalWordFormatException.class, dict::load);
         Assertions.assertEquals("word: porém, pourtant | translation:null", exception.getMessage());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {";c'est à dire", "ou seja;", " ;c'est à dire", "ou seja; "})
+    void should_throw_an_exception_if_word_or_translation_is_empty(String line) throws IOException {
+        var dict = csv(line);
+        Assertions.assertThrows(IllegalWordFormatException.class, dict::load);
+    }
+
+    private OriginalDictionary csv(String content) throws IOException {
+        var file = Files.writeString(tempDir.resolve("dictionary.csv"), content, StandardCharsets.UTF_8);
+        return new OriginalDictionary(file.toUri().toURL());
     }
 
     @Nested
