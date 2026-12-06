@@ -111,6 +111,19 @@ describe('view', () => {
             expect(byId('result-feedback').classList.contains('not-matched')).toBe(true);
         });
 
+        it('swaps the "Valider" button for "Suivant", and back on the next word', () => {
+            expect(byId('submit-button').hidden).toBe(false);
+            expect(byId('next-button').hidden).toBe(true);
+
+            view.showFeedback({matching: 'MATCHED', realTranslation: 'chien', learned: false});
+            expect(byId('submit-button').hidden).toBe(true);
+            expect(byId('next-button').hidden).toBe(false);
+
+            view.showWord('cat');
+            expect(byId('submit-button').hidden).toBe(false);
+            expect(byId('next-button').hidden).toBe(true);
+        });
+
         it('displays the translation and focuses the next button', () => {
             view.showFeedback({matching: 'MATCHED', realTranslation: 'chien', learned: false});
 

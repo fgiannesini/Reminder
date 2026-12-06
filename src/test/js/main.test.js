@@ -70,6 +70,21 @@ describe('main (whole page)', () => {
         expect(byId('submit-button').classList.contains('loading')).toBe(false);
     });
 
+    it('moves to the next word when clicking "Suivant"', async () => {
+        const words = ['dog', 'cat'];
+        stubFetch({'/reminder/word/next': () => json({value: words.shift(), portuguese: false})});
+        await startApp();
+        byId('submit-button').click();
+        await flush();
+
+        byId('next-button').click();
+        await flush();
+
+        expect(byId('word-to-learn-span').textContent).toBe('cat');
+        expect(byId('submit-button').hidden).toBe(false);
+        expect(byId('next-button').hidden).toBe(true);
+    });
+
     it('refreshes the stats after checking a translation', async () => {
         let countToLearn = 2;
         stubFetch({'/reminder/word/remaining': () => json({countToLearn: countToLearn--, countToConfirm: 1})});
