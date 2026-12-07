@@ -16,11 +16,11 @@ public class WordDaoTest {
         Assertions.assertEquals(wordDao.toWord(), expected);
     }
 
+    // Through toWord: WordDao.equals only compares the word, it would hide a lost field
     @Test
-    void should_build_from_Word() {
-        Word word = new Word("acender", "allumer", 1, new SmRepetition(LocalDateTime.of(2024, 11, 2, 16, 20, 7), 1, 2.5f, 3));
-        WordDao expected = new WordDao("acender", "allumer", 1, LocalDateTime.of(2024, 11, 2, 16, 20, 7), 1, 2.5f, 3, true);
-        Assertions.assertEquals(WordDao.fromWord(word), expected);
+    void should_keep_every_field_of_a_Word() {
+        Word word = new Word("allumer", "acender", 1, new SmRepetition(LocalDateTime.of(2024, 11, 2, 16, 20, 7), 2, 2.4f, 3), false);
+        Assertions.assertEquals(word, WordDao.fromWord(word).toWord());
     }
 
 }

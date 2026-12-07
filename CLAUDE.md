@@ -55,7 +55,7 @@ wrappers, injectable `fetch`), `js/view.js` (the only DOM access), `js/theme.js`
 
 **REST API** (`/reminder/word/`):
 
-- `GET /next` — picks next word to study (top 5 candidates: non-mastered, due or unlearned, null `next_review` first)
+- `GET /next` — picks next word to study (top 5 candidates: non-mastered, due or unlearned; due reviews first, null `next_review` last)
 - `POST /check` — evaluates a translation attempt; returns `MATCHED`, `CLOSED`, or `NOT_MATCHED`. The logic lives in
   `Dictionary.check` (find → match → respond → update, returns a `CheckResult`); the controller method is
   `@Transactional` to avoid a second `SELECT` before the `UPDATE`

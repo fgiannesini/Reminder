@@ -1,6 +1,5 @@
 import {describe, expect, it} from 'vitest';
 import {
-    ALL_FEEDBACK_CLASSES,
     feedbackClass,
     formatCountToConfirm,
     formatCountToLearn,
@@ -17,10 +16,6 @@ describe('feedbackClass', () => {
 
     it('returns null for an unknown value', () => {
         expect(feedbackClass('WHATEVER')).toBeNull();
-    });
-
-    it('lists every class', () => {
-        expect(ALL_FEEDBACK_CLASSES).toEqual(['matched', 'not-matched', 'closed']);
     });
 });
 

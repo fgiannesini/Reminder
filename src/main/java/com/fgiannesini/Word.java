@@ -26,7 +26,7 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
     }
 
     public Word inverse() {
-        return new Word(translation, wordToLearn, checkedCount, SmRepetition.DEFAULT, !wordToLearnPortuguese);
+        return new Word(translation, wordToLearn, 0, SmRepetition.DEFAULT, !wordToLearnPortuguese);
     }
 
     private static String cleanPunctuationAndSpaces(String string) {
@@ -66,17 +66,9 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
         return checkedCount < REPETITION_LIMIT_TO_LEARN;
     }
 
-    public boolean isMastered() {
-        return smRepetition.isMastered();
-    }
-
-    public boolean isInConfirmationPhase() {
-        return smRepetition.isInConfirmationPhase();
-    }
-
     public Word reset() {
         if (isLearningPhase()) {
-            return withCheckedCount(0).withSmRepetition(smRepetition.reset());
+            return withCheckedCount(0);
         }
         return this;
     }

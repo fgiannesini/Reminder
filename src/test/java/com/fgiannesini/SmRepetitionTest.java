@@ -10,26 +10,6 @@ import java.time.LocalDateTime;
 class SmRepetitionTest {
 
     @Test
-    void should_not_be_in_confirmation_phase_when_sm_repetitions_zero() {
-        Assertions.assertFalse(SmRepetition.DEFAULT.isInConfirmationPhase());
-    }
-
-    @Test
-    void should_be_in_confirmation_phase_when_sm_repetitions_one() {
-        Assertions.assertTrue(new SmRepetition(LocalDateTime.MIN, 1, 2.5f, 1).isInConfirmationPhase());
-    }
-
-    @Test
-    void should_be_in_confirmation_phase_when_sm_repetitions_below_mastery() {
-        Assertions.assertTrue(new SmRepetition(LocalDateTime.MIN, 7, 2.5f, 1).isInConfirmationPhase());
-    }
-
-    @Test
-    void should_not_be_in_confirmation_phase_when_mastered() {
-        Assertions.assertFalse(new SmRepetition(LocalDateTime.MIN, SmRepetition.MASTERY_REPETITIONS, 2.5f, 1).isInConfirmationPhase());
-    }
-
-    @Test
     void should_apply_quality_5_on_first_review() {
         var sm = new SmRepetition(null, 0, 2.5f, 1);
         var now = LocalDateTime.now();
@@ -84,10 +64,4 @@ class SmRepetitionTest {
         Assertions.assertEquals(1.3f, result.easeFactor());
     }
 
-    @Test
-    void should_reset_repetitions_and_next_review_but_preserve_ease_factor() {
-        var sm = new SmRepetition(LocalDateTime.now(), 5, 1.8f, 7);
-        var result = sm.reset();
-        Assertions.assertEquals(new SmRepetition(null, 0, 1.8f, 1), result);
-    }
 }

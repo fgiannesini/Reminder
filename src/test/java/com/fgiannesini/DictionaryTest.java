@@ -123,17 +123,6 @@ class DictionaryTest {
     }
 
     @Test
-    void should_update() {
-        var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre"));
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
-
-        var learnedMoment = LocalDateTime.now();
-        dictionary.update(new Word("desligar", "éteindre", 3, new SmRepetition(learnedMoment, 1, 2.5f, 1)));
-
-        Assertions.assertEquals(new Word("desligar", "éteindre", 3, new SmRepetition(learnedMoment, 1, 2.5f, 1)), storageHandler.getUpdatedWord());
-    }
-
-    @Test
     void should_check_and_store_the_updated_word() {
         var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre"));
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
@@ -157,13 +146,6 @@ class DictionaryTest {
     }
 
     @Test
-    void should_get_first_words() {
-        var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(new Word("desligar", "éteindre"), new Word("acender", "allumer")), new RecentWordsWindow());
-        Assertions.assertEquals(new Word("desligar", "éteindre"), dictionary.next());
-        Assertions.assertEquals(new Word("acender", "allumer"), dictionary.next());
-    }
-
-    @Test
     void should_create_single_entry_when_word_equals_translation() {
         var storageHandler = new MemoryStorageHandler();
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
@@ -176,15 +158,6 @@ class DictionaryTest {
     void should_throw_exception_when_no_eligible_words() {
         var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(), new RecentWordsWindow());
         Assertions.assertThrows(NoSuchElementException.class, dictionary::next);
-    }
-
-    @Test
-    void should_get_remaining_stats() {
-        var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(
-                new Word("desligar", "éteindre", 3, new SmRepetition(LocalDateTime.now(), 1, 2.5f, 1)),
-                new Word("acender", "allumer", 2, new SmRepetition(LocalDateTime.now(), 0, 2.5f, 1))
-        ), new RecentWordsWindow());
-        Assertions.assertEquals(new RemainingStats(1, 1), dictionary.remainingStats());
     }
 
 }

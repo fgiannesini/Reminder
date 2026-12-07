@@ -63,10 +63,6 @@ public final class Dictionary {
         return word;
     }
 
-    public void update(Word newWord) {
-        storageHandler.update(newWord);
-    }
-
     public CheckResult check(String wordToLearn, String proposedTranslation) {
         var word = storageHandler.find(wordToLearn);
         var matching = word.getMatching(proposedTranslation);

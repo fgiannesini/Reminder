@@ -51,7 +51,6 @@ public class MemoryStorageHandler implements StorageHandler {
     @Override
     public List<Word> getNextWords(int limit, LocalDateTime localDateTime, Collection<String> excludedTranslations) {
         return this.words.stream()
-                .filter(w -> !w.isMastered())
                 .filter(w -> w.smRepetition().nextReview() == null || !w.smRepetition().nextReview().isAfter(localDateTime))
                 .filter(w -> !excludedTranslations.contains(w.translation()))
                 .limit(limit)
@@ -66,12 +65,12 @@ public class MemoryStorageHandler implements StorageHandler {
 
     @Override
     public long getRemainingWordsCountToLearn() {
-        return this.words.stream().filter(Word::isLearningPhase).count();
+        throw new UnsupportedOperationException("Counts are tested against the database");
     }
 
     @Override
     public long getRemainingWordsCountToConfirm() {
-        return this.words.stream().filter(Word::isInConfirmationPhase).count();
+        throw new UnsupportedOperationException("Counts are tested against the database");
     }
 
     public Word getUpdatedWord() {

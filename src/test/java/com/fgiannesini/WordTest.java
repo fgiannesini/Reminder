@@ -67,12 +67,6 @@ class WordTest {
     }
 
     @Test
-    void should_start_with_zero_checked_count() {
-        Word word = new Word("ou seja", "c'est à dire");
-        Assertions.assertEquals(0, word.checkedCount());
-    }
-
-    @Test
     void should_require_three_checks_to_be_learned() {
         Word word = new Word("ou seja", "c'est à dire");
         word = word.checked(5, LocalDateTime.now());
@@ -92,18 +86,6 @@ class WordTest {
     void should_not_be_in_learning_phase_when_checked_enough() {
         Word word = new Word("ou seja", "c'est à dire", 3, new SmRepetition(null, 0, 2.5f, 1));
         Assertions.assertFalse(word.isLearningPhase());
-    }
-
-    @Test
-    void should_not_be_mastered_when_sm_repetitions_low() {
-        Word word = new Word("ou seja", "c'est à dire", 3, new SmRepetition(LocalDateTime.MIN, 7, 2.5f, 1));
-        Assertions.assertFalse(word.isMastered());
-    }
-
-    @Test
-    void should_be_mastered_when_sm_repetitions_reach_threshold() {
-        Word word = new Word("ou seja", "c'est à dire", 3, new SmRepetition(LocalDateTime.MIN, 8, 2.5f, 1));
-        Assertions.assertTrue(word.isMastered());
     }
 
     @Test

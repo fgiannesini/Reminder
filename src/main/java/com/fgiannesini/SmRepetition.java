@@ -18,14 +18,6 @@ public record SmRepetition(LocalDateTime nextReview, int repetitions, float ease
     private static final float EF_LINEAR_PENALTY = 0.08f;
     private static final float EF_QUADRATIC_PENALTY = 0.02f;
 
-    public boolean isMastered() {
-        return repetitions >= MASTERY_REPETITIONS;
-    }
-
-    public boolean isInConfirmationPhase() {
-        return repetitions >= 1 && !isMastered();
-    }
-
     public SmRepetition apply(int quality, LocalDateTime now) {
         if (quality >= PASSING_QUALITY) {
             int newRep = repetitions + 1;
@@ -40,10 +32,6 @@ public record SmRepetition(LocalDateTime nextReview, int repetitions, float ease
             float newEF = Math.max(MIN_EASE_FACTOR, easeFactor - EF_FAILURE_PENALTY);
             return new SmRepetition(now.plusDays(FIRST_INTERVAL_DAYS), 0, newEF, FIRST_INTERVAL_DAYS);
         }
-    }
-
-    public SmRepetition reset() {
-        return new SmRepetition(null, 0, easeFactor, FIRST_INTERVAL_DAYS);
     }
 
     private float qualityPenalty(int quality) {
