@@ -54,6 +54,7 @@ public class MemoryStorageHandler implements StorageHandler {
                 .filter(w -> !w.isMastered())
                 .filter(w -> w.smRepetition().nextReview() == null || !w.smRepetition().nextReview().isAfter(localDateTime))
                 .filter(w -> !excludedTranslations.contains(w.translation()))
+                .limit(limit)
                 .toList();
     }
 

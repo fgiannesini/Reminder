@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.stream.Stream;
 
 class DictionaryTest {
 
@@ -80,6 +81,19 @@ class DictionaryTest {
         Assertions.assertEquals(new Word("acender", "allumer"), dictionary.next());
         Assertions.assertEquals(new Word("desligar", "éteindre"), dictionary.next());
         Assertions.assertEquals(new Word("acender", "allumer"), dictionary.next());
+    }
+
+    @Test
+    void should_pick_the_next_word_among_the_five_first_candidates() {
+        var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(
+                new Word("um", "un"), new Word("dois", "deux"), new Word("três", "trois"),
+                new Word("quatro", "quatre"), new Word("cinco", "cinq"), new Word("seis", "six")
+        ), new RecentWordsWindow());
+
+        // NextGenerator walks through the candidates one after the other
+        var picked = Stream.generate(dictionary::next).limit(6).map(Word::wordToLearn).toList();
+
+        Assertions.assertEquals(List.of("um", "dois", "três", "quatro", "cinco", "um"), picked);
     }
 
     @Test

@@ -81,6 +81,14 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
 
     @Test
     @Transactional
+    void should_get_no_more_words_than_asked() {
+        var actual = storageHandler.getNextWords(2, LocalDateTime.now(), List.of());
+
+        Assertions.assertEquals(2, actual.size());
+    }
+
+    @Test
+    @Transactional
     void should_exclude_mastered_words() {
         storageHandler.update(new Word("ao inves, em vez de", "au lieu de", 3, new SmRepetition(LocalDateTime.of(2024, 7, 3, 13, 18, 0), 8, 2.5f, 1)));
         storageHandler.update(new Word("ou seja", "c'est à dire", 3, new SmRepetition(LocalDateTime.of(2024, 7, 2, 13, 18, 0), 8, 2.5f, 1)));
