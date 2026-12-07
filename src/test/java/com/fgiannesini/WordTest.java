@@ -3,6 +3,7 @@ package com.fgiannesini;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDateTime;
@@ -28,6 +29,7 @@ class WordTest {
             "c'est à dir",
             "",
             " ",
+            ",",
     })
     void should_not_validate_french_if_input_has_mistakes(String input) {
         Word word = new Word("ou seja", "c'est à dire");
@@ -200,6 +202,17 @@ class WordTest {
         Word word = new Word("ou seja", "c'est à dire", 2, new SmRepetition(null, 0, 2.5f, 1));
         Word actual = word.respond(Matching.NOT_MATCHED, LocalDateTime.now());
         Assertions.assertEquals(0, actual.checkedCount());
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "MATCHED, 2.6",
+            "CLOSED, 2.36",
+    })
+    void should_grade_the_answer_according_to_its_matching_in_review_phase(Matching matching, float expectedEaseFactor) {
+        Word word = new Word("ou seja", "c'est à dire", 3, new SmRepetition(LocalDateTime.MIN, 2, 2.5f, 1));
+        Word actual = word.respond(matching, LocalDateTime.now());
+        Assertions.assertEquals(expectedEaseFactor, actual.smRepetition().easeFactor(), 0.001f);
     }
 
     @Test

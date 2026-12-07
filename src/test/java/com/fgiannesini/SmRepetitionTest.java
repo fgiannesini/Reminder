@@ -2,6 +2,8 @@ package com.fgiannesini;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDateTime;
 
@@ -71,6 +73,15 @@ class SmRepetitionTest {
         var now = LocalDateTime.now();
         var result = sm.apply(0, now);
         Assertions.assertEquals(new SmRepetition(now.plusDays(1), 0, 2.3f, 1), result);
+    }
+
+    // 3: hard success, 0: failure. Both lower the ease factor.
+    @ParameterizedTest
+    @ValueSource(ints = {3, 0})
+    void should_never_lower_the_ease_factor_below_its_minimum(int quality) {
+        var sm = new SmRepetition(LocalDateTime.MIN, 2, 1.4f, 6);
+        var result = sm.apply(quality, LocalDateTime.now());
+        Assertions.assertEquals(1.3f, result.easeFactor());
     }
 
     @Test
