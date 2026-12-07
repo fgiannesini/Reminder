@@ -5,6 +5,7 @@ const byId = (id) => document.getElementById(id);
 const json = (body) => ({ok: true, json: async () => body});
 const failure = (text) => ({ok: false, text: async () => text});
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+const neverAnswers = () => new Promise(() => {});
 const pressEnter = () => document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true}));
 
 const routes = {
@@ -50,6 +51,72 @@ describe('main (whole page)', () => {
         expect(byId('remaining-words-count-to-learn-span').textContent).toBe('2 à apprendre');
         expect(byId('remaining-words-count-to-confirm-span').textContent).toBe('1 en maîtrise');
         expect(document.activeElement).toBe(byId('translation-input'));
+        expect(document.body.classList.contains('light')).toBe(true);
+    });
+
+    it('shows a placeholder until the stats arrive', async () => {
+        let answer;
+        stubFetch({'/reminder/word/remaining': () => new Promise((resolve) => answer = resolve)});
+
+        const started = startApp();
+
+        await vi.waitFor(() => expect(byId('remaining-words-count-to-learn-span').textContent).toBe('…'));
+        answer(json({countToLearn: 2, countToConfirm: 1}));
+        await started;
+    });
+
+    it('shows the progress and locks the input while checking', async () => {
+        stubFetch({'/reminder/word/check': neverAnswers});
+        await startApp();
+
+        byId('submit-button').click();
+        await flush();
+
+        expect(byId('submit-button').classList.contains('loading')).toBe(true);
+        expect(byId('translation-input').disabled).toBe(true);
+    });
+
+    it('ignores Enter while the next word is loading', async () => {
+        let nextAnswers = () => json({value: 'dog', portuguese: false});
+        const fetchMock = stubFetch({'/reminder/word/next': () => nextAnswers()});
+        await startApp();
+        byId('submit-button').click();
+        await flush();
+        nextAnswers = neverAnswers;
+        byId('next-button').click();
+        fetchMock.mockClear();
+
+        pressEnter();
+
+        expect(byId('next-button').classList.contains('loading')).toBe(true);
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('clears a previous error when checking', async () => {
+        let remainingAnswers = () => failure('stats failed');
+        stubFetch({'/reminder/word/remaining': () => remainingAnswers()});
+        await startApp();
+        remainingAnswers = () => json({countToLearn: 2, countToConfirm: 1});
+
+        byId('submit-button').click();
+        await flush();
+
+        expect(byId('error-span').style.display).toBe('none');
+    });
+
+    it('clears a previous error when moving to the next word', async () => {
+        let remainingAnswers = () => json({countToLearn: 2, countToConfirm: 1});
+        stubFetch({'/reminder/word/remaining': () => remainingAnswers()});
+        await startApp();
+        remainingAnswers = () => failure('stats failed');
+        byId('submit-button').click();
+        await flush();
+        expect(byId('error-span').style.display).toBe('block');
+
+        byId('next-button').click();
+        await flush();
+
+        expect(byId('error-span').style.display).toBe('none');
     });
 
     it('checks a translation and shows the feedback', async () => {
@@ -130,7 +197,7 @@ describe('main (whole page)', () => {
         expect(speak).not.toHaveBeenCalled();
     });
 
-    it('speaks a Portuguese correction automatically after checking', async () => {
+    it('speaks a Portuguese correction automatically after checking and again on button click', async () => {
         const speak = stubSpeech();
         stubFetch({
             '/reminder/word/check': () => json({
@@ -147,6 +214,11 @@ describe('main (whole page)', () => {
 
         expect(speak).toHaveBeenCalledTimes(1);
         expect(speak.mock.calls[0][0]).toMatchObject({text: 'cão', lang: 'pt-PT'});
+
+        byId('speak-translation-button').click();
+
+        expect(speak).toHaveBeenCalledTimes(2);
+        expect(speak.mock.calls[1][0]).toMatchObject({text: 'cão'});
     });
 
     it('keeps the speak buttons hidden when speech is not supported', async () => {
