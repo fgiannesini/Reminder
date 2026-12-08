@@ -5,6 +5,9 @@ import {loadPage} from './page.js';
 const byId = (id) => document.getElementById(id);
 const keydown = (key) => new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true});
 
+const progress = {phase: 'LEARNING', step: 1, total: 3, intervalDays: 0};
+const answer = (fields) => ({translationPortuguese: false, progress, ...fields});
+
 describe('view', () => {
     let view;
 
@@ -41,10 +44,10 @@ describe('view', () => {
 
     describe('showWord', () => {
         it('displays the word, resets the input and the feedback, and focuses the input', () => {
-            view.showFeedback({matching: 'MATCHED', realTranslation: 'chien', learned: false});
+            view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'chien'}));
             byId('translation-input').value = 'old';
 
-            view.showWord('dog');
+            view.showWord('dog', false, progress);
 
             expect(view.getWord()).toBe('dog');
             expect(view.getProposedTranslation()).toBe('');
@@ -56,24 +59,24 @@ describe('view', () => {
 
     describe('speak buttons', () => {
         it('stay hidden until speech is enabled', () => {
-            view.showWord('cão', true);
+            view.showWord('cão', true, progress);
             expect(byId('speak-word-button').hidden).toBe(true);
         });
 
         it('show only for Portuguese texts once enabled', () => {
             view.enableSpeech();
 
-            view.showWord('cão', true);
+            view.showWord('cão', true, progress);
             expect(byId('speak-word-button').hidden).toBe(false);
 
-            view.showWord('chien', false);
+            view.showWord('chien', false, progress);
             expect(byId('speak-word-button').hidden).toBe(true);
 
-            view.showFeedback({matching: 'MATCHED', realTranslation: 'cão', learned: false, translationPortuguese: true});
+            view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'cão', translationPortuguese: true}));
             expect(byId('speak-translation-button').hidden).toBe(false);
             expect(view.getRealTranslation()).toBe('cão');
 
-            view.showWord('chien', false);
+            view.showWord('chien', false, progress);
             expect(byId('speak-translation-button').hidden).toBe(true);
         });
 
@@ -97,15 +100,15 @@ describe('view', () => {
             ['CLOSED', 'closed'],
             ['NOT_MATCHED', 'not-matched'],
         ])('applies the %s style', (matching, cssClass) => {
-            view.showFeedback({matching, realTranslation: 'chien', learned: false});
+            view.showFeedback(answer({matching, realTranslation: 'chien'}));
 
             expect(view.isFeedbackVisible()).toBe(true);
             expect(byId('result-feedback').classList.contains(cssClass)).toBe(true);
         });
 
         it('replaces the previous state style', () => {
-            view.showFeedback({matching: 'MATCHED', realTranslation: 'a', learned: false});
-            view.showFeedback({matching: 'NOT_MATCHED', realTranslation: 'b', learned: false});
+            view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'a'}));
+            view.showFeedback(answer({matching: 'NOT_MATCHED', realTranslation: 'b'}));
 
             expect(byId('result-feedback').classList.contains('matched')).toBe(false);
             expect(byId('result-feedback').classList.contains('not-matched')).toBe(true);
@@ -115,28 +118,45 @@ describe('view', () => {
             expect(byId('submit-button').hidden).toBe(false);
             expect(byId('next-button').hidden).toBe(true);
 
-            view.showFeedback({matching: 'MATCHED', realTranslation: 'chien', learned: false});
+            view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'chien'}));
             expect(byId('submit-button').hidden).toBe(true);
             expect(byId('next-button').hidden).toBe(false);
 
-            view.showWord('cat');
+            view.showWord('cat', false, progress);
             expect(byId('submit-button').hidden).toBe(false);
             expect(byId('next-button').hidden).toBe(true);
         });
 
         it('displays the translation and focuses the next button', () => {
-            view.showFeedback({matching: 'MATCHED', realTranslation: 'chien', learned: false});
+            view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'chien'}));
 
             expect(byId('real-translation-span').textContent).toBe('chien');
             expect(document.activeElement).toBe(byId('next-button'));
         });
 
-        it('shows the learned badge only when learned', () => {
-            view.showFeedback({matching: 'MATCHED', realTranslation: 'a', learned: true});
-            expect(byId('learned-badge').style.display).toBe('');
+        it('displays the message and the updated progress', () => {
+            view.showWord('dog', false, progress);
 
-            view.showFeedback({matching: 'MATCHED', realTranslation: 'a', learned: false});
-            expect(byId('learned-badge').style.display).toBe('none');
+            view.showFeedback(answer({progress: {...progress, step: 2}}), 'Encore 1 bonne réponse');
+
+            expect(byId('progress-message').textContent).toBe('Encore 1 bonne réponse');
+            expect(byId('word-progress-bar').value).toBe(2);
+        });
+    });
+
+    describe('progress', () => {
+        it.each([
+            ['LEARNING', 1, 3, 'Apprentissage'],
+            ['REVIEW', 3, 8, 'Révision'],
+            ['MASTERED', 8, 8, 'Maîtrisé'],
+        ])('shows the %s progress', (phase, step, total, label) => {
+            view.showWord('dog', false, {phase, step, total, intervalDays: 0});
+
+            expect(byId('word-progress-label').textContent).toBe(label);
+            expect(byId('word-progress-bar').getAttribute('aria-label')).toBe(label);
+            expect(byId('word-progress-bar').value).toBe(step);
+            expect(byId('word-progress-bar').max).toBe(total);
+            expect(byId('word-progress-count').textContent).toBe(`${step}/${total}`);
         });
     });
 

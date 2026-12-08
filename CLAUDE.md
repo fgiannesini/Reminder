@@ -48,7 +48,7 @@ wrappers, injectable `fetch`), `js/view.js` (the only DOM access), `js/theme.js`
 
 | Layer    | Classes                                                                                 | Role                                                     |
 |----------|-----------------------------------------------------------------------------------------|----------------------------------------------------------|
-| Domain   | `Word`, `Dictionary`, `Matching`, `CheckResult`, `RemainingStats`, `SmRepetition`, `RecentWordsWindow` | Core learning logic; no framework dependencies |
+| Domain   | `Word`, `Dictionary`, `Matching`, `CheckResult`, `Progress`, `RemainingStats`, `SmRepetition`, `RecentWordsWindow` | Core learning logic; no framework dependencies |
 | Storage  | `storage.StorageHandler` (interface), `storage.WordKey`, `web.storage.DatabaseStorageHandler` | Persistence abstraction and its JPA implementation |
 | Web      | `ReminderController`, DTOs, `SpringMain`                                                | REST API and Spring Boot wiring                          |
 | Original | `OriginalDictionary`, `CsvOriginalWord`                                                 | Loads `dictionary.csv` at startup (duplicates are logged) |
@@ -60,6 +60,9 @@ wrappers, injectable `fetch`), `js/view.js` (the only DOM access), `js/theme.js`
   `Dictionary.check` (find → match → respond → update, returns a `CheckResult`); the controller method is
   `@Transactional` to avoid a second `SELECT` before the `UPDATE`
 - `GET /remaining` — learning statistics
+
+`/next` and `/check` return the word's `Progress` (`phase`, `step`, `total`, `intervalDays`, from `Word.progress()`).
+The backend sends facts only; the frontend writes the sentences (`progressMessage` in `state.js`).
 
 **Word lifecycle — 3 phases:**
 

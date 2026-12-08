@@ -31,6 +31,13 @@
                     id="speak-word-button" type="button">🔊
             </button>
         </nav>
+        <div class="row" id="word-progress" style="visibility: hidden">
+            <small id="word-progress-label"></small>
+            <div class="max">
+                <progress class="large" id="word-progress-bar" max="1" value="0"></progress>
+            </div>
+            <small id="word-progress-count"></small>
+        </div>
     </article>
 
     <div class="field large border">
@@ -46,8 +53,8 @@
             <button aria-label="Écouter la prononciation" class="circle transparent" hidden
                     id="speak-translation-button" type="button">🔊
             </button>
-            <span class="chip small primary no-border" id="learned-badge" style="display: none">appris !</span>
         </nav>
+        <p id="progress-message"></p>
     </article>
 </main>
 

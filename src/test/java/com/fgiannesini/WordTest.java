@@ -206,4 +206,19 @@ class WordTest {
         Assertions.assertEquals(now.plusDays(1), actual.smRepetition().nextReview());
     }
 
+    @ParameterizedTest
+    @CsvSource({
+            "0, 0, 1, LEARNING, 0, 3, 0",
+            "2, 0, 1, LEARNING, 2, 3, 0",
+            "3, 0, 1, REVIEW, 0, 8, 1",
+            "3, 7, 40, REVIEW, 7, 8, 40",
+            "3, 8, 90, MASTERED, 8, 8, 90"
+    })
+    void should_describe_its_progress(int checkedCount, int repetitions, int intervalDays,
+                                      Progress.Phase phase, int step, int total, int expectedIntervalDays) {
+        var word = new Word("ou seja", "c'est à dire", checkedCount,
+                new SmRepetition(null, repetitions, 2.5f, intervalDays));
+
+        Assertions.assertEquals(new Progress(phase, step, total, expectedIntervalDays), word.progress());
+    }
 }

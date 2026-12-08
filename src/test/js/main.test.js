@@ -8,14 +8,17 @@ const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 const neverAnswers = () => new Promise(() => {});
 const pressEnter = () => document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true}));
 
+const progress = {phase: 'LEARNING', step: 2, total: 3, intervalDays: 0};
+const learned = {phase: 'REVIEW', step: 1, total: 8, intervalDays: 1};
+
 const routes = {
     '/reminder/word/remaining': () => json({countToLearn: 2, countToConfirm: 1}),
-    '/reminder/word/next': () => json({value: 'dog', portuguese: false}),
+    '/reminder/word/next': () => json({value: 'dog', portuguese: false, progress}),
     '/reminder/word/check': () => json({
         matching: 'MATCHED',
         realTranslation: 'chien',
-        learned: true,
-        translationPortuguese: false
+        translationPortuguese: false,
+        progress: learned
     }),
 };
 
@@ -77,7 +80,7 @@ describe('main (whole page)', () => {
     });
 
     it('ignores Enter while the next word is loading', async () => {
-        let nextAnswers = () => json({value: 'dog', portuguese: false});
+        let nextAnswers = () => json({value: 'dog', portuguese: false, progress});
         const fetchMock = stubFetch({'/reminder/word/next': () => nextAnswers()});
         await startApp();
         byId('submit-button').click();
@@ -132,14 +135,15 @@ describe('main (whole page)', () => {
         }));
         expect(byId('result-feedback').classList.contains('matched')).toBe(true);
         expect(byId('real-translation-span').textContent).toBe('chien');
-        expect(byId('learned-badge').style.display).toBe('');
+        expect(byId('progress-message').textContent).toBe('Appris ! Prochaine révision demain');
+        expect(byId('word-progress-label').textContent).toBe('Révision');
         expect(byId('translation-input').disabled).toBe(false);
         expect(byId('submit-button').classList.contains('loading')).toBe(false);
     });
 
     it('moves to the next word when clicking "Suivant"', async () => {
         const words = ['dog', 'cat'];
-        stubFetch({'/reminder/word/next': () => json({value: words.shift(), portuguese: false})});
+        stubFetch({'/reminder/word/next': () => json({value: words.shift(), portuguese: false, progress})});
         await startApp();
         byId('submit-button').click();
         await flush();
@@ -176,7 +180,7 @@ describe('main (whole page)', () => {
 
     it('speaks a Portuguese word automatically and again on button click', async () => {
         const speak = stubSpeech();
-        stubFetch({'/reminder/word/next': () => json({value: 'cão', portuguese: true})});
+        stubFetch({'/reminder/word/next': () => json({value: 'cão', portuguese: true, progress})});
         await startApp();
 
         expect(speak).toHaveBeenCalledTimes(1);
@@ -203,8 +207,8 @@ describe('main (whole page)', () => {
             '/reminder/word/check': () => json({
                 matching: 'MATCHED',
                 realTranslation: 'cão',
-                learned: false,
-                translationPortuguese: true
+                translationPortuguese: true,
+                progress
             }),
         });
         await startApp();
@@ -223,7 +227,7 @@ describe('main (whole page)', () => {
 
     it('keeps the speak buttons hidden when speech is not supported', async () => {
         vi.stubGlobal('speechSynthesis', undefined);
-        stubFetch({'/reminder/word/next': () => json({value: 'cão', portuguese: true})});
+        stubFetch({'/reminder/word/next': () => json({value: 'cão', portuguese: true, progress})});
 
         await startApp();
 

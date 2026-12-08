@@ -1,4 +1,6 @@
 package com.fgiannesini.web;
 
-public record WordDto(String value, boolean portuguese) {
+import com.fgiannesini.Progress;
+
+public record WordDto(String value, boolean portuguese, Progress progress) {
 }

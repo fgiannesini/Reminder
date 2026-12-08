@@ -20,7 +20,7 @@ describe('api', () => {
     });
 
     it('posts the translation attempt', async () => {
-        const result = {matching: 'MATCHED', realTranslation: 'chien', learned: false};
+        const result = {matching: 'MATCHED', realTranslation: 'chien'};
         const fetchFn = vi.fn().mockResolvedValue(ok(result));
 
         expect(await createApi(fetchFn).checkTranslation('dog', 'chien')).toEqual(result);

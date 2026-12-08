@@ -2,6 +2,7 @@ package com.fgiannesini.web;
 
 import com.fgiannesini.Dictionary;
 import com.fgiannesini.Matching;
+import com.fgiannesini.Progress;
 import com.fgiannesini.RemainingStats;
 import com.fgiannesini.SmRepetition;
 import com.fgiannesini.Word;
@@ -56,7 +57,8 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
                 .get().uri("/reminder/word/next")
                 .exchange()
                 .expectStatus().isOk()
-                .expectBody(WordDto.class).isEqualTo(new WordDto("ou seja", portuguese));
+                .expectBody(WordDto.class).isEqualTo(new WordDto("ou seja", portuguese,
+                        new Progress(Progress.Phase.LEARNING, 0, 3, 0)));
     }
 
     @Test
@@ -66,7 +68,8 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
                 .body(new TranslationDto("ou seja", "c'est à dire"))
                 .exchange()
                 .expectStatus().isOk()
-                .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "c'est à dire", false, false));
+                .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "c'est à dire", false,
+                        new Progress(Progress.Phase.LEARNING, 1, 3, 0)));
     }
 
     @Test
@@ -78,7 +81,8 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
                 .body(new TranslationDto("c'est à dire", "ou seja"))
                 .exchange()
                 .expectStatus().isOk()
-                .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "ou seja", true, true));
+                .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "ou seja", true,
+                        new Progress(Progress.Phase.REVIEW, 1, 8, 1)));
     }
 
     @Test

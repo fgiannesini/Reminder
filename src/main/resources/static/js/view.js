@@ -1,4 +1,4 @@
-import {ALL_FEEDBACK_CLASSES, feedbackClass, formatCountToConfirm, formatCountToLearn,} from './state.js';
+import {ALL_FEEDBACK_CLASSES, feedbackClass, formatCountToConfirm, formatCountToLearn, phaseLabel,} from './state.js';
 
 export const createView = (doc = document) => {
     const byId = (id) => doc.getElementById(id);
@@ -12,7 +12,11 @@ export const createView = (doc = document) => {
         next: byId('next-button'),
         feedback: byId('result-feedback'),
         realTranslation: byId('real-translation-span'),
-        learnedBadge: byId('learned-badge'),
+        progress: byId('word-progress'),
+        progressLabel: byId('word-progress-label'),
+        progressBar: byId('word-progress-bar'),
+        progressCount: byId('word-progress-count'),
+        progressMessage: byId('progress-message'),
         speakWord: byId('speak-word-button'),
         speakTranslation: byId('speak-translation-button'),
     };
@@ -34,6 +38,15 @@ export const createView = (doc = document) => {
         el.feedback.style.visibility = 'hidden';
         el.feedback.classList.remove(...ALL_FEEDBACK_CLASSES);
         el.speakTranslation.hidden = true;
+    };
+
+    const showProgress = ({phase, step, total}) => {
+        el.progressLabel.textContent = phaseLabel(phase);
+        el.progressBar.max = total;
+        el.progressBar.value = step;
+        el.progressBar.setAttribute('aria-label', phaseLabel(phase));
+        el.progressCount.textContent = `${step}/${total}`;
+        el.progress.style.visibility = 'visible';
     };
 
     return {
@@ -60,8 +73,9 @@ export const createView = (doc = document) => {
 
         getWord: () => el.word.textContent,
         getRealTranslation: () => el.realTranslation.textContent,
-        showWord: (word, portuguese = false) => {
+        showWord: (word, portuguese, progress) => {
             el.word.textContent = word;
+            showProgress(progress);
             setSpeakVisible(el.speakWord, portuguese);
             hideFeedback();
             el.input.value = '';
@@ -82,7 +96,8 @@ export const createView = (doc = document) => {
         isNextEnabled: () => !el.next.disabled,
 
         isFeedbackVisible: () => el.feedback.style.visibility !== 'hidden',
-        showFeedback: ({matching, realTranslation, learned, translationPortuguese = false}) => {
+        showFeedback: ({matching, realTranslation, translationPortuguese, progress}, message) => {
+            showProgress(progress);
             setSpeakVisible(el.speakTranslation, translationPortuguese);
             setStep(true);
             el.feedback.style.visibility = 'visible';
@@ -90,7 +105,7 @@ export const createView = (doc = document) => {
             const cssClass = feedbackClass(matching);
             if (cssClass) el.feedback.classList.add(cssClass);
             el.realTranslation.textContent = realTranslation;
-            el.learnedBadge.style.display = learned ? '' : 'none';
+            el.progressMessage.textContent = message;
             if (el.feedback.getBoundingClientRect().bottom > window.innerHeight) {
                 el.feedback.scrollIntoView({behavior: 'smooth', block: 'nearest'});
             }

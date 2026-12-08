@@ -66,6 +66,17 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
         return checkedCount < REPETITION_LIMIT_TO_LEARN;
     }
 
+    public Progress progress() {
+        if (isLearningPhase()) {
+            return new Progress(Progress.Phase.LEARNING, checkedCount, REPETITION_LIMIT_TO_LEARN, 0);
+        }
+        var phase = smRepetition.repetitions() < SmRepetition.MASTERY_REPETITIONS
+                ? Progress.Phase.REVIEW
+                : Progress.Phase.MASTERED;
+        return new Progress(phase, smRepetition.repetitions(), SmRepetition.MASTERY_REPETITIONS,
+                smRepetition.intervalDays());
+    }
+
     public Word reset() {
         if (isLearningPhase()) {
             return withCheckedCount(0);

@@ -20,7 +20,7 @@ public class ReminderController {
     @GetMapping("/next")
     public WordDto next() {
         var word = dictionary.next();
-        return new WordDto(word.wordToLearn(), word.wordToLearnPortuguese());
+        return new WordDto(word.wordToLearn(), word.wordToLearnPortuguese(), word.progress());
     }
 
     // One transaction around find + update: the entity stays managed, so save() does not re-SELECT it
@@ -29,8 +29,8 @@ public class ReminderController {
     public TranslationResponseDto check(@RequestBody TranslationDto translation) {
         var result = dictionary.check(translation.wordToLearn(), translation.proposedTranslation());
         var word = result.word();
-        return new TranslationResponseDto(result.matching(), word.translation(), !word.isLearningPhase(),
-                word.translationPortuguese());
+        return new TranslationResponseDto(result.matching(), word.translation(),
+                word.translationPortuguese(), word.progress());
     }
 
     @GetMapping("/remaining")
