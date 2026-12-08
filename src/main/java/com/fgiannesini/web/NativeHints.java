@@ -17,6 +17,8 @@ public class NativeHints {
         public void registerHints(RuntimeHints hints, @Nullable ClassLoader classLoader) {
             hints.resources().registerPattern("dictionary.csv");
             hints.resources().registerPattern("static/**");
+            // Spring Data reads the bytecode of a projection interface to find its properties
+            hints.resources().registerPattern("com/fgiannesini/web/storage/WordKeyProjection.class");
             hints.resources().registerResourceBundle("opencsv");
             hints.reflection().registerType(CsvOriginalWord.class, MemberCategory.values());
         }
