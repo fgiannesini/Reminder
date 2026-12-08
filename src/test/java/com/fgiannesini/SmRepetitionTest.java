@@ -48,6 +48,15 @@ class SmRepetitionTest {
     }
 
     @Test
+    void should_cap_the_interval_at_180_days() {
+        var sm = new SmRepetition(LocalDateTime.MIN, 5, 3.0f, 131);
+        var now = LocalDateTime.now();
+        var result = sm.apply(5, now);
+        Assertions.assertEquals(180, result.intervalDays());
+        Assertions.assertEquals(now.plusDays(180), result.nextReview());
+    }
+
+    @Test
     void should_apply_failure_penalises_ease_factor_and_resets_repetitions() {
         var sm = new SmRepetition(LocalDateTime.MIN, 2, 2.5f, 1);
         var now = LocalDateTime.now();

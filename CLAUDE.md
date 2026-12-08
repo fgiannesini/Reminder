@@ -69,7 +69,7 @@ The backend sends facts only; the frontend writes the sentences (`progressMessag
 1. **Learning** (`checkedCount < 3`): `MATCHED`/`CLOSED` increments `checkedCount`; `NOT_MATCHED` resets it to 0.
    Reaching 3 triggers graduation: SM-2 starts with the first `apply()` call.
 2. **Confirmation / SM-2** (`smRepetitions` 1–7): each answer runs the SM-2 algorithm in `SmRepetition.apply()`.
-   Intervals are adaptive (1 day → 6 days → `interval * easeFactor`). Wrong answers (`quality < 3`) reset
+   Intervals are adaptive (1 day → 6 days → `interval * easeFactor`, capped at 180 days). Wrong answers (`quality < 3`) reset
    `smRepetitions` to 0 and penalise `easeFactor`.
 3. **Mastered** (`smRepetitions >= 8`): word excluded from selection permanently.
 
