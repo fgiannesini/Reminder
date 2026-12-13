@@ -2,6 +2,7 @@ package com.fgiannesini;
 
 import com.fgiannesini.storage.StorageHandler;
 import com.fgiannesini.storage.WordKey;
+
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
@@ -63,9 +64,13 @@ public final class Dictionary {
         return word;
     }
 
-    public CheckResult check(String wordToLearn, String proposedTranslation) {
+    public CheckResult check(String wordToLearn, String proposedTranslation, boolean secondAttempt) {
         var word = storageHandler.find(wordToLearn);
         var matching = word.getMatching(proposedTranslation);
+        if (matching == Matching.ALMOST) {
+            if (!secondAttempt) return new CheckResult(matching, word);
+            matching = Matching.NOT_MATCHED;
+        }
         var updatedWord = word.respond(matching, LocalDateTime.now());
         storageHandler.update(updatedWord);
         return new CheckResult(matching, updatedWord);

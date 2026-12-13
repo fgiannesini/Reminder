@@ -1,4 +1,11 @@
-import {ALL_FEEDBACK_CLASSES, feedbackClass, formatCountToConfirm, formatCountToLearn, phaseLabel,} from './state.js';
+import {
+    ALL_FEEDBACK_CLASSES,
+    feedbackClass,
+    formatCountToConfirm,
+    formatCountToLearn,
+    phaseLabel,
+    RETRY_MESSAGE,
+} from './state.js';
 
 export const createView = (doc = document) => {
     const byId = (id) => doc.getElementById(id);
@@ -38,6 +45,18 @@ export const createView = (doc = document) => {
         el.feedback.style.visibility = 'hidden';
         el.feedback.classList.remove(...ALL_FEEDBACK_CLASSES);
         el.speakTranslation.hidden = true;
+    };
+
+    const showPanel = (matching, title, message) => {
+        el.feedback.style.visibility = 'visible';
+        el.feedback.classList.remove(...ALL_FEEDBACK_CLASSES);
+        const cssClass = feedbackClass(matching);
+        if (cssClass) el.feedback.classList.add(cssClass);
+        el.realTranslation.textContent = title;
+        el.progressMessage.textContent = message;
+        if (el.feedback.getBoundingClientRect().bottom > window.innerHeight) {
+            el.feedback.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+        }
     };
 
     const showProgress = ({phase, step, total}) => {
@@ -95,20 +114,19 @@ export const createView = (doc = document) => {
         },
         isNextEnabled: () => !el.next.disabled,
 
-        isFeedbackVisible: () => el.feedback.style.visibility !== 'hidden',
+        // The result panel is also used by a retry, where the answer is not checked yet
+        isAnswerChecked: () => !el.next.hidden,
+        focusInput: () => el.input.focus(),
+        showRetry: () => {
+            setStep(false);
+            el.speakTranslation.hidden = true;
+            showPanel('ALMOST', RETRY_MESSAGE, '');
+        },
         showFeedback: ({matching, realTranslation, translationPortuguese, progress}, message) => {
             showProgress(progress);
             setSpeakVisible(el.speakTranslation, translationPortuguese);
             setStep(true);
-            el.feedback.style.visibility = 'visible';
-            el.feedback.classList.remove(...ALL_FEEDBACK_CLASSES);
-            const cssClass = feedbackClass(matching);
-            if (cssClass) el.feedback.classList.add(cssClass);
-            el.realTranslation.textContent = realTranslation;
-            el.progressMessage.textContent = message;
-            if (el.feedback.getBoundingClientRect().bottom > window.innerHeight) {
-                el.feedback.scrollIntoView({behavior: 'smooth', block: 'nearest'});
-            }
+            showPanel(matching, realTranslation, message);
             el.next.focus();
         },
 

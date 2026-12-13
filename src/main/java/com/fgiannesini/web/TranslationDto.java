@@ -1,4 +1,6 @@
 package com.fgiannesini.web;
 
-public record TranslationDto(String wordToLearn, String proposedTranslation) {
+import org.jspecify.annotations.Nullable;
+
+public record TranslationDto(String wordToLearn, String proposedTranslation, @Nullable Boolean secondAttempt) {
 }

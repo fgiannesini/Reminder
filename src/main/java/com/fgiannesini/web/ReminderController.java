@@ -1,6 +1,7 @@
 package com.fgiannesini.web;
 
 import com.fgiannesini.Dictionary;
+import com.fgiannesini.Matching;
 import com.fgiannesini.RemainingStats;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,8 +28,13 @@ public class ReminderController {
     @Transactional
     @PostMapping("/check")
     public TranslationResponseDto check(@RequestBody TranslationDto translation) {
-        var result = dictionary.check(translation.wordToLearn(), translation.proposedTranslation());
+        var result = dictionary.check(translation.wordToLearn(), translation.proposedTranslation(),
+                Boolean.TRUE.equals(translation.secondAttempt()));
         var word = result.word();
+        // The answer is not graded yet: do not reveal the translation
+        if (result.matching() == Matching.ALMOST) {
+            return new TranslationResponseDto(result.matching(), null, false, word.progress());
+        }
         return new TranslationResponseDto(result.matching(), word.translation(),
                 word.translationPortuguese(), word.progress());
     }

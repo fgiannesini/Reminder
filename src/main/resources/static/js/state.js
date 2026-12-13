@@ -2,11 +2,14 @@ const FEEDBACK_CLASSES = {
     MATCHED: 'matched',
     NOT_MATCHED: 'not-matched',
     CLOSED: 'closed',
+    ALMOST: 'almost',
 };
 
 export const ALL_FEEDBACK_CLASSES = Object.values(FEEDBACK_CLASSES);
 
 export const feedbackClass = (matching) => FEEDBACK_CLASSES[matching] ?? null;
+
+export const RETRY_MESSAGE = 'Presque, vérifiez l’orthographe';
 
 const PHASE_LABELS = {
     LEARNING: 'Apprentissage',

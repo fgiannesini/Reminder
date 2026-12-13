@@ -9,6 +9,8 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
                    boolean wordToLearnPortuguese) {
 
     private static final int REPETITION_LIMIT_TO_LEARN = 3;
+    // Under this length, one wrong letter too often makes another word
+    private static final int MIN_LENGTH_TO_TOLERATE_A_TYPO = 4;
     private static final Pattern NON_LETTER = Pattern.compile("[^\\p{L}]");
     private static final Pattern ACCENT_MARK = Pattern.compile("\\p{M}");
 
@@ -33,10 +35,20 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
         return NON_LETTER.matcher(string.toLowerCase()).replaceAll("");
     }
 
-    private static boolean isClosed(String cleanedWord, String cleanedTranslation) {
-        String normalizedWord = cleanAccents(cleanedWord);
-        String normalizedTranslation = cleanAccents(cleanedTranslation);
-        return normalizedWord.equals(normalizedTranslation);
+    // One letter replaced, missing or added, or two neighbours swapped. Expects two different strings.
+    private static boolean isOneTypoAway(String input, String expected) {
+        if (Math.abs(input.length() - expected.length()) > 1) return false;
+        int shorterLength = Math.min(input.length(), expected.length());
+        int i = 0;
+        while (i < shorterLength && input.charAt(i) == expected.charAt(i)) i++;
+        if (input.length() > expected.length()) return input.substring(i + 1).equals(expected.substring(i));
+        if (input.length() < expected.length()) return input.substring(i).equals(expected.substring(i + 1));
+        boolean replaced = input.substring(i + 1).equals(expected.substring(i + 1));
+        boolean swapped = i + 1 < shorterLength
+                && input.charAt(i) == expected.charAt(i + 1)
+                && input.charAt(i + 1) == expected.charAt(i)
+                && input.substring(i + 2).equals(expected.substring(i + 2));
+        return replaced || swapped;
     }
 
     private static String cleanAccents(String toClean) {
@@ -58,7 +70,12 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
         String cleanedWord = cleanPunctuationAndSpaces(wordToCheck);
         String cleanedInput = cleanPunctuationAndSpaces(inputToCheck);
         if (cleanedInput.equals(cleanedWord)) return Matching.MATCHED;
-        if (isClosed(cleanedInput, cleanedWord)) return Matching.CLOSED;
+        String plainWord = cleanAccents(cleanedWord);
+        String plainInput = cleanAccents(cleanedInput);
+        if (plainInput.equals(plainWord)) return Matching.CLOSED;
+        if (plainWord.length() >= MIN_LENGTH_TO_TOLERATE_A_TYPO && isOneTypoAway(plainInput, plainWord)) {
+            return Matching.ALMOST;
+        }
         return Matching.NOT_MATCHED;
     }
 
@@ -104,7 +121,7 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
     }
 
     public Word respond(Matching matching, LocalDateTime now) {
-        if (matching == Matching.NOT_MATCHED && isLearningPhase()) return reset();
+        if (matching.quality() < SmRepetition.PASSING_QUALITY && isLearningPhase()) return reset();
         return checked(matching.quality(), now);
     }
 

@@ -27,8 +27,16 @@ describe('api', () => {
         expect(fetchFn).toHaveBeenCalledWith('/reminder/word/check', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({proposedTranslation: 'chien', wordToLearn: 'dog'}),
+            body: JSON.stringify({proposedTranslation: 'chien', wordToLearn: 'dog', secondAttempt: false}),
         });
+    });
+
+    it('tells the server about a second attempt', async () => {
+        const fetchFn = vi.fn().mockResolvedValue(ok({matching: 'MATCHED'}));
+
+        await createApi(fetchFn).checkTranslation('dog', 'chien', true);
+
+        expect(JSON.parse(fetchFn.mock.calls[0][1].body).secondAttempt).toBe(true);
     });
 
     it('throws the server message on a non-OK response', async () => {

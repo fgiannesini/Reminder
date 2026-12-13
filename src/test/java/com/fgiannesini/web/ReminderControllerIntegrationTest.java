@@ -1,11 +1,6 @@
 package com.fgiannesini.web;
 
-import com.fgiannesini.Dictionary;
-import com.fgiannesini.Matching;
-import com.fgiannesini.Progress;
-import com.fgiannesini.RemainingStats;
-import com.fgiannesini.SmRepetition;
-import com.fgiannesini.Word;
+import com.fgiannesini.*;
 import com.fgiannesini.storage.StorageHandler;
 import com.fgiannesini.web.storage.WordRepository;
 import jakarta.persistence.EntityManagerFactory;
@@ -21,6 +16,7 @@ import org.springframework.test.web.servlet.client.RestTestClient;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 
 @AutoConfigureRestTestClient
@@ -65,7 +61,8 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
     public void Should_post_a_valid_translation() {
         restTestClient
                 .post().uri("/reminder/word/check")
-                .body(new TranslationDto("ou seja", "c'est à dire"))
+                // A page opened before the second attempt existed does not send the field
+                .body(Map.of("wordToLearn", "ou seja", "proposedTranslation", "c'est à dire"))
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "c'est à dire", false,
@@ -78,7 +75,7 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
 
         restTestClient
                 .post().uri("/reminder/word/check")
-                .body(new TranslationDto("c'est à dire", "ou seja"))
+                .body(new TranslationDto("c'est à dire", "ou seja", false))
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "ou seja", true,
@@ -92,11 +89,30 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
 
         restTestClient
                 .post().uri("/reminder/word/check")
-                .body(new TranslationDto("ou seja", "c'est à dire"))
+                .body(new TranslationDto("ou seja", "c'est à dire", false))
                 .exchange()
                 .expectStatus().isOk();
 
         Assertions.assertEquals(2, statistics.getPrepareStatementCount() - before);
+    }
+
+    @Test
+    public void Should_offer_a_second_attempt_without_revealing_the_translation() {
+        restTestClient
+                .post().uri("/reminder/word/check")
+                .body(new TranslationDto("ou seja", "c'est à dir", false))
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.ALMOST, null, false,
+                        new Progress(Progress.Phase.LEARNING, 0, 3, 0)));
+
+        restTestClient
+                .post().uri("/reminder/word/check")
+                .body(new TranslationDto("ou seja", "c'est à dir", true))
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.NOT_MATCHED, "c'est à dire", false,
+                        new Progress(Progress.Phase.LEARNING, 0, 3, 0)));
     }
 
     @Test

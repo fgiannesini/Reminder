@@ -36,12 +36,18 @@ const startApp = async () => {
 };
 
 describe('main (whole page)', () => {
+    let documentListeners;
+
     beforeEach(() => {
+        // The document outlives each test: without their removal, the pages of earlier tests still react to Enter
+        documentListeners = vi.spyOn(document, 'addEventListener');
         loadPage();
         vi.stubGlobal('matchMedia', () => ({matches: false, addEventListener: () => {}}));
     });
 
     afterEach(() => {
+        documentListeners.mock.calls.forEach(([type, listener]) => document.removeEventListener(type, listener));
+        documentListeners.mockRestore();
         vi.unstubAllGlobals();
     });
 
@@ -131,7 +137,7 @@ describe('main (whole page)', () => {
         await flush();
 
         expect(fetchMock).toHaveBeenCalledWith('/reminder/word/check', expect.objectContaining({
-            body: JSON.stringify({proposedTranslation: 'chien', wordToLearn: 'dog'}),
+            body: JSON.stringify({proposedTranslation: 'chien', wordToLearn: 'dog', secondAttempt: false}),
         }));
         expect(byId('result-feedback').classList.contains('matched')).toBe(true);
         expect(byId('real-translation-span').textContent).toBe('chien');
@@ -258,6 +264,62 @@ describe('main (whole page)', () => {
         await flush();
 
         expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    const almost = () => json({matching: 'ALMOST', realTranslation: null, translationPortuguese: false, progress});
+    const sentSecondAttempts = (fetchMock) => fetchMock.mock.calls
+        .filter(([url]) => url === '/reminder/word/check')
+        .map(([, options]) => JSON.parse(options.body).secondAttempt);
+    const submit = async () => {
+        byId('submit-button').click();
+        await flush();
+    };
+
+    it('offers a second attempt after a near miss', async () => {
+        const answers = [almost, routes['/reminder/word/check']];
+        const fetchMock = stubFetch({'/reminder/word/check': () => answers.shift()()});
+        await startApp();
+        byId('translation-input').value = 'chein';
+
+        await submit();
+
+        expect(byId('result-feedback').classList.contains('almost')).toBe(true);
+        expect(byId('word-progress-count').textContent).toBe('2/3');
+        expect(byId('translation-input').value).toBe('chein');
+        expect(document.activeElement).toBe(byId('translation-input'));
+
+        await submit();
+
+        expect(sentSecondAttempts(fetchMock)).toEqual([false, true]);
+        expect(byId('result-feedback').classList.contains('matched')).toBe(true);
+    });
+
+    it('does not skip the word with Enter during the second attempt', async () => {
+        const fetchMock = stubFetch({'/reminder/word/check': almost});
+        await startApp();
+        await submit();
+        byId('translation-input').blur();
+        fetchMock.mockClear();
+
+        pressEnter();
+        await flush();
+
+        expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('starts again with a first attempt on the next word and after a graded answer', async () => {
+        const answers = [almost, routes['/reminder/word/check'], routes['/reminder/word/check'], almost, routes['/reminder/word/check']];
+        const fetchMock = stubFetch({'/reminder/word/check': () => answers.shift()()});
+        await startApp();
+        await submit();
+        await submit();
+        await submit();
+        byId('next-button').click();
+        await flush();
+        await submit();
+        await submit();
+
+        expect(sentSecondAttempts(fetchMock)).toEqual([false, true, false, false, true]);
     });
 
     it('shows the server error and re-enables the controls when the check fails', async () => {

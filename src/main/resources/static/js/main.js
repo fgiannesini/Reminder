@@ -10,6 +10,7 @@ const api = createApi();
 const view = createView();
 const speaker = createSpeaker();
 let currentProgress;
+let secondAttempt = false;
 
 const refreshRemaining = async () => {
     try {
@@ -25,6 +26,7 @@ const loadNextWord = async () => {
     try {
         const {value, portuguese, progress} = await api.fetchNextWord();
         currentProgress = progress;
+        secondAttempt = false;
         view.showWord(value, portuguese, progress);
         if (portuguese) speaker.speak(value);
     } catch (error) {
@@ -39,8 +41,15 @@ const submitTranslation = async () => {
     view.setSubmitLoading(true);
     const proposedTranslation = view.getProposedTranslation();
     view.setInputDisabled(true);
+    let retry = false;
     try {
-        const result = await api.checkTranslation(view.getWord(), proposedTranslation);
+        const result = await api.checkTranslation(view.getWord(), proposedTranslation, secondAttempt);
+        retry = result.matching === 'ALMOST';
+        secondAttempt = retry;
+        if (retry) {
+            view.showRetry();
+            return;
+        }
         view.showFeedback(result, progressMessage(currentProgress, result.matching, result.progress));
         currentProgress = result.progress;
         if (result.translationPortuguese) speaker.speak(result.realTranslation);
@@ -50,6 +59,8 @@ const submitTranslation = async () => {
     } finally {
         view.setSubmitLoading(false);
         view.setInputDisabled(false);
+        // Only once enabled again: disabling the input took its focus away
+        if (retry) view.focusInput();
     }
 };
 
@@ -62,7 +73,7 @@ if (speaker.isSupported) {
 view.onSubmit(submitTranslation);
 view.onNext(loadNextWord);
 view.onEnterOutsideInput(() => {
-    if (!view.isNextEnabled() || !view.isFeedbackVisible()) return false;
+    if (!view.isNextEnabled() || !view.isAnswerChecked()) return false;
     loadNextWord();
     return true;
 });

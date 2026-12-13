@@ -11,6 +11,7 @@ describe('feedbackClass', () => {
         ['MATCHED', 'matched'],
         ['CLOSED', 'closed'],
         ['NOT_MATCHED', 'not-matched'],
+        ['ALMOST', 'almost'],
     ])('maps %s to %s', (matching, expected) => {
         expect(feedbackClass(matching)).toBe(expected);
     });

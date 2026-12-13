@@ -26,7 +26,7 @@ class WordTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
-            "c'est à dir",
+            "c'est à di",
             "",
             " ",
             ",",
@@ -34,6 +34,37 @@ class WordTest {
     void should_not_validate_french_if_input_has_mistakes(String input) {
         Word word = new Word("ou seja", "c'est à dire");
         Assertions.assertEquals(Matching.NOT_MATCHED, word.getMatching(input));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "c'est à dare",
+            "c'est à dir",
+            "c'est à direz",
+            "c'est à drie",
+            "c est a dir",
+    })
+    void should_be_almost_matching_when_one_letter_is_wrong_missing_added_or_swapped(String input) {
+        Word word = new Word("ou seja", "c'est à dire");
+        Assertions.assertEquals(Matching.ALMOST, word.getMatching(input));
+    }
+
+    @Test
+    void should_be_almost_matching_from_four_letters() {
+        var fourLetterTranslation = new Word("chatte", "gata");
+        Assertions.assertEquals(Matching.ALMOST, fourLetterTranslation.getMatching("gato"));
+    }
+
+    @Test
+    void should_not_tolerate_a_wrong_letter_under_four_letters() {
+        var threeLetterTranslation = new Word("soleil", "sol");
+        Assertions.assertEquals(Matching.NOT_MATCHED, threeLetterTranslation.getMatching("sor"));
+    }
+
+    @Test
+    void should_be_almost_matching_one_of_two_translations() {
+        Word word = new Word("verificar", "confirmer, vérifier");
+        Assertions.assertEquals(Matching.ALMOST, word.getMatching("verifer"));
     }
 
     @Test
@@ -177,6 +208,15 @@ class WordTest {
         Word word = new Word("ou seja", "c'est à dire", 1, new SmRepetition(null, 0, 2.5f, 1));
         Word actual = word.respond(Matching.CLOSED, LocalDateTime.now());
         Assertions.assertEquals(2, actual.checkedCount());
+    }
+
+    @Test
+    void should_respond_almost_resets_count_in_learning_phase() {
+        var checkedOnce = new Word("desligar", "éteindre", 1, SmRepetition.DEFAULT);
+
+        Word actual = checkedOnce.respond(Matching.ALMOST, LocalDateTime.now());
+
+        Assertions.assertEquals(0, actual.checkedCount());
     }
 
     @Test

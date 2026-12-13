@@ -109,6 +109,8 @@ npm ci && npm test  # frontend unit tests (Vitest + happy-dom)
 
 - The app seeds and **deletes** rows at startup to match `dictionary.csv`. Never point a local run at a real database.
   The driver overrides `POSTGRES_*` for this reason.
+- An answer one letter away is not graded: the panel says "Presque" and the next `answer` on the same word is the
+  second attempt.
 - Pressing Enter in the input again after a result re-grades the same card. This is intended (it recovers progress lost
   to a typo): not a bug to fix. Send `next` between two answers to grade two different cards.
 - The word served is random among 5 candidates, and `next` can serve the same word again. Don't assert a specific word;

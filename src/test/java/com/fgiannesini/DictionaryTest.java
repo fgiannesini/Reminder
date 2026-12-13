@@ -3,12 +3,15 @@ package com.fgiannesini;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.stream.Stream;
 
 class DictionaryTest {
+
+    private static Word inverse(String wordToLearn, String translation) {
+        return new Word(wordToLearn, translation, 0, SmRepetition.DEFAULT, false);
+    }
 
     @Test
     void should_create_and_store_all_words_if_not_existing() {
@@ -44,10 +47,6 @@ class DictionaryTest {
                 .filter(w -> w.wordToLearn().equals("sítio"))
                 .findFirst().orElseThrow();
         Assertions.assertFalse(sitio.translationPortuguese());
-    }
-
-    private static Word inverse(String wordToLearn, String translation) {
-        return new Word(wordToLearn, translation, 0, SmRepetition.DEFAULT, false);
     }
 
     @Test
@@ -127,7 +126,7 @@ class DictionaryTest {
         var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre"));
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
 
-        var result = dictionary.check("desligar", "eteindre");
+        var result = dictionary.check("desligar", "eteindre", false);
 
         Assertions.assertEquals(Matching.CLOSED, result.matching());
         Assertions.assertEquals(1, result.word().checkedCount());
@@ -139,10 +138,34 @@ class DictionaryTest {
         var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre", 2, SmRepetition.DEFAULT));
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
 
-        var result = dictionary.check("desligar", "autre");
+        var result = dictionary.check("desligar", "autre", false);
 
         Assertions.assertEquals(Matching.NOT_MATCHED, result.matching());
         Assertions.assertEquals(0, result.word().checkedCount());
+    }
+
+    @Test
+    void should_not_store_anything_on_a_first_almost_matching_attempt() {
+        var checkedTwice = new Word("desligar", "éteindre", 2, SmRepetition.DEFAULT);
+        var storageHandler = new MemoryStorageHandler(checkedTwice);
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+
+        var result = dictionary.check("desligar", "éteindr", false);
+
+        Assertions.assertEquals(new CheckResult(Matching.ALMOST, checkedTwice), result);
+        Assertions.assertNull(storageHandler.getUpdatedWord());
+    }
+
+    @Test
+    void should_fail_a_second_almost_matching_attempt() {
+        var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre", 2, SmRepetition.DEFAULT));
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+
+        var result = dictionary.check("desligar", "éteindr", true);
+
+        Assertions.assertEquals(Matching.NOT_MATCHED, result.matching());
+        Assertions.assertEquals(0, result.word().checkedCount());
+        Assertions.assertEquals(result.word(), storageHandler.getUpdatedWord());
     }
 
     @Test

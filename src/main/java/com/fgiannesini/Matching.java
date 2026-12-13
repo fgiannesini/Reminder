@@ -6,6 +6,8 @@ import java.util.List;
 public enum Matching {
     MATCHED(SmRepetition.MAX_QUALITY),
     CLOSED(SmRepetition.PASSING_QUALITY),
+    // One letter away: the user gets a second attempt before being graded
+    ALMOST(0),
     NOT_MATCHED(0);
 
     private final int quality;

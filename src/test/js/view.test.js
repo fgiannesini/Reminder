@@ -51,7 +51,7 @@ describe('view', () => {
 
             expect(view.getWord()).toBe('dog');
             expect(view.getProposedTranslation()).toBe('');
-            expect(view.isFeedbackVisible()).toBe(false);
+            expect(byId('result-feedback').style.visibility).toBe('hidden');
             expect(byId('result-feedback').classList.contains('matched')).toBe(false);
             expect(document.activeElement).toBe(byId('translation-input'));
         });
@@ -102,7 +102,8 @@ describe('view', () => {
         ])('applies the %s style', (matching, cssClass) => {
             view.showFeedback(answer({matching, realTranslation: 'chien'}));
 
-            expect(view.isFeedbackVisible()).toBe(true);
+            expect(view.isAnswerChecked()).toBe(true);
+            expect(byId('result-feedback').style.visibility).toBe('visible');
             expect(byId('result-feedback').classList.contains(cssClass)).toBe(true);
         });
 
@@ -141,6 +142,32 @@ describe('view', () => {
 
             expect(byId('progress-message').textContent).toBe('Encore 1 bonne réponse');
             expect(byId('word-progress-bar').value).toBe(2);
+        });
+    });
+
+    describe('showRetry', () => {
+        it('asks to check the spelling and keeps the answer editable', () => {
+            view.enableSpeech();
+            view.showWord('dog', false, progress);
+            byId('translation-input').value = 'chein';
+            view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'chien', translationPortuguese: true}));
+
+            view.showRetry();
+
+            expect(byId('result-feedback').classList.contains('almost')).toBe(true);
+            expect(byId('result-feedback').classList.contains('matched')).toBe(false);
+            expect(byId('real-translation-span').textContent).toBe('Presque, vérifiez l’orthographe');
+            expect(byId('progress-message').textContent).toBe('');
+            expect(byId('speak-translation-button').hidden).toBe(true);
+            expect(byId('submit-button').hidden).toBe(false);
+            expect(view.isAnswerChecked()).toBe(false);
+            expect(view.getProposedTranslation()).toBe('chein');
+        });
+
+        it('lets the input take the focus back', () => {
+            view.focusInput();
+
+            expect(document.activeElement).toBe(byId('translation-input'));
         });
     });
 

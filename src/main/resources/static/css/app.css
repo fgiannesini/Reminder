@@ -27,9 +27,14 @@ button[hidden] {
     --state: #e53935;
 }
 
+#result-feedback.almost {
+    --state: #1e88e5;
+}
+
 #result-feedback.matched,
 #result-feedback.closed,
-#result-feedback.not-matched {
+#result-feedback.not-matched,
+#result-feedback.almost {
     border-color: var(--state);
     background-color: color-mix(in srgb, var(--state) 16%, var(--surface));
 }
@@ -55,6 +60,10 @@ button[hidden] {
 
 #result-feedback.not-matched .feedback-icon::before {
     content: '✗';
+}
+
+#result-feedback.almost .feedback-icon::before {
+    content: '↻';
 }
 
 /* Beer's own spinner (progress.circle) sits in each button; only show it while a request is in flight */
