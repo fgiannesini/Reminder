@@ -229,9 +229,9 @@ class WordTest {
     @ParameterizedTest
     @CsvSource({
             "MATCHED, 2.6",
-            "CLOSED, 2.36",
+            "CLOSED, 2.6",
     })
-    void should_grade_the_answer_according_to_its_matching_in_review_phase(Matching matching, float expectedEaseFactor) {
+    void should_grade_a_missing_accent_like_an_exact_answer_in_review_phase(Matching matching, float expectedEaseFactor) {
         Word word = new Word("ou seja", "c'est à dire", 3, new SmRepetition(LocalDateTime.MIN, 2, 2.5f, 1));
         Word actual = word.respond(matching, LocalDateTime.now());
         Assertions.assertEquals(expectedEaseFactor, actual.smRepetition().easeFactor(), 0.001f);

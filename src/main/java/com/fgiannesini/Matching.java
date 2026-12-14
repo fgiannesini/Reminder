@@ -5,7 +5,7 @@ import java.util.List;
 
 public enum Matching {
     MATCHED(SmRepetition.MAX_QUALITY),
-    CLOSED(SmRepetition.PASSING_QUALITY),
+    CLOSED(SmRepetition.MAX_QUALITY),
     ALMOST(0),
     NOT_MATCHED(0);
 
