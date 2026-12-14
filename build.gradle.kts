@@ -33,6 +33,7 @@ dependencies {
     implementation(libs.spring.boot.starter.web)
     implementation(libs.spring.boot.starter.data.jpa)
     implementation(libs.opencsv)
+    implementation(libs.commons.text)
 
     testImplementation(libs.spring.boot.test.data.jpa)
     testImplementation(libs.spring.boot.test.restclient)

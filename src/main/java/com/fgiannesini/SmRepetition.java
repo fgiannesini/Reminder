@@ -12,8 +12,6 @@ public record SmRepetition(LocalDateTime nextReview, int repetitions, float ease
 
     private static final int FIRST_INTERVAL_DAYS = 1;
     private static final int SECOND_INTERVAL_DAYS = 6;
-    // SM-2 has no upper bound: without one, a well known word is not reviewed for years
-    private static final int MAX_INTERVAL_DAYS = 180;
     private static final float MIN_EASE_FACTOR = 1.3f;
     private static final float EF_SUCCESS_DELTA = 0.1f;
     private static final float EF_FAILURE_PENALTY = 0.2f;
@@ -26,7 +24,7 @@ public record SmRepetition(LocalDateTime nextReview, int repetitions, float ease
             int newInterval = switch (repetitions) {
                 case 0 -> FIRST_INTERVAL_DAYS;
                 case 1 -> SECOND_INTERVAL_DAYS;
-                default -> Math.min(MAX_INTERVAL_DAYS, Math.round(intervalDays * easeFactor));
+                default -> Math.round(intervalDays * easeFactor);
             };
             float newEF = Math.max(MIN_EASE_FACTOR, easeFactor + EF_SUCCESS_DELTA - qualityPenalty(quality));
             return new SmRepetition(now.plusDays(newInterval), newRep, newEF, newInterval);

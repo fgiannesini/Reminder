@@ -59,7 +59,6 @@ const submitTranslation = async () => {
     } finally {
         view.setSubmitLoading(false);
         view.setInputDisabled(false);
-        // Only once enabled again: disabling the input took its focus away
         if (retry) view.focusInput();
     }
 };

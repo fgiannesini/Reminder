@@ -29,9 +29,8 @@ public class ReminderController {
     @PostMapping("/check")
     public TranslationResponseDto check(@RequestBody TranslationDto translation) {
         var result = dictionary.check(translation.wordToLearn(), translation.proposedTranslation(),
-                Boolean.TRUE.equals(translation.secondAttempt()));
+                translation.secondAttempt());
         var word = result.word();
-        // The answer is not graded yet: do not reveal the translation
         if (result.matching() == Matching.ALMOST) {
             return new TranslationResponseDto(result.matching(), null, false, word.progress());
         }

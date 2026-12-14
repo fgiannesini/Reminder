@@ -16,7 +16,6 @@ import org.springframework.test.web.servlet.client.RestTestClient;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 
 
 @AutoConfigureRestTestClient
@@ -61,8 +60,7 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
     public void Should_post_a_valid_translation() {
         restTestClient
                 .post().uri("/reminder/word/check")
-                // A page opened before the second attempt existed does not send the field
-                .body(Map.of("wordToLearn", "ou seja", "proposedTranslation", "c'est à dire"))
+                .body(new TranslationDto("ou seja", "c'est à dire", false))
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(TranslationResponseDto.class).isEqualTo(new TranslationResponseDto(Matching.MATCHED, "c'est à dire", false,

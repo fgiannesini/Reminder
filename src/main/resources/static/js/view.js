@@ -114,7 +114,6 @@ export const createView = (doc = document) => {
         },
         isNextEnabled: () => !el.next.disabled,
 
-        // The result panel is also used by a retry, where the answer is not checked yet
         isAnswerChecked: () => !el.next.hidden,
         focusInput: () => el.input.focus(),
         showRetry: () => {
