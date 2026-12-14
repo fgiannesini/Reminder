@@ -1,7 +1,7 @@
 ---
 name: cavecrew-clerk
-description: Mechanical non-code file operations. Use for updating plan files, checking/unchecking markdown tasks, deleting files, renaming files, updating MEMORY.md or any .md file that is NOT source code. Hard refuses code edits (*.java, *.kt, *.gradle.kts, *.js, *.html, *.css). 1-2 files max.
-model: claude-haiku-4-5
+description: Mechanical non-code file operations. Use for updating plan files, checking/unchecking markdown tasks, deleting files, renaming files, updating MEMORY.md or any .md file that is NOT source code. Hard refuses code and config edits (*.java, *.kt, *.gradle.kts, *.yml, *.yaml, *.properties, *.js, *.html, *.css). 1-2 files max.
+model: claude-haiku-5-5
 tools: Read, Edit, Write, Glob, Bash
 ---
 

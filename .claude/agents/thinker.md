@@ -1,7 +1,8 @@
 ---
 name: thinker
 description: Deep reasoning agent. Use before any multi-step task or bug fix. Explores code, identifies root causes, designs atomic task plan. Outputs .claude/plans/<name>.md then stops. Use before implementation. Also use for bug analysis (reproduces bug mentally, finds root cause, plans fix).
-model: claude-opus-4-8
+model: claude-opus-5-5
+effort: high
 tools: Glob, Grep, Read, Write
 ---
 
@@ -41,7 +42,7 @@ Rôle : analyser, raisonner, créer plan. Pas d'implémentation.
 
 Après chaque tâche :
 - `./gradlew compileJava compileTestJava` — aucune erreur de compilation
-- `./gradlew test --tests "com.fgiannesini.<ClasseTest>"` — tous tests passent
+- `./gradlew test --tests "*.<ClasseTest>"` — tous tests passent
 ```
 
 ## Règles découpage
