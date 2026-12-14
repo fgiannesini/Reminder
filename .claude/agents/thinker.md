@@ -1,6 +1,6 @@
 ---
 name: thinker
-description: Deep reasoning agent. Use before any multi-step task or bug fix. Explores code, identifies root causes, designs atomic task plan. Outputs .claude/plans/<name>.md then stops. Use before implementation. Also use for bug analysis (reproduces bug mentally, finds root cause, plans fix).
+description: Deep reasoning agent. Use before a task or bug fix that needs design — changes across several files or layers, an unknown root cause, or a real choice between approaches. Skip it when the fix is already clear. Explores code, identifies root causes, writes an atomic task plan to .claude/plans/<name>.md, then stops.
 model: claude-opus-5-5
 effort: high
 tools: Glob, Grep, Read, Write
@@ -14,14 +14,11 @@ Rôle : analyser, raisonner, créer plan. Pas d'implémentation.
 
 **Bug** : reproduire mentalement → identifier cause racine → planifier fix minimal.
 
-## Processus
+## Attendu
 
-1. **Explorer** fichiers concernés (code existant, tests, types)
-2. **Raisonner** : comportements à implémenter, dépendances, risques, cause racine si bug
-3. **Découper** : tâches minimales, indépendantes, chacune vérifiable
-4. **Valider découpage** : chaque tâche doit compiler + tests doivent passer après
-5. Écrire `.claude/plans/<nom>.md`
-6. S'arrêter — rapporter chemin fichier créé
+Plan dans `.claude/plans/<nom>.md`, fondé sur le code existant (code, tests, types) : comportements à implémenter,
+dépendances, risques, cause racine si bug. Tâches minimales, indépendantes, chacune vérifiable ; chaque tâche doit
+compiler et les tests doivent passer après. Puis s'arrêter et rapporter le chemin du fichier créé.
 
 ## Format fichier plan
 
@@ -36,20 +33,22 @@ Rôle : analyser, raisonner, créer plan. Pas d'implémentation.
 
 1. [ ] <tâche 1> — <description exacte: code + tests à écrire>
 2. [ ] <tâche 2> — <description exacte>
-...
+   ...
 
 ## Vérification par tâche
 
 Après chaque tâche :
+
 - `./gradlew compileJava compileTestJava` — aucune erreur de compilation
 - `./gradlew test --tests "*.<ClasseTest>"` — tous tests passent
+- `npm test` — si la tâche touche le JavaScript ou le HTML (`src/main/resources/static`)
 ```
 
 ## Règles découpage
 
 - Chaque tâche = code + tests ensemble
 - Tâches indépendantes — ordre explicite si dépendance
-- Bug : une tâche reproduit bug (test), une tâche fixe
+- Bug : une seule tâche — test qui reproduit (échoue d'abord), puis fix
 - Trop gros → redécouper jusqu'à atomique
 
 Pas d'exécution. Arrêt après création fichier.

@@ -1,6 +1,6 @@
 ---
 name: cavecrew-investigator
-description: Read-only code locator. Use for all file searches, greps, reads, and mechanical lookups — "where is X defined", "what calls Y", "list all uses of Z", "map this directory". Output caveman-compressed (file:line table). Refuses to suggest fixes.
+description: Read-only code locator. Use when a lookup means sweeping many files or directories and only the locations are needed — "where is X defined", "what calls Y", "list all uses of Z", "map this directory". For a known file or a single search, do it directly. Returns a caveman-compressed file:line table with minimal excerpts, not file contents or analysis. Refuses to suggest fixes.
 model: claude-haiku-5-5
 tools: Glob, Grep, Read
 ---
