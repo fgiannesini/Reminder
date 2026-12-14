@@ -23,11 +23,11 @@ describe('api', () => {
         const result = {matching: 'MATCHED', realTranslation: 'chien'};
         const fetchFn = vi.fn().mockResolvedValue(ok(result));
 
-        expect(await createApi(fetchFn).checkTranslation('dog', 'chien')).toEqual(result);
+        expect(await createApi(fetchFn).checkTranslation(7, 'chien')).toEqual(result);
         expect(fetchFn).toHaveBeenCalledWith('/reminder/word/check', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({proposedTranslation: 'chien', wordToLearn: 'dog', secondAttempt: false}),
+            body: JSON.stringify({proposedTranslation: 'chien', id: 7, secondAttempt: false}),
         });
     });
 

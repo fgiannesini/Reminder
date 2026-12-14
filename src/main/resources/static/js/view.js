@@ -14,6 +14,8 @@ export const createView = (doc = document) => {
         countToLearn: byId('remaining-words-count-to-learn-span'),
         countToConfirm: byId('remaining-words-count-to-confirm-span'),
         word: byId('word-to-learn-span'),
+        wordExample: byId('word-example'),
+        translationExample: byId('translation-example'),
         input: byId('translation-input'),
         submit: byId('submit-button'),
         next: byId('next-button'),
@@ -32,6 +34,11 @@ export const createView = (doc = document) => {
     let speechEnabled = false;
     const setSpeakVisible = (button, visible) => {
         button.hidden = !(speechEnabled && visible);
+    };
+
+    const setExample = (element, sentence) => {
+        element.textContent = sentence ?? '';
+        element.hidden = !sentence;
     };
 
     // A single action button is shown at a time: "Valider" while answering, "Suivant" once checked
@@ -92,8 +99,9 @@ export const createView = (doc = document) => {
 
         getWord: () => el.word.textContent,
         getRealTranslation: () => el.realTranslation.textContent,
-        showWord: (word, portuguese, progress) => {
+        showWord: (word, portuguese, progress, example) => {
             el.word.textContent = word;
+            setExample(el.wordExample, example);
             showProgress(progress);
             setSpeakVisible(el.speakWord, portuguese);
             hideFeedback();
@@ -119,12 +127,14 @@ export const createView = (doc = document) => {
         showRetry: () => {
             setStep(false);
             el.speakTranslation.hidden = true;
+            setExample(el.translationExample, null);
             showPanel('ALMOST', RETRY_MESSAGE, '');
         },
-        showFeedback: ({matching, realTranslation, translationPortuguese, progress}, message) => {
+        showFeedback: ({matching, realTranslation, translationPortuguese, progress, translationExample}, message) => {
             showProgress(progress);
             setSpeakVisible(el.speakTranslation, translationPortuguese);
             setStep(true);
+            setExample(el.translationExample, translationExample);
             showPanel(matching, realTranslation, message);
             el.next.focus();
         },

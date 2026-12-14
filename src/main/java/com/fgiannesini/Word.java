@@ -8,13 +8,18 @@ import java.util.Arrays;
 import java.util.regex.Pattern;
 
 public record Word(String wordToLearn, String translation, int checkedCount, SmRepetition smRepetition,
-                   boolean wordToLearnPortuguese) {
+                   boolean wordToLearnPortuguese, Example example, Long id) {
 
     private static final int REPETITION_LIMIT_TO_LEARN = 3;
     private static final int MIN_LENGTH_TO_TOLERATE_A_TYPO = 4;
     private static final Pattern NON_LETTER = Pattern.compile("[^\\p{L}]");
     private static final Pattern ACCENT_MARK = Pattern.compile("\\p{M}");
     private static final DamerauLevenshteinDistance ONE_TYPO = new DamerauLevenshteinDistance(1);
+
+    public Word(String wordToLearn, String translation, int checkedCount, SmRepetition smRepetition,
+                boolean wordToLearnPortuguese) {
+        this(wordToLearn, translation, checkedCount, smRepetition, wordToLearnPortuguese, Example.NONE, null);
+    }
 
     public Word(String word, String translation) {
         this(word, translation, 0, SmRepetition.DEFAULT);
@@ -30,7 +35,11 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
     }
 
     public Word inverse() {
-        return new Word(translation, wordToLearn, 0, SmRepetition.DEFAULT, !wordToLearnPortuguese);
+        return new Word(translation, wordToLearn, 0, SmRepetition.DEFAULT, !wordToLearnPortuguese, example.inverse(), null);
+    }
+
+    public Word withExample(Example newExample) {
+        return new Word(wordToLearn, translation, checkedCount, smRepetition, wordToLearnPortuguese, newExample, id);
     }
 
     private static String cleanPunctuationAndSpaces(String string) {
@@ -99,11 +108,11 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
     }
 
     private Word withCheckedCount(int newCheckedCount) {
-        return new Word(wordToLearn, translation, newCheckedCount, smRepetition, wordToLearnPortuguese);
+        return new Word(wordToLearn, translation, newCheckedCount, smRepetition, wordToLearnPortuguese, example, id);
     }
 
     private Word withSmRepetition(SmRepetition newSmRepetition) {
-        return new Word(wordToLearn, translation, checkedCount, newSmRepetition, wordToLearnPortuguese);
+        return new Word(wordToLearn, translation, checkedCount, newSmRepetition, wordToLearnPortuguese, example, id);
     }
 
     public Word respond(Matching matching, LocalDateTime now) {

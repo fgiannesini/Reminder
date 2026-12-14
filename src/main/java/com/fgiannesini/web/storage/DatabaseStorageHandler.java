@@ -1,13 +1,17 @@
 package com.fgiannesini.web.storage;
 
+import com.fgiannesini.Example;
 import com.fgiannesini.SmRepetition;
 import com.fgiannesini.Word;
 import com.fgiannesini.storage.StorageHandler;
+import com.fgiannesini.storage.StoredCard;
 import com.fgiannesini.storage.WordKey;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 
 public class DatabaseStorageHandler implements StorageHandler {
@@ -19,9 +23,10 @@ public class DatabaseStorageHandler implements StorageHandler {
     }
 
     @Override
-    public List<WordKey> loadKeys() {
+    public List<StoredCard> loadCards() {
         return wordRepository.findAllProjectedBy().stream()
-                .map(p -> new WordKey(p.getWord(), p.getTranslation()))
+                .map(p -> new StoredCard(p.getId(), new WordKey(p.getWord(), p.getTranslation()),
+                        new Example(p.getSentence(), p.getTranslationSentence())))
                 .toList();
     }
 
@@ -34,10 +39,10 @@ public class DatabaseStorageHandler implements StorageHandler {
     }
 
     @Override
-    public Word find(String wordToLearn) {
-        return wordRepository.findById(wordToLearn)
+    public Word find(long id) {
+        return wordRepository.findById(id)
                 .map(WordDao::toWord)
-                .orElseThrow(() -> new NoSuchElementException("Word not found: " + wordToLearn));
+                .orElseThrow(() -> new NoSuchElementException("Word not found: " + id));
     }
 
     @Override
@@ -54,8 +59,15 @@ public class DatabaseStorageHandler implements StorageHandler {
     }
 
     @Override
-    public void delete(List<WordKey> wordsToDelete) {
-        wordRepository.deleteByWordIn(wordsToDelete.stream().map(WordKey::wordToLearn).toList());
+    public void delete(List<Long> ids) {
+        wordRepository.deleteByIdIn(ids);
+    }
+
+    @Override
+    @Transactional
+    public void updateExamples(Map<Long, Example> examples) {
+        wordRepository.findAllById(examples.keySet())
+                .forEach(wordDao -> wordDao.setExample(examples.get(wordDao.getId())));
     }
 
     @Override

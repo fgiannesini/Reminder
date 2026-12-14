@@ -4,11 +4,8 @@ import com.fgiannesini.storage.StorageHandler;
 import com.fgiannesini.storage.WordKey;
 
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.List;
-import java.util.NoSuchElementException;
+import java.util.*;
 import java.util.random.RandomGenerator;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public final class Dictionary {
@@ -33,21 +30,22 @@ public final class Dictionary {
     }
 
     public void load(List<Word> originalWords) {
-        var existingKeys = storageHandler.loadKeys();
-
-        var existingKeySet = new HashSet<>(existingKeys);
-        var wordsToAdd = originalWords.stream()
-                .filter(w -> !existingKeySet.contains(new WordKey(w.wordToLearn(), w.translation())))
-                .toList();
-        var originalKeySet = originalWords.stream()
-                .flatMap(w -> Stream.of(new WordKey(w.wordToLearn(), w.translation()), new WordKey(w.translation(), w.wordToLearn())))
-                .collect(Collectors.toSet());
-        var wordsToRemove = existingKeys.stream()
-                .filter(key -> !originalKeySet.contains(key))
-                .toList();
-        // Delete first: deletion is by word, so it would also remove a word re-added with a new translation
-        storageHandler.delete(wordsToRemove);
-        storageHandler.save(addDuplicates(wordsToAdd));
+        var missingWords = new LinkedHashMap<WordKey, Word>();
+        addDuplicates(originalWords)
+                .forEach(word -> missingWords.put(new WordKey(word.wordToLearn(), word.translation()), word));
+        var cardsToRemove = new ArrayList<Long>();
+        var examplesToUpdate = new HashMap<Long, Example>();
+        for (var card : storageHandler.loadCards()) {
+            var word = missingWords.remove(card.key());
+            if (word == null) {
+                cardsToRemove.add(card.id());
+            } else if (!word.example().equals(card.example())) {
+                examplesToUpdate.put(card.id(), word.example());
+            }
+        }
+        storageHandler.delete(cardsToRemove);
+        storageHandler.updateExamples(examplesToUpdate);
+        storageHandler.save(List.copyOf(missingWords.values()));
     }
 
     public Word next() {
@@ -64,8 +62,8 @@ public final class Dictionary {
         return word;
     }
 
-    public CheckResult check(String wordToLearn, String proposedTranslation, boolean secondAttempt) {
-        var word = storageHandler.find(wordToLearn);
+    public CheckResult check(long id, String proposedTranslation, boolean secondAttempt) {
+        var word = storageHandler.find(id);
         var matching = word.getMatching(proposedTranslation);
         if (matching == Matching.ALMOST) {
             if (!secondAttempt) return new CheckResult(matching, word);

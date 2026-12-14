@@ -173,9 +173,12 @@ const sql = (query) => docker('exec', DB_NAME, 'psql', '-U', 'postgres', '-At', 
 
 const currentTranslation = async () => {
     const word = await textOf('word-to-learn-span');
+    const example = await textOf('word-example');
+    const quoted = (text) => `'${text.replaceAll("'", "''")}'`;
     return sql(`select translation
                 from word
-                where word = '${word.replaceAll("'", "''")}'`);
+                where word = ${quoted(word)}
+                  and coalesce(sentence, '') = ${quoted(example)}`);
 };
 
 const state = async () => evaluate(`(() => {

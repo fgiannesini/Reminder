@@ -41,10 +41,16 @@ The backend sends facts only; the frontend writes the sentences (`progressMessag
 **Duplicate words:** on CSV load, each entry is stored twice — `word→translation` and `translation→word` — so both
 directions are practiced.
 
+**Cards:** one `word` row per direction, identified by `id` (the same word can have several cards, e.g. two French
+meanings); `(word, translation)` is unique. `dictionary.csv` takes two optional columns
+(`pt;fr;pt sentence;fr sentence`,
+European Portuguese, no `;` or `"`). A word shared by several cards needs sentences to tell them apart; no
+parentheses in the CSV. `Dictionary.load` syncs cards and sentences with the database at startup.
+
 **`RecentWordsWindow`:** sliding window of 50 recently-seen `wordToLearn` values. `next()` filters out candidates whose
 `translation` matches any recent `wordToLearn`, preventing showing the inverse of a word seen in the last 50 turns. If
 that leaves no candidate, it queries again without exclusion.
 
-**Deployment:** Koyeb runs the `ghcr.io/<owner>/reminder:latest` Docker image
-(port 8000, `POSTGRES_*` variables set in Koyeb). Native hints live in `web/NativeHints.java`: any new reflection,
+**Deployment:** Koyeb runs the `ghcr.io/<owner>/reminder:latest` Docker image (port 8000, `POSTGRES_*` variables set in
+Koyeb). Native hints live in `web/NativeHints.java`: any new reflection,
 resource or serialized DTO may need a hint. Startup is ~0.5 s native versus ~16 s on the JVM.

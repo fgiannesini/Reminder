@@ -10,6 +10,7 @@ const api = createApi();
 const view = createView();
 const speaker = createSpeaker();
 let currentProgress;
+let currentId;
 let secondAttempt = false;
 
 const refreshRemaining = async () => {
@@ -24,10 +25,11 @@ const loadNextWord = async () => {
     view.clearError();
     view.setNextLoading(true);
     try {
-        const {value, portuguese, progress} = await api.fetchNextWord();
+        const {id, value, portuguese, progress, example} = await api.fetchNextWord();
         currentProgress = progress;
+        currentId = id;
         secondAttempt = false;
-        view.showWord(value, portuguese, progress);
+        view.showWord(value, portuguese, progress, example);
         if (portuguese) speaker.speak(value);
     } catch (error) {
         view.showError(error.message);
@@ -43,7 +45,7 @@ const submitTranslation = async () => {
     view.setInputDisabled(true);
     let retry = false;
     try {
-        const result = await api.checkTranslation(view.getWord(), proposedTranslation, secondAttempt);
+        const result = await api.checkTranslation(currentId, proposedTranslation, secondAttempt);
         retry = result.matching === 'ALMOST';
         secondAttempt = retry;
         if (retry) {

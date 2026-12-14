@@ -13,7 +13,7 @@ const learned = {phase: 'REVIEW', step: 1, total: 8, intervalDays: 1};
 
 const routes = {
     '/reminder/word/remaining': () => json({countToLearn: 2, countToConfirm: 1}),
-    '/reminder/word/next': () => json({value: 'dog', portuguese: false, progress}),
+    '/reminder/word/next': () => json({id: 7, value: 'dog', portuguese: false, progress}),
     '/reminder/word/check': () => json({
         matching: 'MATCHED',
         realTranslation: 'chien',
@@ -137,7 +137,7 @@ describe('main (whole page)', () => {
         await flush();
 
         expect(fetchMock).toHaveBeenCalledWith('/reminder/word/check', expect.objectContaining({
-            body: JSON.stringify({proposedTranslation: 'chien', wordToLearn: 'dog', secondAttempt: false}),
+            body: JSON.stringify({proposedTranslation: 'chien', id: 7, secondAttempt: false}),
         }));
         expect(byId('result-feedback').classList.contains('matched')).toBe(true);
         expect(byId('real-translation-span').textContent).toBe('chien');
@@ -145,6 +145,16 @@ describe('main (whole page)', () => {
         expect(byId('word-progress-label').textContent).toBe('Révision');
         expect(byId('translation-input').disabled).toBe(false);
         expect(byId('submit-button').classList.contains('loading')).toBe(false);
+    });
+
+    it('shows the sentence of the next word', async () => {
+        stubFetch({
+            '/reminder/word/next': () => json({id: 7, value: 'or', portuguese: false, progress, example: 'En or.'}),
+        });
+
+        await startApp();
+
+        expect(byId('word-example').textContent).toBe('En or.');
     });
 
     it('moves to the next word when clicking "Suivant"', async () => {

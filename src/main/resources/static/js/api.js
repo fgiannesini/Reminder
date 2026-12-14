@@ -12,10 +12,10 @@ export const createApi = (fetchFn = (...args) => fetch(...args)) => ({
 
     fetchNextWord: async () => parse(await fetchFn(`${BASE_URL}/next`)),
 
-    checkTranslation: async (wordToLearn, proposedTranslation, secondAttempt = false) =>
+    checkTranslation: async (id, proposedTranslation, secondAttempt = false) =>
         parse(await fetchFn(`${BASE_URL}/check`, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({proposedTranslation, wordToLearn, secondAttempt}),
+            body: JSON.stringify({proposedTranslation, id, secondAttempt}),
         })),
 });

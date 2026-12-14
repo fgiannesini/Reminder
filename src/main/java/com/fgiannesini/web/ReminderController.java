@@ -21,21 +21,22 @@ public class ReminderController {
     @GetMapping("/next")
     public WordDto next() {
         var word = dictionary.next();
-        return new WordDto(word.wordToLearn(), word.wordToLearnPortuguese(), word.progress());
+        return new WordDto(word.id(), word.wordToLearn(), word.wordToLearnPortuguese(), word.progress(),
+                word.example().sentence());
     }
 
     // One transaction around find + update: the entity stays managed, so save() does not re-SELECT it
     @Transactional
     @PostMapping("/check")
     public TranslationResponseDto check(@RequestBody TranslationDto translation) {
-        var result = dictionary.check(translation.wordToLearn(), translation.proposedTranslation(),
+        var result = dictionary.check(translation.id(), translation.proposedTranslation(),
                 translation.secondAttempt());
         var word = result.word();
         if (result.matching() == Matching.ALMOST) {
-            return new TranslationResponseDto(result.matching(), null, false, word.progress());
+            return new TranslationResponseDto(result.matching(), null, false, word.progress(), null);
         }
         return new TranslationResponseDto(result.matching(), word.translation(),
-                word.translationPortuguese(), word.progress());
+                word.translationPortuguese(), word.progress(), word.example().translationSentence());
     }
 
     @GetMapping("/remaining")

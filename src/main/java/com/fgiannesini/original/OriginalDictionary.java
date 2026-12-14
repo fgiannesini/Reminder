@@ -1,5 +1,6 @@
 package com.fgiannesini.original;
 
+import com.fgiannesini.Example;
 import com.fgiannesini.Word;
 import com.opencsv.bean.CsvToBean;
 import com.opencsv.bean.CsvToBeanBuilder;
@@ -39,7 +40,8 @@ public class OriginalDictionary {
             }
         }
         return groups.entrySet().stream()
-                .filter(e -> e.getValue().size() > 1)
+                .filter(e -> e.getValue().size() > 1
+                        && e.getValue().stream().anyMatch(word -> word.example().equals(Example.NONE)))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (a, b) -> a, LinkedHashMap::new));
     }
 

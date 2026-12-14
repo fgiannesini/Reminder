@@ -12,7 +12,7 @@ import java.util.Collection;
 import java.util.List;
 
 @Repository
-public interface WordRepository extends JpaRepository<WordDao, String> {
+public interface WordRepository extends JpaRepository<WordDao, Long> {
 
     @Query(value = """
             SELECT *
@@ -28,10 +28,10 @@ public interface WordRepository extends JpaRepository<WordDao, String> {
     // Bulk delete: deleteAllById would load every entity and delete them one by one
     @Transactional
     @Modifying(flushAutomatically = true, clearAutomatically = true)
-    @Query("DELETE FROM WordDao w WHERE w.word IN :words")
-    void deleteByWordIn(@Param("words") Collection<String> words);
+    @Query("DELETE FROM WordDao w WHERE w.id IN :ids")
+    void deleteByIdIn(@Param("ids") Collection<Long> ids);
 
-    List<WordKeyProjection> findAllProjectedBy();
+    List<WordCardProjection> findAllProjectedBy();
 
     long countByNextReviewIsNull();
 

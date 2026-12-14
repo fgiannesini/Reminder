@@ -5,5 +5,5 @@ import com.fgiannesini.Progress;
 import org.jspecify.annotations.Nullable;
 
 public record TranslationResponseDto(Matching matching, @Nullable String realTranslation, boolean translationPortuguese,
-                                     Progress progress) {
+                                     Progress progress, String translationExample) {
 }

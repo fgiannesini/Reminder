@@ -1,4 +1,4 @@
 package com.fgiannesini.web;
 
-public record TranslationDto(String wordToLearn, String proposedTranslation, boolean secondAttempt) {
+public record TranslationDto(long id, String proposedTranslation, boolean secondAttempt) {
 }

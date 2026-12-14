@@ -57,6 +57,37 @@ describe('view', () => {
         });
     });
 
+    describe('examples', () => {
+        const wordExample = () => byId('word-example');
+        const translationExample = () => byId('translation-example');
+
+        it('shows the sentence of the word', () => {
+            view.showWord('champignon', false, progress, 'J’ai un champignon.');
+
+            expect(wordExample().hidden).toBe(false);
+            expect(wordExample().textContent).toBe('J’ai un champignon.');
+        });
+
+        it('hides the sentence of a word without one', () => {
+            view.showWord('champignon', false, progress, null);
+
+            expect(wordExample().hidden).toBe(true);
+        });
+
+        it('shows the sentence of the translation with the feedback only', () => {
+            view.showFeedback(answer({
+                matching: 'MATCHED', realTranslation: 'allumer', translationExample: 'Allume.',
+            }));
+
+            expect(translationExample().hidden).toBe(false);
+            expect(translationExample().textContent).toBe('Allume.');
+
+            view.showRetry();
+
+            expect(translationExample().hidden).toBe(true);
+        });
+    });
+
     describe('speak buttons', () => {
         it('stay hidden until speech is enabled', () => {
             view.showWord('cão', true, progress);

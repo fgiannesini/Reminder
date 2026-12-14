@@ -72,6 +72,33 @@ class DictionaryTest {
     }
 
     @Test
+    void should_update_the_example_of_an_existing_word_without_losing_its_progress() {
+        var storageHandler = new MemoryStorageHandler(new Word("casa", "maison", 2, SmRepetition.DEFAULT));
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var example = new Example("A casa é azul.", "La maison est bleue.");
+
+        dictionary.load(List.of(new Word("casa", "maison").withExample(example)));
+
+        Assertions.assertEquals(List.of(
+                new Word("casa", "maison", 2, SmRepetition.DEFAULT).withExample(example),
+                new Word("casa", "maison").withExample(example).inverse()
+        ), storageHandler.getWords());
+    }
+
+    @Test
+    void should_keep_a_card_for_each_meaning_of_a_word() {
+        var storageHandler = new MemoryStorageHandler();
+        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+
+        dictionary.load(List.of(new Word("fungo", "champignon"), new Word("cogumelo", "champignon")));
+
+        Assertions.assertEquals(List.of(
+                new Word("fungo", "champignon"), inverse("champignon", "fungo"),
+                new Word("cogumelo", "champignon"), inverse("champignon", "cogumelo")
+        ), storageHandler.getWords());
+    }
+
+    @Test
     void should_get_next_word() {
         var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(), new RecentWordsWindow());
         dictionary.load(List.of(new Word("desligar", "éteindre"), new Word("acender", "allumer")));
@@ -126,7 +153,7 @@ class DictionaryTest {
         var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre"));
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
 
-        var result = dictionary.check("desligar", "eteindre", false);
+        var result = dictionary.check(0, "eteindre", false);
 
         Assertions.assertEquals(Matching.CLOSED, result.matching());
         Assertions.assertEquals(1, result.word().checkedCount());
@@ -138,7 +165,7 @@ class DictionaryTest {
         var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre", 2, SmRepetition.DEFAULT));
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
 
-        var result = dictionary.check("desligar", "autre", false);
+        var result = dictionary.check(0, "autre", false);
 
         Assertions.assertEquals(Matching.NOT_MATCHED, result.matching());
         Assertions.assertEquals(0, result.word().checkedCount());
@@ -150,7 +177,7 @@ class DictionaryTest {
         var storageHandler = new MemoryStorageHandler(checkedTwice);
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
 
-        var result = dictionary.check("desligar", "éteindr", false);
+        var result = dictionary.check(0, "éteindr", false);
 
         Assertions.assertEquals(new CheckResult(Matching.ALMOST, checkedTwice), result);
         Assertions.assertNull(storageHandler.getUpdatedWord());
@@ -161,7 +188,7 @@ class DictionaryTest {
         var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre", 2, SmRepetition.DEFAULT));
         var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
 
-        var result = dictionary.check("desligar", "éteindr", true);
+        var result = dictionary.check(0, "éteindr", true);
 
         Assertions.assertEquals(Matching.NOT_MATCHED, result.matching());
         Assertions.assertEquals(0, result.word().checkedCount());

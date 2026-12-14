@@ -1,5 +1,6 @@
 package com.fgiannesini.original;
 
+import com.fgiannesini.Example;
 import com.fgiannesini.Word;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Nested;
@@ -27,6 +28,7 @@ class OriginalDictionaryTest {
         var expected = List.of(
                 new Word("ao inves, em vez de", "au lieu de"),
                 new Word("ou seja", "c'est à dire")
+                        .withExample(new Example("Ou seja, está feito.", "C'est à dire, c'est fait."))
         );
 
         Assertions.assertEquals(expected, wordList);
@@ -49,6 +51,27 @@ class OriginalDictionaryTest {
     @ParameterizedTest
     @ValueSource(strings = {";c'est à dire", "ou seja;", " ;c'est à dire", "ou seja; "})
     void should_throw_an_exception_if_word_or_translation_is_empty(String line) throws IOException {
+        var dict = csv(line);
+        Assertions.assertThrows(IllegalWordFormatException.class, dict::load);
+    }
+
+    @Test
+    void should_load_the_example_and_swap_it_for_the_inverse_word() throws IOException {
+        var word = csv("fungo;champignon;Um fungo.;Un champignon.").load().getFirst();
+
+        Assertions.assertEquals(new Example("Um fungo.", "Un champignon."), word.example());
+        Assertions.assertEquals(new Example("Un champignon.", "Um fungo."), word.inverse().example());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"fungo;champignon", "fungo;champignon;;"})
+    void should_have_no_example_when_the_line_has_none(String line) throws IOException {
+        Assertions.assertEquals(Example.NONE, csv(line).load().getFirst().example());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"fungo;champignon;Um fungo.", "fungo;champignon;;Un champignon."})
+    void should_throw_an_exception_if_only_one_sentence_is_given(String line) throws IOException {
         var dict = csv(line);
         Assertions.assertThrows(IllegalWordFormatException.class, dict::load);
     }
@@ -94,6 +117,15 @@ class OriginalDictionaryTest {
             var wordB = new Word("superar", "surmonter");
             var duplicates = originalDictionary.findDuplicates(List.of(wordA, wordB));
             Assertions.assertEquals(List.of(wordA, wordB), duplicates.get("surmonter"));
+        }
+
+        @Test
+        void should_not_report_a_shared_word_told_apart_by_examples() {
+            var words = List.of(
+                    new Word("fungo", "champignon").withExample(new Example("Um fungo.", "Un champignon.")),
+                    new Word("cogumelo", "champignon").withExample(new Example("Um cogumelo.", "Un champignon."))
+            );
+            Assertions.assertTrue(originalDictionary.findDuplicates(words).isEmpty());
         }
 
         @Test

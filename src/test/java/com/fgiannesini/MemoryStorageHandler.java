@@ -1,14 +1,13 @@
 package com.fgiannesini;
 
 import com.fgiannesini.storage.StorageHandler;
+import com.fgiannesini.storage.StoredCard;
 import com.fgiannesini.storage.WordKey;
 
 import java.time.LocalDateTime;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class MemoryStorageHandler implements StorageHandler {
 
@@ -24,9 +23,12 @@ public class MemoryStorageHandler implements StorageHandler {
     }
 
     @Override
-    public List<WordKey> loadKeys() {
-        return this.words.stream()
-                .map(w -> new WordKey(w.wordToLearn(), w.translation()))
+    public List<StoredCard> loadCards() {
+        return IntStream.range(0, this.words.size())
+                .mapToObj(i -> {
+                    var word = this.words.get(i);
+                    return new StoredCard(i, new WordKey(word.wordToLearn(), word.translation()), word.example());
+                })
                 .toList();
     }
 
@@ -36,11 +38,8 @@ public class MemoryStorageHandler implements StorageHandler {
     }
 
     @Override
-    public Word find(String wordToLearn) {
-        return this.words.stream()
-                .filter(w -> w.wordToLearn().equals(wordToLearn))
-                .findFirst()
-                .orElseThrow();
+    public Word find(long id) {
+        return this.words.get((int) id);
     }
 
     @Override
@@ -58,9 +57,16 @@ public class MemoryStorageHandler implements StorageHandler {
     }
 
     @Override
-    public void delete(List<WordKey> keys) {
-        Set<String> toRemove = keys.stream().map(WordKey::wordToLearn).collect(Collectors.toSet());
-        this.words.removeIf(w -> toRemove.contains(w.wordToLearn()));
+    public void delete(List<Long> ids) {
+        ids.stream()
+                .sorted(Comparator.reverseOrder())
+                .forEach(id -> this.words.remove(id.intValue()));
+    }
+
+    @Override
+    public void updateExamples(Map<Long, Example> examples) {
+        examples.forEach((id, example) ->
+                this.words.set(id.intValue(), this.words.get(id.intValue()).withExample(example)));
     }
 
     @Override
