@@ -81,3 +81,18 @@ button.loading {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Short viewport (phone with the keyboard open): drop the header so the sticky footer stays below the input */
+@media (max-height: 500px) {
+    /* Beer's nav rules are more specific */
+    main > nav {
+        display: none !important;
+    }
+}
+
+/* Too short even without the header: a sticky footer would cover the input */
+@media (max-height: 360px) {
+    body > footer.fixed {
+        position: static;
+    }
+}
