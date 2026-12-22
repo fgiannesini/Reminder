@@ -26,20 +26,8 @@ Integration tests spin up PostgreSQL automatically via TestContainers — no man
 - Never edit `vendor/beer.min.css` by hand; `npm run vendor` generates it.
 - Domain classes have no framework dependencies.
 
-**REST API** (`/reminder/word/`):
-
-- `POST /check` — evaluates a translation attempt; returns `MATCHED`, `CLOSED`, `ALMOST`, or `NOT_MATCHED`. `ALMOST`
-  (one letter away,
-  words of 4 letters or more) on a first attempt saves nothing and hides the translation; the client then sends
-  `secondAttempt: true`, which is graded (`ALMOST` becomes `NOT_MATCHED`). The logic lives in
-  `Dictionary.check` (find → match → respond → update, returns a `CheckResult`); the controller method is
-  `@Transactional` to avoid a second `SELECT` before the `UPDATE`
-
 `/next` and `/check` return the word's `Progress` (`phase`, `step`, `total`, `intervalDays`, from `Word.progress()`).
 The backend sends facts only; the frontend writes the sentences (`progressMessage` in `state.js`).
-
-**Duplicate words:** on CSV load, each entry is stored twice — `word→translation` and `translation→word` — so both
-directions are practiced.
 
 **Cards:** one `word` row per direction, identified by `id` (the same word can have several cards, e.g. two French
 meanings); `(word, translation)` is unique. `dictionary.csv` takes two optional columns
