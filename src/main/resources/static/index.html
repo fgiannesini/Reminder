@@ -31,7 +31,12 @@
                     id="speak-word-button" type="button">🔊
             </button>
         </nav>
-        <p class="italic" hidden id="word-example"></p>
+        <div class="row" hidden>
+            <p class="italic max" id="word-example"></p>
+            <button aria-label="Écouter la phrase" class="circle transparent" hidden
+                    id="speak-word-example-button" type="button">🔊
+            </button>
+        </div>
         <div class="row" id="word-progress" style="visibility: hidden">
             <small id="word-progress-label"></small>
             <div class="max">
@@ -55,7 +60,12 @@
                     id="speak-translation-button" type="button">🔊
             </button>
         </nav>
-        <p class="italic" hidden id="translation-example"></p>
+        <div class="row" hidden>
+            <p class="italic max" id="translation-example"></p>
+            <button aria-label="Écouter la phrase" class="circle transparent" hidden
+                    id="speak-translation-example-button" type="button">🔊
+            </button>
+        </div>
         <p id="progress-message"></p>
     </article>
 </main>

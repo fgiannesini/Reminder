@@ -69,6 +69,8 @@ if (speaker.isSupported) {
     view.enableSpeech();
     view.onSpeakWord(() => speaker.speak(view.getWord()));
     view.onSpeakTranslation(() => speaker.speak(view.getRealTranslation()));
+    view.onSpeakWordExample(() => speaker.speak(view.getWordExample()));
+    view.onSpeakTranslationExample(() => speaker.speak(view.getTranslationExample()));
 }
 
 view.onSubmit(submitTranslation);

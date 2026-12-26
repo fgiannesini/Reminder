@@ -183,6 +183,11 @@ describe('main (whole page)', () => {
         expect(byId('remaining-words-count-to-learn-span').textContent).toBe('1 à apprendre');
     });
 
+    const submit = async () => {
+        byId('submit-button').click();
+        await flush();
+    };
+
     const stubSpeech = () => {
         const speak = vi.fn();
         vi.stubGlobal('speechSynthesis', {speak, cancel: vi.fn()});
@@ -241,6 +246,28 @@ describe('main (whole page)', () => {
         expect(speak.mock.calls[1][0]).toMatchObject({text: 'cão'});
     });
 
+    it('speaks the Portuguese sentences on button click', async () => {
+        const speak = stubSpeech();
+        stubFetch({
+            '/reminder/word/next': () => json({value: 'cão', portuguese: true, progress, example: 'O cão ladra.'}),
+            '/reminder/word/check': () => json({
+                matching: 'MATCHED',
+                realTranslation: 'gato',
+                translationPortuguese: true,
+                translationExample: 'O gato dorme.',
+                progress,
+            }),
+        });
+        await startApp();
+        await submit();
+        speak.mockClear();
+
+        byId('speak-word-example-button').click();
+        byId('speak-translation-example-button').click();
+
+        expect(speak.mock.calls.map(([utterance]) => utterance.text)).toEqual(['O cão ladra.', 'O gato dorme.']);
+    });
+
     it('keeps the speak buttons hidden when speech is not supported', async () => {
         vi.stubGlobal('speechSynthesis', undefined);
         stubFetch({'/reminder/word/next': () => json({value: 'cão', portuguese: true, progress})});
@@ -280,10 +307,6 @@ describe('main (whole page)', () => {
     const sentSecondAttempts = (fetchMock) => fetchMock.mock.calls
         .filter(([url]) => url === '/reminder/word/check')
         .map(([, options]) => JSON.parse(options.body).secondAttempt);
-    const submit = async () => {
-        byId('submit-button').click();
-        await flush();
-    };
 
     it('offers a second attempt after a near miss', async () => {
         const answers = [almost, routes['/reminder/word/check']];

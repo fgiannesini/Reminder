@@ -64,14 +64,14 @@ describe('view', () => {
         it('shows the sentence of the word', () => {
             view.showWord('champignon', false, progress, 'J’ai un champignon.');
 
-            expect(wordExample().hidden).toBe(false);
+            expect(wordExample().parentElement.hidden).toBe(false);
             expect(wordExample().textContent).toBe('J’ai un champignon.');
         });
 
         it('hides the sentence of a word without one', () => {
             view.showWord('champignon', false, progress, null);
 
-            expect(wordExample().hidden).toBe(true);
+            expect(wordExample().parentElement.hidden).toBe(true);
         });
 
         it('shows the sentence of the translation with the feedback only', () => {
@@ -79,12 +79,12 @@ describe('view', () => {
                 matching: 'MATCHED', realTranslation: 'allumer', translationExample: 'Allume.',
             }));
 
-            expect(translationExample().hidden).toBe(false);
+            expect(translationExample().parentElement.hidden).toBe(false);
             expect(translationExample().textContent).toBe('Allume.');
 
             view.showRetry();
 
-            expect(translationExample().hidden).toBe(true);
+            expect(translationExample().parentElement.hidden).toBe(true);
         });
     });
 
@@ -109,6 +109,30 @@ describe('view', () => {
 
             view.showWord('chien', false, progress);
             expect(byId('speak-translation-button').hidden).toBe(true);
+        });
+
+        it('show next to Portuguese sentences only', () => {
+            const wordButton = () => byId('speak-word-example-button');
+            const translationButton = () => byId('speak-translation-example-button');
+            view.enableSpeech();
+
+            view.showWord('cão', true, progress, 'O cão ladra.');
+            expect(wordButton().hidden).toBe(false);
+
+            view.showWord('cão', true, progress, null);
+            expect(wordButton().hidden).toBe(true);
+
+            view.showWord('chien', false, progress, 'Le chien aboie.');
+            expect(wordButton().hidden).toBe(true);
+
+            view.showFeedback(answer({
+                matching: 'MATCHED', realTranslation: 'cão', translationPortuguese: true,
+                translationExample: 'O cão ladra.',
+            }));
+            expect(translationButton().hidden).toBe(false);
+
+            view.showRetry();
+            expect(translationButton().hidden).toBe(true);
         });
 
         it('call their handlers on click', () => {

@@ -5,8 +5,9 @@ body > footer.fixed {
     box-sizing: border-box;
 }
 
-/* Beer buttons set `display`, which beats the UA rule for the `hidden` attribute */
-button[hidden] {
+/* Beer buttons and rows set `display`, which beats the UA rule for the `hidden` attribute */
+button[hidden],
+.row[hidden] {
     display: none !important;
 }
 

@@ -28,6 +28,8 @@ export const createView = (doc = document) => {
         progressMessage: byId('progress-message'),
         speakWord: byId('speak-word-button'),
         speakTranslation: byId('speak-translation-button'),
+        speakWordExample: byId('speak-word-example-button'),
+        speakTranslationExample: byId('speak-translation-example-button'),
     };
 
     // Speak buttons stay hidden unless speech is enabled (see enableSpeech) and the text is Portuguese
@@ -38,7 +40,12 @@ export const createView = (doc = document) => {
 
     const setExample = (element, sentence) => {
         element.textContent = sentence ?? '';
-        element.hidden = !sentence;
+        element.parentElement.hidden = !sentence;
+    };
+
+    const hideTranslationSpeech = () => {
+        el.speakTranslation.hidden = true;
+        el.speakTranslationExample.hidden = true;
     };
 
     // A single action button is shown at a time: "Valider" while answering, "Suivant" once checked
@@ -51,7 +58,7 @@ export const createView = (doc = document) => {
         setStep(false);
         el.feedback.style.visibility = 'hidden';
         el.feedback.classList.remove(...ALL_FEEDBACK_CLASSES);
-        el.speakTranslation.hidden = true;
+        hideTranslationSpeech();
     };
 
     const showPanel = (matching, title, message) => {
@@ -99,11 +106,14 @@ export const createView = (doc = document) => {
 
         getWord: () => el.word.textContent,
         getRealTranslation: () => el.realTranslation.textContent,
+        getWordExample: () => el.wordExample.textContent,
+        getTranslationExample: () => el.translationExample.textContent,
         showWord: (word, portuguese, progress, example) => {
             el.word.textContent = word;
             setExample(el.wordExample, example);
             showProgress(progress);
             setSpeakVisible(el.speakWord, portuguese);
+            setSpeakVisible(el.speakWordExample, portuguese && Boolean(example));
             hideFeedback();
             el.input.value = '';
             el.input.focus();
@@ -126,13 +136,14 @@ export const createView = (doc = document) => {
         focusInput: () => el.input.focus(),
         showRetry: () => {
             setStep(false);
-            el.speakTranslation.hidden = true;
+            hideTranslationSpeech();
             setExample(el.translationExample, null);
             showPanel('ALMOST', RETRY_MESSAGE, '');
         },
         showFeedback: ({matching, realTranslation, translationPortuguese, progress, translationExample}, message) => {
             showProgress(progress);
             setSpeakVisible(el.speakTranslation, translationPortuguese);
+            setSpeakVisible(el.speakTranslationExample, translationPortuguese && Boolean(translationExample));
             setStep(true);
             setExample(el.translationExample, translationExample);
             showPanel(matching, realTranslation, message);
@@ -151,6 +162,8 @@ export const createView = (doc = document) => {
         onNext: (handler) => el.next.addEventListener('click', handler),
         onSpeakWord: (handler) => el.speakWord.addEventListener('click', handler),
         onSpeakTranslation: (handler) => el.speakTranslation.addEventListener('click', handler),
+        onSpeakWordExample: (handler) => el.speakWordExample.addEventListener('click', handler),
+        onSpeakTranslationExample: (handler) => el.speakTranslationExample.addEventListener('click', handler),
         onEnterOutsideInput: (handler) => doc.addEventListener('keydown', (event) => {
             if (event.key !== 'Enter' || el.input === doc.activeElement) return;
             if (handler()) event.preventDefault();
