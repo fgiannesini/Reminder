@@ -39,13 +39,18 @@ export const createView = (doc = document) => {
     };
 
     const setExample = (element, sentence) => {
-        element.textContent = sentence ?? '';
+        if (sentence) element.textContent = sentence;
         element.parentElement.hidden = !sentence;
     };
 
     const hideTranslationSpeech = () => {
         el.speakTranslation.hidden = true;
         el.speakTranslationExample.hidden = true;
+    };
+
+    const setShown = (element, shown) => {
+        element.style.visibility = shown ? 'visible' : 'hidden';
+        element.style.opacity = shown ? '1' : '0';
     };
 
     // A single action button is shown at a time: "Valider" while answering, "Suivant" once checked
@@ -56,13 +61,13 @@ export const createView = (doc = document) => {
 
     const hideFeedback = () => {
         setStep(false);
-        el.feedback.style.visibility = 'hidden';
+        setShown(el.feedback, false);
         el.feedback.classList.remove(...ALL_FEEDBACK_CLASSES);
         hideTranslationSpeech();
     };
 
     const showPanel = (matching, title, message) => {
-        el.feedback.style.visibility = 'visible';
+        setShown(el.feedback, true);
         el.feedback.classList.remove(...ALL_FEEDBACK_CLASSES);
         const cssClass = feedbackClass(matching);
         if (cssClass) el.feedback.classList.add(cssClass);
@@ -79,7 +84,7 @@ export const createView = (doc = document) => {
         el.progressBar.value = step;
         el.progressBar.setAttribute('aria-label', phaseLabel(phase));
         el.progressCount.textContent = `${step}/${total}`;
-        el.progress.style.visibility = 'visible';
+        setShown(el.progress, true);
     };
 
     return {

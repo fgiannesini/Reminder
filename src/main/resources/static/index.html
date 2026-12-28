@@ -25,19 +25,19 @@
              style="display: none"></article>
 
     <article class="border">
-        <nav>
+        <nav class="row">
             <h5 class="max" id="word-to-learn-span"></h5>
             <button aria-label="Écouter la prononciation" class="circle transparent" hidden
                     id="speak-word-button" type="button">🔊
             </button>
         </nav>
-        <div class="row" hidden>
+        <div class="row" hidden id="word-example-row">
             <p class="italic max" id="word-example"></p>
             <button aria-label="Écouter la phrase" class="circle transparent" hidden
                     id="speak-word-example-button" type="button">🔊
             </button>
         </div>
-        <div class="row" id="word-progress" style="visibility: hidden">
+        <div class="row" id="word-progress" style="visibility: hidden; opacity: 0">
             <small id="word-progress-label"></small>
             <div class="max">
                 <progress class="large" id="word-progress-bar" max="1" value="0"></progress>
@@ -52,8 +52,8 @@
                type="text"/>
     </div>
 
-    <article class="border" id="result-feedback" style="visibility: hidden">
-        <nav>
+    <article class="border" id="result-feedback" style="visibility: hidden; opacity: 0">
+        <nav class="row">
             <span aria-label="Résultat" class="feedback-icon" role="img"></span>
             <h5 class="max" id="real-translation-span"></h5>
             <button aria-label="Écouter la prononciation" class="circle transparent" hidden
