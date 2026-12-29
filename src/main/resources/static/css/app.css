@@ -12,7 +12,7 @@ button[hidden],
 }
 
 #result-feedback {
-    transition: background-color 0.2s, border-color 0.2s;
+    transition: background-color var(--speed2), border-color var(--speed2);
 }
 
 /* Feedback states: semantic colours that stay readable in light and dark themes */
@@ -83,7 +83,6 @@ button.loading {
     }
 }
 
-/* Short viewport (phone with the keyboard open): drop the header so the sticky footer stays below the input */
 /* Accordion: Firefox cannot animate to height auto, but it can animate grid rows */
 #header {
     display: grid;
@@ -91,11 +90,7 @@ button.loading {
     transition: grid-template-rows var(--speed3), opacity var(--speed3), visibility var(--speed3);
 }
 
-#header > nav {
-    min-block-size: 0;
-    overflow: hidden;
-}
-
+/* Short viewport (phone with the keyboard open): drop the header so the sticky footer stays below the input */
 @media (max-height: 500px) {
     #header {
         grid-template-rows: 0fr;
