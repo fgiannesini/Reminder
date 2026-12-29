@@ -1481,7 +1481,7 @@ avenida;avenue;A Avenida dos Campos Elísios fica em Paris.;L'avenue des Champs-
 residência;résidence;Ele mora numa residência de estudantes.;Il habite dans une résidence étudiante.
 localidade;localité;É uma pequena localidade do interior.;C'est une petite localité de l'intérieur.
 parque;parc;Passeamos o cão no parque.;Nous promenons le chien dans le parc.
-prisão;prison;Passou dois anos na prisão.;Il a passé deux ans en prison.
+prisão, cadeia;prison;Passou dois anos na prisão.;Il a passé deux ans en prison.
 lar;foyer;Não há nada como o nosso lar.;Rien ne vaut notre foyer.
 território;territoire;O animal defende o seu território.;L'animal défend son territoire.
 edifício;édifice, bâtiment, immeuble;Este edifício tem dez andares.;Ce bâtiment a dix étages.
@@ -1501,29 +1501,29 @@ sala;salon, salle;Vemos televisão na sala.;Nous regardons la télévision au sa
 praça;place;O café fica na praça principal.;Le café est sur la place principale.
 banco;banque;Vou ao banco levantar dinheiro.;Je vais à la banque retirer de l'argent.
 teatro;théâtre;Fomos ao teatro ontem.;Nous sommes allés au théâtre hier.
-castelo;château;O castelo domina a vila.;Le château domine la ville.
+castelo;château;O castelo domina a vila.;Le château domine le bourg.
 país;pays;Portugal é um país pequeno.;Le Portugal est un petit pays.
 mercado;marché;Compro peixe no mercado.;J'achète du poisson au marché.
-cidade;ville, commune;É uma cidade muito calma.;C'est une ville très calme.
+cidade;ville;Lisboa é a maior cidade de Portugal.;Lisbonne est la plus grande ville du Portugal.
 empresa;entreprise;A empresa contratou mais gente.;L'entreprise a embauché du monde.
-zona;zone;Esta zona é muito barulhenta.;Cette zone est très bruyante.
+zona;zone;É proibido fumar nesta zona.;Il est interdit de fumer dans cette zone.
 igreja;église, l'église;A igreja fica no centro da aldeia.;L'église est au centre du village.
 jardim;jardin;O jardim está cheio de flores.;Le jardin est plein de fleurs.
-praia;plage;Vamos à praia esta tarde.;Allons à la plage cet après-midi.
+praia;plage;As crianças fazem castelos de areia na praia.;Les enfants font des châteaux de sable sur la plage.
 aeroporto;aéroport;O aeroporto fica longe do centro.;L'aéroport est loin du centre.
 rua;rue;A loja fica nesta rua.;Le magasin est dans cette rue.
 hotel;hôtel;Reservámos um hotel perto da praia.;Nous avons réservé un hôtel près de la plage.
-restaurante;restaurant;O restaurante está cheio.;Le restaurant est plein.
+restaurante;restaurant;Reservei uma mesa no restaurante.;J'ai réservé une table au restaurant.
 normalmente;normalement;Normalmente, almoço ao meio-dia.;Normalement, je déjeune à midi.
 ainda;encore;Ele ainda está a dormir.;Il dort encore.
 acima;au-dessus, dessus;A temperatura está acima do normal.;La température est au-dessus de la normale.
-logo;bientôt, tout de suite;Volto logo.;Je reviens tout de suite.
-também;aussi;Eu também quero.;Moi aussi, je veux aussi.
+logo;tout à l'heure, bientôt, tout de suite;Até logo, vemo-nos ao jantar.;À tout à l'heure, on se voit au dîner.
+também;aussi;Eu também quero.;Moi aussi, j'en veux.
 então;donc, alors;Está a chover, então ficamos.;Il pleut, donc nous restons.
-assim;ainsi, tel, comme ça;Não faças assim.;Ne fais pas comme ça.
-simplesmente;simplement;Simplesmente não quero.;Je ne veux simplement pas.
+assim;ainsi, comme ça;Não faças assim.;Ne fais pas comme ça.
+simplesmente;simplement;Simplesmente não quero.;Je ne veux tout simplement pas.
 bastante;beaucoup, assez;Já comi bastante, obrigado.;J'ai assez mangé, merci.
-realmente;vraiment, réellement;Este bolo é realmente bom.;Ce gâteau est vraiment bon.
+realmente;vraiment, réellement;Isso aconteceu realmente ou inventaste tudo?;C'est vraiment arrivé ou tu as tout inventé ?
 provavelmente;probablement;Provavelmente vai chover.;Il va probablement pleuvoir.
 fora;dehors;O cão está lá fora.;Le chien est dehors.
 agora;maintenant;Agora não posso.;Maintenant, je ne peux pas.
@@ -1542,16 +1542,16 @@ exatamente;exactement;É exatamente o que eu queria.;C'est exactement ce que je 
 finalmente;enfin, finalement;Finalmente chegaste!;Tu es enfin arrivé !
 facilmente;facilement;Este vidro parte-se facilmente.;Ce verre se casse facilement.
 longe;loin;A praia fica longe.;La plage est loin.
-definitivamente;définitivement, certainement, vraiment;Ele foi definitivamente embora.;Il est définitivement parti.
-completamente;tout à fait, absolument, complètement;Estou completamente de acordo.;Je suis tout à fait d'accord.
+definitivamente;définitivement;Ele foi-se embora definitivamente.;Il est définitivement parti.
+completamente;complètement, tout à fait;Estou completamente de acordo.;Je suis tout à fait d'accord.
 sempre;toujours;Ele chega sempre atrasado.;Il arrive toujours en retard.
 novamente;de nouveau;Tenta novamente.;Essaie de nouveau.
 antes;avant;Lava as mãos antes de comer.;Lave-toi les mains avant de manger.
 já;déjà;Já acabei.;J'ai déjà fini.
 aqui, cá;ici;Vem aqui.;Viens ici.
 grátis;gratuitement, gratuit, gratuite;A entrada é grátis.;L'entrée est gratuite.
-depois;ensuite;Primeiro comemos, depois saímos.;D'abord nous mangeons, ensuite nous sortons.
-devagar;doucement;Fala mais devagar, por favor.;Parle plus doucement, s'il te plaît.
+depois;ensuite, après, puis;Primeiro comemos, depois saímos.;D'abord nous mangeons, ensuite nous sortons.
+devagar;lentement, doucement;Fala mais devagar, por favor.;Parle plus lentement, s'il te plaît.
 além;au-delà, plus loin;A casa fica além do rio.;La maison est au-delà de la rivière.
 demais;trop;Comi demais.;J'ai trop mangé.
 tão;si, tellement;Ela é tão simpática!;Elle est tellement sympathique !
@@ -1561,18 +1561,18 @@ geralmente;généralement, en général;Geralmente levanto-me cedo.;Généraleme
 praticamente;pratiquement;O trabalho está praticamente feito.;Le travail est pratiquement fait.
 mal;mal, à peine;Mal consigo ouvir-te.;J'arrive à peine à t'entendre.
 absolutamente;absolument;Não tenho absolutamente nada.;Je n'ai absolument rien.
-debaixo, em baixo;sous, en dessous, au-dessous;O gato está debaixo da cama.;Le chat est sous le lit.
+debaixo;sous, en dessous, au-dessous;O gato está debaixo da cama.;Le chat est sous le lit.
 especialmente;spécialement;Fiz este bolo especialmente para ti.;J'ai fait ce gâteau spécialement pour toi.
 cedo;tôt;Amanhã tenho de sair cedo.;Demain, je dois partir tôt.
 somente, apenas, só;seulement, juste;Só quero um copo de água.;Je veux seulement un verre d'eau.
-tanto;tant, tellement, autant;Não comas tanto.;Ne mange pas tant.
+tanto;tant, tellement, autant;Comi tanto que me dói a barriga.;J'ai tellement mangé que j'ai mal au ventre.
 ali, aí;là;O teu casaco está ali.;Ton manteau est là.
 cuidar;soigner, s'occuper de;Vou cuidar do teu gato.;Je vais m'occuper de ton chat.
 observar;observer;Gosto de observar as estrelas.;J'aime observer les étoiles.
-montar, subir;monter;Vamos montar a cavalo.;Nous allons monter à cheval.
+subir;monter;O elevador avariou, temos de subir a pé.;L'ascenseur est en panne, nous devons monter à pied.
 treinar;entraîner, s'entraîner;Ela vai treinar todos os dias.;Elle va s'entraîner tous les jours.
-lançar;lancer;Vão lançar um novo livro.;Ils vont lancer un nouveau livre.
-existir;exister;Os dragões não podem existir.;Les dragons ne peuvent pas exister.
+lançar;lancer;A NASA vai lançar um foguetão.;La NASA va lancer une fusée.
+existir;exister;Os dragões só podem existir nos contos.;Les dragons ne peuvent exister que dans les contes.
 beijar;embrasser;Ela quer beijar o bebé.;Elle veut embrasser le bébé.
 encher;remplir;Vou encher a garrafa de água.;Je vais remplir la bouteille d'eau.
 melhorar;améliorer;Quero melhorar o meu português.;Je veux améliorer mon portugais.
@@ -1580,105 +1580,105 @@ gritar;crier;Não precisas de gritar.;Tu n'as pas besoin de crier.
 visitar;visiter;Queremos visitar o castelo.;Nous voulons visiter le château.
 rir;rire;Ele fez-me rir a noite toda.;Il m'a fait rire toute la soirée.
 julgar;juger;Não devemos julgar os outros.;Nous ne devons pas juger les autres.
-guardar;garder;Vou guardar as fotografias.;Je vais garder les photos.
+guardar;garder, ranger;Podes guardar-me um lugar ao teu lado?;Tu peux me garder une place à côté de toi ?
 chorar;pleurer;O bebé começou a chorar.;Le bébé s'est mis à pleurer.
 estudar;étudier;Tenho de estudar para o exame.;Je dois étudier pour l'examen.
 ensinar;enseigner;Ela gosta de ensinar crianças.;Elle aime enseigner aux enfants.
 crescer;grandir;As plantas precisam de sol para crescer.;Les plantes ont besoin de soleil pour grandir.
 oferecer;offrir;Quero oferecer-te um café.;Je veux t'offrir un café.
-concordar;être d'accord, se mettre d'accord;Tenho de concordar contigo.;Je dois être d'accord avec toi.
+concordar;être d'accord, se mettre d'accord;É difícil concordar contigo, acho que estás enganado.;Il est difficile d'être d'accord avec toi, je pense que tu te trompes.
 morar;vivre, habiter;Gostava de morar em Lisboa.;J'aimerais habiter à Lisbonne.
 atingir, alcançar;atteindre;Vamos atingir o nosso objetivo.;Nous allons atteindre notre objectif.
-responder;répondre;Não sei o que responder.;Je ne sais pas quoi répondre.
+responder;répondre;Ele fez-me uma pergunta e eu não soube responder.;Il m'a posé une question et je n'ai pas su répondre.
 explicar;expliquer;Podes explicar outra vez?;Tu peux expliquer encore une fois ?
 convidar;inviter;Quero convidar-te para jantar.;Je veux t'inviter à dîner.
 há;il y a;Há pão fresco na mesa.;Il y a du pain frais sur la table.
 escutar;écouter;Gosto de escutar o mar.;J'aime écouter la mer.
 aprender;apprendre;Nunca é tarde para aprender.;Il n'est jamais trop tard pour apprendre.
 enviar, mandar;envoyer;Vou enviar o documento hoje.;Je vais envoyer le document aujourd'hui.
-escolher;choisir;Podes escolher a sobremesa.;Tu peux choisir le dessert.
+escolher;choisir;Tens de escolher entre o bolo e o gelado.;Tu dois choisir entre le gâteau et la glace.
 fechar;fermer;Não te esqueças de fechar a porta.;N'oublie pas de fermer la porte.
-servir;servir;Isto não vai servir.;Ça ne va pas servir.
+servir;servir;Vou servir a sopa aos convidados.;Je vais servir la soupe aux invités.
 entrar;entrer;Pode entrar.;Vous pouvez entrer.
 procurar;chercher, rechercher;Vou procurar as chaves.;Je vais chercher les clés.
-contar;raconter, conter, compter;Vou contar-te uma história.;Je vais te raconter une histoire.
+contar;raconter, conter;Vou contar-te uma história.;Je vais te raconter une histoire.
 acabar, terminar;finir, terminer, se terminer;Quero acabar o trabalho hoje.;Je veux finir le travail aujourd'hui.
 começar;commencer;A que horas vai começar o filme?;À quelle heure va commencer le film ?
-parecer;ressembler, paraître;Não quero parecer indelicado.;Je ne veux pas paraître impoli.
-apresentar;présenter;Deixa-me apresentar o meu irmão.;Laisse-moi présenter mon frère.
+parecer;paraître, sembler;Não quero parecer indelicado.;Je ne veux pas paraître impoli.
+apresentar;présenter;Vou apresentar-te aos meus pais, que ainda não te conhecem.;Je vais te présenter à mes parents, qui ne te connaissent pas encore.
 provar;goûter;Queres provar o meu bolo?;Tu veux goûter mon gâteau ?
-levar;porter, emmener;Podes levar este saco?;Tu peux porter ce sac ?
-sonhar;rêver;É bom sonhar.;Il est bon de rêver.
+levar;emmener, emporter, porter;Podes levar este saco?;Tu peux porter ce sac ?
+sonhar;rêver;Costumo sonhar que estou a voar.;Je rêve souvent que je vole.
 produzir;produire;A fábrica vai produzir mais.;L'usine va produire davantage.
 aparecer;apparaître, arriver;O sol começa a aparecer.;Le soleil commence à apparaître.
-fácil;facile;O exercício é fácil.;L'exercice est facile.
-fino;fin, fine;O papel é muito fino.;Le papier est très fin.
+fácil;facile;O exame era fácil, todos passaram.;L'examen était facile, tout le monde a réussi.
+fino;fin, fine;A areia desta praia é muito fina.;Le sable de cette plage est très fin.
 rápido;vite, rapide, rapidement;Este comboio é muito rápido.;Ce train est très rapide.
 pouco;peu;Dormi muito pouco.;J'ai très peu dormi.
 estrangeiro;étranger;Ele trabalha no estrangeiro.;Il travaille à l'étranger.
-sujo;sale;O chão está sujo.;Le sol est sale.
-difícil;difficile, dure, dur;A pergunta é difícil.;La question est difficile.
-excelente;excellent, excellente;O serviço é excelente.;Le service est excellent.
-vazio;vide;O frigorífico está vazio.;Le frigo est vide.
-famoso;célèbre, fameux, connu;Ele é um cantor famoso.;C'est un chanteur célèbre.
+sujo;sale;As tuas mãos estão sujas, vai lavá-las.;Tes mains sont sales, va les laver.
+difícil;difficile, dure, dur;O exame era tão difícil que ninguém passou.;L'examen était si difficile que personne n'a réussi.
+excelente;excellent, excellente;Vinte em vinte é uma nota excelente.;Vingt sur vingt, c'est une excellente note.
+vazio;vide;A garrafa está vazia, já não há água.;La bouteille est vide, il n'y a plus d'eau.
+famoso;célèbre, fameux, connu;Ele é tão famoso que toda a gente lhe pede autógrafos.;Il est si célèbre que tout le monde lui demande des autographes.
 seco;sec, sèche;A roupa já está seca.;Le linge est déjà sec.
 caro;cher, chère;Este hotel é muito caro.;Cet hôtel est très cher.
-certo;certain, assuré, sûr;O resultado está certo.;Il est certain que le résultat est juste.
+certo;juste, correct, certain;A resposta está certa.;La réponse est juste.
 perigoso;dangereux;Nadar aqui é perigoso.;Nager ici est dangereux.
 querido;cher, chéri;Querido amigo, obrigado pela carta.;Cher ami, merci pour ta lettre.
 frio;froid, froide;O vento está frio.;Le vent est froid.
-incrível;génial, incroyable;O concerto foi incrível.;Le concert a été incroyable.
+incrível;génial, incroyable;O mágico fez um truque incrível.;Le magicien a fait un tour incroyable.
 barato;bon marché, pas cher, économique;Este restaurante é barato.;Ce restaurant est bon marché.
-confortável;confortable;O sofá é muito confortável.;Le canapé est très confortable.
-a calma;le calme;Gosto da calma do campo.;J'aime le calme de la campagne.
+confortável;confortable;Este sofá é tão confortável que adormeci.;Ce canapé est si confortable que je me suis endormi.
+calma;calme;Gosto da calma do campo.;J'aime le calme de la campagne.
 último;dernier, dernière;Perdi o último autocarro.;J'ai raté le dernier bus.
-recente;récent, récente;É uma fotografia recente.;C'est une photo récente.
+recente;récent, récente;Esta fotografia é recente, foi tirada ontem.;Cette photo est récente, elle a été prise hier.
 rico;riche;Ele é muito rico.;Il est très riche.
-preciso;précis, nécessaire;Preciso de um horário preciso.;Il me faut un horaire précis.
-regional;régional, régionale;Provámos a cozinha regional.;Nous avons goûté la cuisine régionale.
-muito;beaucoup;Gosto muito desta cidade.;J'aime beaucoup cette ville.
+preciso;précis, nécessaire;Um relógio suíço é muito preciso.;Une montre suisse est très précise.
+regional;régional, régionale;A francesinha é uma especialidade regional do Porto.;La francesinha est une spécialité régionale de Porto.
+muito;beaucoup, très;Gosto muito desta cidade.;J'aime beaucoup cette ville.
 responsável;responsable, responsable de;Quem é o responsável da loja?;Qui est le responsable du magasin ?
-definitivo;définitif;O resultado é definitivo.;Le résultat est définitif.
-histórico;historique;Visitámos o centro histórico.;Nous avons visité le centre historique.
+definitivo;définitif;A decisão é definitiva, não vamos mudar de opinião.;La décision est définitive, nous ne changerons pas d'avis.
+histórico;historique;O 25 de Abril é um dia histórico para Portugal.;Le 25 avril est un jour historique pour le Portugal.
 mau;mauvaise, mauvais, méchant;Ele está de mau humor.;Il est de mauvaise humeur.
 franco;franc;Vou ser franco contigo.;Je vais être franc avec toi.
-pobre;pauvre;É um bairro pobre.;C'est un quartier pauvre.
-natural;naturel, naturelle;Este sumo é natural.;Ce jus est naturel.
-simples;simple;A receita é muito simples.;La recette est très simple.
+pobre;pauvre;Ele nasceu numa família pobre, sem dinheiro para comer.;Il est né dans une famille pauvre, sans argent pour manger.
+natural;naturel, naturelle;Este sumo é natural, sem açúcar nem corantes.;Ce jus est naturel, sans sucre ni colorants.
+simples;simple;A receita é simples, só leva três ingredientes.;La recette est simple, il ne faut que trois ingrédients.
 nacional;national, nationale;É um feriado nacional.;C'est un jour férié national.
-familiar, coloquial;familier, familière;É uma expressão familiar.;C'est une expression familière.
+familiar, coloquial;familier, familière;Esta palavra é familiar, não a uses numa carta oficial.;Ce mot est familier, ne l'utilise pas dans une lettre officielle.
 impossível;impossible;É impossível dormir com este barulho.;Il est impossible de dormir avec ce bruit.
 pior;pire;O tempo está pior do que ontem.;Le temps est pire qu'hier.
 industrial;industrielle, industriel;Trabalha numa zona industrial.;Il travaille dans une zone industrielle.
 único;seule, unique, seul;É o único exemplar.;C'est le seul exemplaire.
-principal;principal, principale;A entrada principal está fechada.;L'entrée principale est fermée.
-seguro;sûr, sûre;Este bairro é seguro.;Ce quartier est sûr.
-cultural;culturel, culturelle;É um centro cultural.;C'est un centre culturel.
+principal;principal, principale;O herói é a personagem principal do livro.;Le héros est le personnage principal du livre.
+seguro;sûr, sûre;O dinheiro está num lugar seguro, dentro do cofre.;L'argent est en lieu sûr, dans le coffre.
+cultural;culturel, culturelle;O museu e o teatro animam a vida cultural da cidade.;Le musée et le théâtre animent la vie culturelle de la ville.
 humano;humain;Errar é humano.;L'erreur est humaine.
 suficiente;assez, suffisante, suffisant;Temos comida suficiente.;Nous avons assez de nourriture.
 forte;fort, forte;Este café é muito forte.;Ce café est très fort.
-militar;militaire;Ele segue a carreira militar.;Il suit la carrière militaire.
-público;public;É um jardim público.;C'est un jardin public.
-menor;plus petit;Este quarto é menor do que o outro.;Cette chambre est plus petite que l'autre.
-mundial;mondial, mondiale;É um campeonato mundial.;C'est un championnat mondial.
+militar;militaire;Os soldados vivem numa base militar.;Les soldats vivent sur une base militaire.
+público;public;O jardim é público, qualquer pessoa pode entrar.;Le jardin est public, tout le monde peut entrer.
+menor;plus petit;Três é menor do que cinco.;Trois est plus petit que cinq.
+mundial;mondial, mondiale;A Segunda Guerra Mundial acabou em 1945.;La Seconde Guerre mondiale a pris fin en 1945.
 duro;dur, difficile;O pão está duro.;Le pain est dur.
-popular;populaire;É uma música muito popular.;C'est une chanson très populaire.
-pessoal;personnel, personnelle;É um assunto pessoal.;C'est un sujet personnel.
-real;réel, vrai, royal;É uma história real.;C'est une histoire réelle.
-diferente;différente, différent;Hoje pareces diferente.;Aujourd'hui, tu sembles différent.
-verdadeiro;véritable, vrai;É um amigo verdadeiro.;C'est un véritable ami.
+popular;populaire;O futebol é o desporto mais popular do mundo.;Le football est le sport le plus populaire du monde.
+pessoal;personnel, personnelle;Um diário é pessoal, ninguém o deve ler.;Un journal intime est personnel, personne ne doit le lire.
+real;réel, vrai;O filme baseia-se numa história real.;Le film s'inspire d'une histoire vraie.
+diferente;différente, différent;Os gémeos são iguais por fora, mas têm um feitio diferente.;Les jumeaux se ressemblent physiquement, mais ils ont un caractère différent.
+verdadeiro;véritable, vrai;Este quadro é falso, o verdadeiro está no museu.;Ce tableau est un faux, le vrai est au musée.
 novo;nouveau, neuf;Tenho um telemóvel novo.;J'ai un nouveau portable.
 possível;possible;É possível pagar com cartão.;Il est possible de payer par carte.
 melhor;mieux, meilleur, meilleure;Hoje sinto-me melhor.;Aujourd'hui, je me sens mieux.
-importante;important, importante;Tenho uma reunião importante.;J'ai une réunion importante.
-velho;vieux, vieil;O meu carro é muito velho.;Ma voiture est très vieille.
-maior;plus grand, majeur, plus âgé;O meu quarto é maior do que o teu.;Ma chambre est plus grande que la tienne.
-doente;malade;Ela está doente.;Elle est malade.
-bonito;beau;Que dia bonito!;Quel beau jour !
+importante;important, importante;Este documento é importante, não o percas.;Ce document est important, ne le perds pas.
+velho;vieux, vieil;O meu avô está velho, vai fazer noventa anos.;Mon grand-père est vieux, il va avoir quatre-vingt-dix ans.
+maior;plus grand, majeur;O meu quarto é maior do que o teu.;Ma chambre est plus grande que la tienne.
+doente;malade;Ele está doente, tem febre.;Il est malade, il a de la fièvre.
+bonito;beau;O noivo estava muito bonito no seu fato novo.;Le marié était très beau dans son nouveau costume.
 primeiro;premier, tout d'abord, premièrement;É o primeiro dia de aulas.;C'est le premier jour de classe.
-jovem;jeune;Ele ainda é muito jovem.;Il est encore très jeune.
+jovem;jeune;Ele é demasiado jovem para conduzir, só tem quinze anos.;Il est trop jeune pour conduire, il n'a que quinze ans.
 total;totale, total;O preço total é de vinte euros.;Le prix total est de vingt euros.
-metro;mètre, métro;A mesa mede um metro.;La table mesure un mètre.
+metro;mètre;A mesa mede um metro.;La table mesure un mètre.
 quilo;kilos, kilo;Quero um quilo de laranjas.;Je veux un kilo d'oranges.
 litro;litre;Compra um litro de leite.;Achète un litre de lait.
 quilómetro;kilomètre;Corri um quilómetro.;J'ai couru un kilomètre.
@@ -1687,35 +1687,35 @@ trimestre;trimestre;As vendas subiram neste trimestre.;Les ventes ont monté ce 
 lote;lot, parcelle;Compraram um lote para construir a casa.;Ils ont acheté une parcelle pour construire leur maison.
 óleo;huile;Frita as batatas em óleo quente.;Fais frire les pommes de terre dans l'huile chaude.
 lençol;drap;Mudei o lençol da cama.;J'ai changé le drap du lit.
-estrutura;structure;A estrutura do edifício é sólida.;La structure du bâtiment est solide.
-barbeador, máquina de barbear;rasoir;O meu barbeador não funciona.;Mon rasoir ne fonctionne pas.
+estrutura;structure;A Torre Eiffel tem uma estrutura de ferro.;La tour Eiffel a une structure en fer.
+máquina de barbear;rasoir;A minha máquina de barbear não funciona.;Mon rasoir ne fonctionne pas.
 fonte;source, fontaine;Há uma fonte no meio da praça.;Il y a une fontaine au milieu de la place.
-muro;mur, muraille;O muro do jardim é baixo.;Le mur du jardin est bas.
+muro;mur;O muro do jardim é baixo.;Le mur du jardin est bas.
 champô;shampoing, shampooing;O champô acabou.;Le shampoing est fini.
-chuveiro;douche;O chuveiro está a pingar.;La douche goutte.
+duche, chuveiro;douche;Vou tomar um duche rápido antes de sair.;Je vais prendre une douche rapide avant de sortir.
 escada;escalier;Não subas a escada a correr.;Ne monte pas l'escalier en courant.
-brinquedo;jouet;É o brinquedo preferido dele.;C'est son jouet préféré.
-toalha;serviette;Dá-me uma toalha seca.;Donne-moi une serviette sèche.
+brinquedo;jouet;No Natal, as crianças recebem brinquedos.;À Noël, les enfants reçoivent des jouets.
+toalha;serviette;Seca-te com esta toalha.;Sèche-toi avec cette serviette.
 ferramenta;outil;O martelo é uma ferramenta útil.;Le marteau est un outil utile.
 tomada;prise électrique;Liga o carregador à tomada.;Branche le chargeur sur la prise.
-luz;lumière;Faltou a luz no bairro.;Il n'y a plus de lumière dans le quartier.
-quarto;quart, chambre, quatrième;O meu quarto é pequeno.;Ma chambre est petite.
+luz;lumière;Apaga a luz antes de saíres.;Éteins la lumière avant de sortir.
+quarto;chambre;O meu quarto é pequeno.;Ma chambre est petite.
 aquecimento;chauffage, réchauffement;O aquecimento está ligado.;Le chauffage est allumé.
-almofada;coussin, traversin;Há uma almofada azul no sofá.;Il y a un coussin bleu sur le canapé.
-travesseiro;oreiller;Prefiro um travesseiro baixo.;Je préfère un oreiller plat.
+almofada;coussin, oreiller;Há uma almofada azul no sofá.;Il y a un coussin bleu sur le canapé.
+travesseiro;traversin;O travesseiro ocupa toda a largura da cama.;Le traversin occupe toute la largeur du lit.
 casa;maison;A minha casa é perto da escola.;Ma maison est près de l'école.
-lâmpada;lampe, ampoule;A lâmpada fundiu.;L'ampoule a grillé.
-móvel;meuble;Este móvel é de carvalho.;Ce meuble est en chêne.
+lâmpada;lampe, ampoule;A lâmpada fundiu-se.;L'ampoule a grillé.
+móvel;meuble;O armário é o móvel mais pesado da casa.;L'armoire est le meuble le plus lourd de la maison.
 limpar;nettoyer;Vou limpar a cozinha.;Je vais nettoyer la cuisine.
 sofá;canapé;Adormeceu no sofá.;Il s'est endormi sur le canapé.
 portão;portail;O portão da quinta está aberto.;Le portail de la ferme est ouvert.
 frigorífico;frigo, réfrigérateur;O leite está no frigorífico.;Le lait est au frigo.
 cortina;rideau;Fecha a cortina, por favor.;Ferme le rideau, s'il te plaît.
 tapete;tapis;O gato dorme no tapete.;Le chat dort sur le tapis.
-limpo;propre;O chão está limpo.;Le sol est propre.
+limpo;propre;Acabei de lavar o chão, está limpo.;Je viens de laver le sol, il est propre.
 casa de banho;salle de bain, toilettes;Onde fica a casa de banho?;Où sont les toilettes ?
 banho;bain, douche;Vou tomar um banho quente.;Je vais prendre un bain chaud.
-apartamento;appartement;Alugámos um apartamento pequeno.;Nous avons loué un petit appartement.
+apartamento;appartement;Vivo num apartamento no terceiro andar.;J'habite un appartement au troisième étage.
 cobertor;couverture;Tenho frio, dá-me um cobertor.;J'ai froid, donne-moi une couverture.
 chão;sol, plancher;As chaves caíram no chão.;Les clés sont tombées sur le sol.
 parede;mur, paroi;Pendurei um quadro na parede.;J'ai accroché un tableau au mur.
@@ -1724,19 +1724,19 @@ porta;porte;Alguém bateu à porta.;Quelqu'un a frappé à la porte.
 teto;plafond;O teto é muito alto.;Le plafond est très haut.
 escritório;bureau;Trabalho num escritório no centro.;Je travaille dans un bureau au centre-ville.
 berço;berceau;O bebé dorme no berço.;Le bébé dort dans son berceau.
-lustre;lustre;Há um lustre antigo na sala.;Il y a un lustre ancien dans le salon.
+lustre;lustre;Um lustre de cristal está pendurado no teto da sala de baile.;Un lustre en cristal est suspendu au plafond de la salle de bal.
 espelho;miroir;Ela olhou-se ao espelho.;Elle s'est regardée dans le miroir.
 televisão;télévision, télé;A televisão está ligada.;La télévision est allumée.
-janela;fenêtre;Abre a janela.;Ouvre la fenêtre.
+janela;fenêtre;Abre a janela para arejar o quarto.;Ouvre la fenêtre pour aérer la chambre.
 telefone;téléphone;O telefone está a tocar.;Le téléphone sonne.
 mesa;table;O jantar está na mesa.;Le dîner est sur la table.
-cadeira;chaise;Esta cadeira está partida.;Cette chaise est cassée.
+cadeira;chaise;Faltam cadeiras, alguém vai ter de ficar de pé.;Il manque des chaises, quelqu'un va devoir rester debout.
 cama;lit;Vou para a cama.;Je vais au lit.
 agente da polícia;policier;Um agente da polícia parou o carro.;Un policier a arrêté la voiture.
 carteiro;facteur;O carteiro trouxe uma carta.;Le facteur a apporté une lettre.
-profissional;professionnelle, professionnel;É um fotógrafo profissional.;C'est un photographe professionnel.
-ocupação;occupation;A jardinagem é a sua ocupação.;Le jardinage est son occupation.
-oficial;officiel, officielle, officier;É o site oficial.;C'est le site officiel.
+profissional;professionnelle, professionnel;Ele deixou de ser amador, agora é jogador profissional.;Il n'est plus amateur, il est maintenant joueur professionnel.
+ocupação;occupation;A jardinagem é a ocupação preferida do meu avô nos tempos livres.;Le jardinage est l'occupation préférée de mon grand-père pendant son temps libre.
+oficial;officiel, officielle;É o site oficial.;C'est le site officiel.
 trabalhador;travailleur;Ele é muito trabalhador.;C'est un gros travailleur.
 especialidade;spécialité;Qual é a especialidade da casa?;Quelle est la spécialité de la maison ?
 carpinteiro;menuisier, charpentier;O carpinteiro fez uma mesa.;Le menuisier a fait une table.
@@ -1745,36 +1745,36 @@ arquiteto;architecte;O arquiteto desenhou a casa.;L'architecte a dessiné la mai
 agricultor;agriculteur;O agricultor semeia o trigo.;L'agriculteur sème le blé.
 químico;chimiste;Um químico analisou a água.;Un chimiste a analysé l'eau.
 pescador;pêcheur;O pescador volta de manhã.;Le pêcheur rentre le matin.
-gestor;gérant;O gestor aprovou a despesa.;Le gérant a approuvé la dépense.
+gestor;gestionnaire, gérant;O gestor aprovou a despesa.;Le gérant a approuvé la dépense.
 engenheiro;ingénieur;Ele é engenheiro numa fábrica.;Il est ingénieur dans une usine.
 emprego;emploi, boulot;Encontrei um emprego novo.;J'ai trouvé un nouvel emploi.
-especialista;spécialiste;Consultei um especialista.;J'ai consulté un spécialiste.
+especialista;spécialiste;É um especialista em doenças do coração.;C'est un spécialiste des maladies du cœur.
 trabalho;travail;Tenho muito trabalho hoje.;J'ai beaucoup de travail aujourd'hui.
-conselheiro;conseiller;Falei com um conselheiro de orientação.;J'ai parlé avec un conseiller d'orientation.
+conselheiro;conseiller;O rei ouviu o seu conselheiro antes de decidir.;Le roi a écouté son conseiller avant de décider.
 profissão;profession;Qual é a sua profissão?;Quelle est votre profession ?
-espectador;spectateur;Um espectador levantou-se.;Un spectateur s'est levé.
+espectador;spectateur;No fim da peça, os espectadores aplaudiram.;À la fin de la pièce, les spectateurs ont applaudi.
 bispo;évêque;O bispo celebrou a missa.;L'évêque a célébré la messe.
-investigador;chercheur;O investigador publicou os resultados.;Le chercheur a publié ses résultats.
+investigador;chercheur;O investigador trabalha num laboratório da universidade.;Le chercheur travaille dans un laboratoire de l'université.
 agente;agent;O agente imobiliário mostrou a casa.;L'agent immobilier a montré la maison.
-comandante;commandant;O comandante deu a ordem.;Le commandant a donné l'ordre.
+comandante;commandant;O comandante do avião deu as boas-vindas aos passageiros.;Le commandant de l'avion a souhaité la bienvenue aux passagers.
 dono;propriétaire, maître;O dono do cão é meu vizinho.;Le maître du chien est mon voisin.
-pintor;peintre;O pintor usa muito azul.;Le peintre utilise beaucoup de bleu.
-príncipe;prince;O príncipe vive no palácio.;Le prince vit au palais.
+pintor;peintre;Picasso foi um pintor espanhol.;Picasso était un peintre espagnol.
+príncipe;prince;O príncipe vai ser rei um dia.;Le prince sera roi un jour.
 utilizador;utilisateur;Cada utilizador tem uma palavra-passe.;Chaque utilisateur a un mot de passe.
-leitor;lecteur;O jornal ouve cada leitor.;Le journal écoute chaque lecteur.
-jornalista;journaliste;O jornalista fez muitas perguntas.;Le journaliste a posé beaucoup de questions.
-artista;artiste;É um artista talentoso.;C'est un artiste talentueux.
+leitor;lecteur;Este romance conquistou milhões de leitores.;Ce roman a conquis des millions de lecteurs.
+jornalista;journaliste;O jornalista escreveu um artigo para o jornal.;Le journaliste a écrit un article pour le journal.
+artista;artiste;O artista expõe as suas obras numa galeria.;L'artiste expose ses œuvres dans une galerie.
 coronel;colonel;O coronel inspecionou o quartel.;Le colonel a inspecté la caserne.
 dirigente;dirigeant;Um dirigente do clube falou.;Un dirigeant du club a parlé.
-conde;comte;O conde vivia num castelo.;Le comte vivait dans un château.
+conde;comte;Drácula é um conde da Transilvânia.;Dracula est un comte de Transylvanie.
 capitão;capitaine;O capitão do navio saudou-nos.;Le capitaine du navire nous a salués.
-escritor;écrivain;O escritor assina os livros.;L'écrivain signe ses livres.
-porta-voz;porte-parole;O porta-voz não quis comentar.;Le porte-parole n'a pas voulu commenter.
-advogado;avocat;O meu advogado vai ler o contrato.;Mon avocat va lire le contrat.
+escritor;écrivain;O escritor publicou um novo romance.;L'écrivain a publié un nouveau roman.
+porta-voz;porte-parole;O porta-voz do governo respondeu aos jornalistas.;Le porte-parole du gouvernement a répondu aux journalistes.
+advogado;avocat;O advogado defende o réu no tribunal.;L'avocat défend l'accusé au tribunal.
 empresário;entrepreneur, homme d'affaires;O empresário abriu outra loja.;L'entrepreneur a ouvert un autre magasin.
 professor;professeur, enseignante, enseignant;O professor explicou a lição.;Le professeur a expliqué la leçon.
 representante;représentant, représentante;É o representante dos alunos.;C'est le représentant des élèves.
-aluno;élève;Este aluno é muito curioso.;Cet élève est très curieux.
+aluno;élève;O professor deu uma boa nota a este aluno.;Le professeur a donné une bonne note à cet élève.
 guarda;garde;O guarda fecha o parque à noite.;Le garde ferme le parc le soir.
 procurador;procureur;O procurador pediu dois anos de prisão.;Le procureur a requis deux ans de prison.
 secretário;secrétaire;O secretário marcou a reunião.;Le secrétaire a fixé la réunion.
@@ -1790,99 +1790,99 @@ estudante;étudiant, étudiante;Ela é estudante de medicina.;Elle est étudiant
 rei;roi;O rei governou durante trinta anos.;Le roi a régné pendant trente ans.
 doutor;docteur;O doutor Silva ensina literatura.;Le docteur Silva enseigne la littérature.
 tamanho;dimension, taille, pointure;Qual é o tamanho da camisa?;Quelle est la taille de la chemise ?
-enorme;énorme;É um cão enorme.;C'est un chien énorme.
+enorme;énorme;A baleia é um animal enorme.;La baleine est un animal énorme.
 mesmo;même;Temos o mesmo casaco.;Nous avons le même manteau.
 largo;large;O rio é largo aqui.;La rivière est large ici.
-justo;juste;É um preço justo.;C'est un prix juste.
-longo, comprido;long;Foi um dia longo.;Ce fut un long jour.
-grande;grand, grande, gros, grosse;Eles têm um jardim grande.;Ils ont un grand jardin.
-alto;haut, grand, élevé;O meu irmão é muito alto.;Mon frère est très grand.
-pequeno;petit, petite;É um quarto pequeno.;C'est une petite chambre.
-amplo;ample;A sala é muito ampla.;Le salon est très ample.
+justo;juste;Não é justo, ele recebeu mais do que eu.;Ce n'est pas juste, il a reçu plus que moi.
+longo, comprido;long;Foi um dia longo.;Ce fut une longue journée.
+grande;grand, grande, gros, grosse;Estes sapatos são grandes, preciso do número abaixo.;Ces chaussures sont grandes, j'ai besoin de la pointure en dessous.
+alto;haut, grand, élevé;Ele é tão alto que toca no teto.;Il est si grand qu'il touche le plafond.
+pequeno;petit, petite;O rato é um animal pequeno.;La souris est un petit animal.
+amplo;ample, spacieux, vaste;A sala é muito ampla.;Le salon est très spacieux.
 medida;mesure;O governo anunciou uma nova medida.;Le gouvernement a annoncé une nouvelle mesure.
 apelido;nom de famille;Qual é o teu apelido?;Quel est ton nom de famille ?
 nome;nom, prénom;Escreva o seu nome aqui.;Écrivez votre nom ici.
 comunidade;communauté;A comunidade ajudou a família.;La communauté a aidé la famille.
-sobrinho;neveu;O meu sobrinho tem três anos.;Mon neveu a trois ans.
-avô;grand-père;O meu avô conta histórias.;Mon grand-père raconte des histoires.
-marido;mari, époux;O marido dela é médico.;Son mari est médecin.
-primo;cousin;O meu primo vive em França.;Mon cousin vit en France.
-bebé;bébé;O bebé está a sorrir.;Le bébé sourit.
-neto;petit-fils;Ela brinca com o neto.;Elle joue avec son petit-fils.
-pai;papa, père;O meu pai cozinha bem.;Mon père cuisine bien.
-família;famille;Somos uma família grande.;Nous sommes une grande famille.
+sobrinho;neveu;O meu sobrinho é filho da minha irmã.;Mon neveu est le fils de ma sœur.
+avô;grand-père;O meu avô é o pai da minha mãe.;Mon grand-père est le père de ma mère.
+marido;mari, époux;Ela vive com o marido e os filhos.;Elle vit avec son mari et ses enfants.
+primo;cousin;O meu primo é filho do meu tio.;Mon cousin est le fils de mon oncle.
+bebé;bébé;O bebé ainda usa fraldas.;Le bébé porte encore des couches.
+neto;petit-fils;O avô leva o neto à escola.;Le grand-père emmène son petit-fils à l'école.
+pai;papa, père;O meu pai e a minha mãe estão divorciados.;Mon père et ma mère sont divorcés.
+família;famille;No Natal, toda a família se reúne.;À Noël, toute la famille se réunit.
 irmão;frère;Tenho um irmão mais novo.;J'ai un frère plus jeune.
-tio;oncle;O meu tio vive no Porto.;Mon oncle vit à Porto.
+tio;oncle;O meu tio é irmão do meu pai.;Mon oncle est le frère de mon père.
 filho;enfant, fils;Eles têm um filho de cinco anos.;Ils ont un fils de cinq ans.
-mãe;mère, maman;A minha mãe é professora.;Ma mère est enseignante.
+mãe;mère, maman;A minha mãe tinha vinte anos quando eu nasci.;Ma mère avait vingt ans quand je suis né.
 quinta;ferme;Os meus avós têm uma quinta com vacas.;Mes grands-parents ont une ferme avec des vaches.
 data;date;Qual é a data de hoje?;Quelle est la date d'aujourd'hui ?
 feira;foire;Comprámos queijo na feira.;Nous avons acheté du fromage à la foire.
-manhã;matin;De manhã bebo café.;Le matin, je bois du café.
+manhã;matin;Acordo às sete da manhã.;Je me réveille à sept heures du matin.
 aniversário;anniversaire;Feliz aniversário!;Joyeux anniversaire !
-festival, arraial;festival, fête populaire;No arraial há sardinhas e música.;À la fête populaire, il y a des sardines et de la musique.
-estação;gare, saison, station;O comboio chega à estação às oito.;Le train arrive à la gare à huit heures.
+arraial;fête populaire;No arraial há sardinhas e música.;À la fête populaire, il y a des sardines et de la musique.
+estação;gare, station;O comboio chega à estação às oito.;Le train arrive à la gare à huit heures.
 juventude, mocidade;jeunesse;Ele passou a juventude no estrangeiro.;Il a passé sa jeunesse à l'étranger.
 ciclo;cycle;O ciclo da água nunca para.;Le cycle de l'eau ne s'arrête jamais.
 nascimento;naissance;Qual é o seu local de nascimento?;Quel est votre lieu de naissance ?
 duração;durée;Qual é a duração do filme?;Quelle est la durée du film ?
-segundo;selon, deuxième, second;Segundo o jornal, vai nevar.;Selon le journal, il va neiger.
+segundo;selon;Segundo o jornal, vai nevar.;Selon le journal, il va neiger.
 madrugada;lever du jour, petit matin, aurore;Saímos de madrugada.;Nous sommes partis au lever du jour.
-festa;fête;A festa acabou tarde.;La fête s'est terminée tard.
+festa;fête;Convidei os meus amigos para a minha festa de anos.;J'ai invité mes amis à ma fête d'anniversaire.
 etapa;étape;Esta é a última etapa da viagem.;C'est la dernière étape du voyage.
-instante;instant;Espera um instante.;Attends un instant.
-período;période;Foi um período difícil.;Ce fut une période difficile.
-década;décennie;A cidade mudou nesta década.;La ville a changé pendant cette décennie.
-fase;phase;A criança está numa fase curiosa.;L'enfant est dans une phase curieuse.
+instante;instant;Num instante, ele desapareceu.;En un instant, il a disparu.
+período;période;O período de inscrições acaba amanhã.;La période d'inscription se termine demain.
+década;décennie;Uma década são dez anos.;Une décennie, c'est dix ans.
+fase;phase;A Lua muda de fase todas as semanas.;La Lune change de phase chaque semaine.
 geração;génération;Cada geração tem os seus gostos.;Chaque génération a ses goûts.
-tempo;temps, mi-temps;Não tenho tempo.;Je n'ai pas le temps.
+tempo;temps;Não tenho tempo.;Je n'ai pas le temps.
 primavera;printemps;As flores abrem na primavera.;Les fleurs s'ouvrent au printemps.
-inverno;hiver;O inverno aqui é suave.;L'hiver ici est doux.
-minuto;minute;Espera só um minuto, por favor.;Attends juste une minute, s’il te plaît.
-época;époque, période;Naquela época não havia internet.;À cette époque, il n'y avait pas l'internet.
-século;siècle;O castelo foi construído há um século.;Le château a été construit il y a un siècle.
+inverno;hiver;No inverno, neva na Serra da Estrela.;En hiver, il neige dans la Serra da Estrela.
+minuto;minute;Um minuto tem sessenta segundos.;Une minute compte soixante secondes.
+época;époque, période;Naquela época não havia internet.;À cette époque, il n'y avait pas Internet.
+século;siècle;Um século são cem anos.;Un siècle, c'est cent ans.
 outubro;octobre;As aulas da faculdade começam em outubro.;Les cours à la faculté commencent en octobre.
 verão;été;No verão vamos à praia.;En été, nous allons à la plage.
-dezembro;décembre;O natal é em dezembro.;Noël est en décembre.
+dezembro;décembre;O Natal é em dezembro.;Noël est en décembre.
 setembro;septembre;A escola começa em setembro.;L'école commence en septembre.
-novembro;novembre;Chove muito em novembro.;Il pleut beaucoup en novembre.
+novembro;novembre;O Dia de Todos os Santos é em novembro.;La Toussaint est en novembre.
 outono;automne;As folhas caem no outono.;Les feuilles tombent en automne.
 agosto;août;Muita gente tira férias em agosto.;Beaucoup de gens prennent leurs vacances en août.
 fevereiro;février;Fevereiro é o mês mais curto.;Février est le mois le plus court.
-abril;avril;Em abril, águas mil.;En avril, il pleut beaucoup.
-junho;juin;Em junho há os santos populares.;En juin, il y a les fêtes populaires.
-maio;mai;Ele nasceu em maio.;Il est né en mai.
+abril;avril;A Revolução dos Cravos foi em abril de 1974.;La révolution des Œillets a eu lieu en avril 1974.
+junho;juin;Em junho há os santos populares.;En juin, il y a les fêtes des saints populaires.
+maio;mai;O Dia do Trabalhador é no primeiro de maio.;La fête du Travail est le premier mai.
 janeiro;janvier;O ano começa em janeiro.;L'année commence en janvier.
 março;mars;A primavera começa em março.;Le printemps commence en mars.
-julho;juillet;Vamos casar em julho.;Nous allons nous marier en juillet.
-mês;mois;Volto daqui a um mês.;Je reviens dans un mois.
-semana;semaine;Vejo-te para a semana.;Je te vois la semaine prochaine.
+julho;juillet;A festa nacional francesa é a 14 de julho.;La fête nationale française est le 14 juillet.
+mês;mois;Um ano tem doze meses.;Une année compte douze mois.
+semana;semaine;Uma semana tem sete dias.;Une semaine compte sept jours.
 temporada;saison, période;A segunda temporada da série é melhor.;La deuxième saison de la série est meilleure.
 prazo;délai, date limite;O prazo acaba sexta-feira.;Le délai expire vendredi.
-momento;moment;É um momento especial.;C'est un moment spécial.
+momento;moment;Neste momento, ele não pode atender o telefone.;En ce moment, il ne peut pas répondre au téléphone.
 vez;fois, tour;É a primeira vez que venho.;C'est la première fois que je viens.
-hora;heure;Esperei uma hora.;J'ai attendu une heure.
-sexta-feira;vendredi;Sexta-feira vamos ao cinema.;Vendredi, nous allons au cinéma.
-sábado;samedi;No sábado há mercado.;Samedi, il y a marché.
-domingo;dimanche;Ao domingo almoçamos em família.;Le dimanche, nous déjeunons en famille.
-quinta-feira;jeudi;Tenho aulas na quinta-feira.;J'ai cours jeudi.
-ano;an, année;Passou um ano.;Un an a passé.
-hoje;aujourd'hui;Hoje está sol.;Aujourd'hui, il fait soleil.
-ontem;hier;Ontem fiquei em casa.;Hier, je suis resté à la maison.
+hora;heure;Uma hora tem sessenta minutos.;Une heure compte soixante minutes.
+sexta-feira;vendredi;Sexta-feira é o último dia de trabalho antes do fim de semana.;Vendredi est le dernier jour de travail avant le week-end.
+sábado;samedi;Sábado é o primeiro dia do fim de semana.;Samedi est le premier jour du week-end.
+domingo;dimanche;Ao domingo, os católicos vão à missa.;Le dimanche, les catholiques vont à la messe.
+quinta-feira;jeudi;Quinta-feira é a véspera de sexta-feira.;Jeudi est la veille de vendredi.
+ano;an, année;Um ano tem 365 dias.;Une année compte 365 jours.
+hoje;aujourd'hui;Se ontem foi segunda-feira, hoje é terça-feira.;Si hier c'était lundi, aujourd'hui c'est mardi.
+ontem;hier;Hoje é sábado, ontem foi sexta-feira.;Aujourd'hui c'est samedi, hier c'était vendredi.
 amanhã;demain;Até amanhã!;À demain !
-quarta-feira;mercredi;A loja fecha na quarta-feira.;Le magasin ferme mercredi.
-terça-feira;mardi;Chego na terça-feira.;J'arrive mardi.
-segunda-feira;lundi;Segunda-feira volto ao trabalho.;Lundi, je retourne au travail.
+quarta-feira;mercredi;Quarta-feira fica no meio da semana.;Mercredi est au milieu de la semaine.
+terça-feira;mardi;Terça-feira vem logo a seguir a segunda-feira.;Mardi vient juste après lundi.
+segunda-feira;lundi;Segunda-feira volto ao trabalho, depois do fim de semana.;Lundi, je retourne au travail, après le week-end.
 por;par, pour;Passámos por Coimbra.;Nous sommes passés par Coimbra.
-em;en, à, sur;Os livros estão em cima, em casa.;Les livres sont en haut.
+em;en, à, dans, sur;Vivo em Lisboa.;Je vis à Lisbonne.
 desde;depuis;Vivo aqui desde 2015.;Je vis ici depuis 2015.
 até;jusque, à, jusqu'à;Fico aqui até às cinco.;Je reste ici jusqu'à cinq heures.
-pelos;pour les, poils;Obrigado pelos presentes.;Merci pour les cadeaux.
-para;pour, pour la;Este bolo é para a festa.;Ce gâteau est pour la fête.
+pelos;pour les, par les;Obrigado pelos presentes.;Merci pour les cadeaux.
+para;pour, vers;Este bolo é para a festa.;Ce gâteau est pour la fête.
 sem;sans;Quero um café sem açúcar.;Je veux un café sans sucre.
 sobre;sur, au sujet de;É um livro sobre aves.;C'est un livre sur les oiseaux.
 durante;durant, pendant;Choveu durante a noite.;Il a plu pendant la nuit.
-apesar;malgré;Apesar da chuva, fomos passear.;Malgré la pluie, nous sommes allés nous promener.
+apesar de;malgré;Apesar da chuva, fomos passear.;Malgré la pluie, nous sommes allés nous promener.
 mas;mais;É caro, mas é bom.;C'est cher, mais c'est bon.
 ou;ou;Queres chá ou café?;Tu veux du thé ou du café ?
 daí;donc, d'où;Está doente, daí a ausência.;Il est malade, d'où son absence.
@@ -1895,13 +1895,13 @@ cinza;cendre;A cinza do cigarro caiu no chão.;La cendre de la cigarette est tom
 castanho;marron;Ela tem os olhos castanho escuro.;Elle a les yeux marron foncé.
 violeta;violet, violette;Ela usa um lenço violeta.;Elle porte un foulard violet.
 colorido;coloré, colorié;É um desenho muito colorido.;C'est un dessin très coloré.
-preto;noir, noire;O gato preto dorme.;Le chat noir dort.
+preto;noir, noire;Dizem que um gato preto dá azar.;On dit qu'un chat noir porte malheur.
 roxo;violet;Ele ficou com o dedo roxo.;Son doigt est devenu violet.
-rosa;rose;Ela usa um vestido rosa.;Elle porte une robe rose.
-moreno;brun, basané;Voltou moreno das férias.;Il est rentré tout brun des vacances.
-branco;blanc;A parede é branca.;Le mur est blanc.
+rosa;rose;Ofereceu-lhe uma rosa vermelha.;Il lui a offert une rose rouge.
+moreno;brun, basané;Ele é moreno, de cabelo e olhos escuros.;Il est brun, avec les cheveux et les yeux foncés.
+branco;blanc;A neve é branca.;La neige est blanche.
 azul;bleu;O céu está azul.;Le ciel est bleu.
-amarelo;jaune;O táxi é amarelo.;Le taxi est jaune.
+amarelo;jaune;O limão é amarelo.;Le citron est jaune.
 verde;vert;O semáforo está verde.;Le feu est vert.
 vermelho;rouge;Ela pintou os lábios de vermelho.;Elle a peint ses lèvres en rouge.
 negro;noir, sombre;Um céu negro anunciava a tempestade.;Un ciel noir annonçait la tempête.
@@ -1909,14 +1909,14 @@ cor;couleur;Qual é a tua cor preferida?;Quelle est ta couleur préférée ?
 eu tenho;j'ai;Eu tenho dois irmãos.;J'ai deux frères.
 cair;tomber;Cuidado, vais cair!;Attention, tu vas tomber !
 medir;mesurer;Vou medir a janela.;Je vais mesurer la fenêtre.
-vender;vendre;Querem vender a casa.;Ils veulent vendre la maison.
+vender;vendre;Vou vender o meu carro por cinco mil euros.;Je vais vendre ma voiture cinq mille euros.
 decidir;décider;Tens de decidir hoje.;Tu dois décider aujourd'hui.
 comprar;acheter;Preciso de comprar pão.;J'ai besoin d'acheter du pain.
-dormir;dormir;Não consigo dormir.;Je n'arrive pas à dormir.
+dormir;dormir;Bebi demasiado café, não consigo dormir.;J'ai bu trop de café, je n'arrive pas à dormir.
 escrever;écrire;Vou escrever uma carta.;Je vais écrire une lettre.
-correr;courir;Gosto de correr no parque.;J'aime courir dans le parc.
+correr;courir;Ele teve de correr para apanhar o autocarro.;Il a dû courir pour attraper le bus.
 ler;lire;Ela adora ler romances.;Elle adore lire des romans.
-partir;partir, casser;O comboio vai partir.;Le train va partir.
+partir;partir;O comboio vai partir.;Le train va partir.
 esquecer;oublier;Não vou esquecer este dia.;Je ne vais pas oublier ce jour.
 mostrar;montrer, indiquer;Podes mostrar-me o caminho?;Tu peux me montrer le chemin ?
 manter;maintenir, garder, conserver;É preciso manter a calma.;Il faut garder le calme.
@@ -1925,7 +1925,7 @@ pagar;payer;Posso pagar em dinheiro?;Je peux payer en liquide ?
 ganhar;gagner;Queremos ganhar o jogo.;Nous voulons gagner le match.
 mudar;changer;Quero mudar de casa.;Je veux changer de maison.
 trazer;apporter, amener;Podes trazer o vinho?;Tu peux apporter le vin ?
-andar, piso;étage, marcher;Moro no segundo andar.;J'habite au deuxième étage.
+andar, piso;étage;Moro no segundo andar.;J'habite au deuxième étage.
 desculpar;excuser;Tens de me desculpar.;Tu dois m'excuser.
 seguir;suivre, continuer;Basta seguir esta rua.;Il suffit de suivre cette rue.
 abrir;ouvrir;Podes abrir a porta?;Tu peux ouvrir la porte ?
@@ -1934,64 +1934,64 @@ pegar;prendre;Podes pegar no saco?;Tu peux prendre le sac ?
 perder;perdre, rater;Não quero perder o comboio.;Je ne veux pas rater le train.
 usar;utiliser, porter;Ela gosta de usar vestidos compridos.;Elle aime porter des robes longues.
 trabalhar;travailler;Começo a trabalhar às nove.;Je commence à travailler à neuf heures.
-ajudar;aider;Posso ajudar?;Je peux aider ?
+ajudar;aider;Podes ajudar-me a levar as malas?;Tu peux m'aider à porter les valises ?
 caminhar;marcher;Gostamos de caminhar na praia.;Nous aimons marcher sur la plage.
 perceber, entender;comprendre;Não consigo perceber a pergunta.;Je n'arrive pas à comprendre la question.
-sentir;sentir, éprouver;Começo a sentir frio.;Je commence à sentir le froid.
+sentir;sentir, éprouver;Gosto de sentir o vento na cara.;J'aime sentir le vent sur mon visage.
 olhar;regarder;Para de olhar para o telemóvel.;Arrête de regarder ton portable.
-chegar;arriver;Vamos chegar tarde.;Nous allons arriver tard.
+chegar;arriver;O comboio vai chegar às oito.;Le train va arriver à huit heures.
 encontrar;trouver, rencontrer;Não consigo encontrar os óculos.;Je n'arrive pas à trouver mes lunettes.
 tentar;essayer, tenter;Vou tentar outra vez.;Je vais essayer encore une fois.
-parar;arrêter;O autocarro vai parar aqui.;Le bus va s'arrêter ici.
+parar;arrêter, s'arrêter;O autocarro vai parar aqui.;Le bus va s'arrêter ici.
 voltar;revenir, rentrer, retourner;Quando vais voltar?;Quand vas-tu revenir ?
 pensar;penser, réfléchir;Preciso de pensar.;J'ai besoin de réfléchir.
 deixar;quitter, laisser;Vou deixar as chaves na mesa.;Je vais laisser les clés sur la table.
 esperar;espérer, attendre;Podes esperar um pouco?;Tu peux attendre un peu ?
 passar;passer;Posso passar?;Je peux passer ?
 precisar de;avoir besoin de;Vou precisar de ajuda.;Je vais avoir besoin d'aide.
-falar;parler;Posso falar contigo?;Je peux te parler ?
+falar;parler;Ele sabe falar três línguas.;Il sait parler trois langues.
 ficar;rester;Prefiro ficar em casa.;Je préfère rester à la maison.
 conhecer;connaître;Gostava de conhecer o Japão.;J'aimerais connaître le Japon.
 dizer;dire;Tenho algo para te dizer.;J'ai quelque chose à te dire.
 dar;donner;Vou dar um livro ao meu pai.;Je vais donner un livre à mon père.
-lembrar;se souvenir de, rappeler;Podes lembrar-me amanhã?;Tu peux me le rappeler demain ?
-tomar;prendre;Vou tomar o comboio das oito.;Je vais prendre le train de huit heures.
+lembrar;rappeler;Podes lembrar-me amanhã?;Tu peux me le rappeler demain ?
+tomar;prendre;Tens de tomar o medicamento depois de comer.;Tu dois prendre le médicament après avoir mangé.
 errar;se tromper, faire une erreur;Qualquer um pode errar.;N'importe qui peut se tromper.
 conversar;converser;Gosto de conversar contigo.;J'aime converser avec toi.
 tocar;jouer, sonner, toucher;Aprendi a tocar piano em criança.;J'ai appris à jouer du piano quand j'étais enfant.
 ver;voir;Queres ver as fotografias?;Tu veux voir les photos ?
 ouvir;entendre, écouter;Não consigo ouvir nada.;Je n'arrive pas à entendre quoi que ce soit.
-achar;trouver, penser;O que é que vais achar disto?;Que vas-tu penser de ça ?
+achar;trouver, penser;Achas este filme interessante?;Tu trouves ce film intéressant ?
 acontecer;arriver, avoir lieu, se passer;O que pode acontecer?;Qu'est-ce qui peut arriver ?
 quem;qui;Quem é aquele senhor?;Qui est ce monsieur ?
 quando;quand, lorsque;Quando chegas?;Quand arrives-tu ?
 quê;quoi;Vais fazer o quê?;Tu vas faire quoi ?
 onde;où;Onde está a minha carteira?;Où est mon portefeuille ?
 aonde;où;Aonde vais com tanta pressa?;Où vas-tu si vite ?
-pergunta;question, demande;Posso fazer uma pergunta?;Je peux poser une question ?
+pergunta;question;Ele não respondeu à minha pergunta.;Il n'a pas répondu à ma question.
 quanto;combien;Quanto custa?;Combien ça coûte ?
 resposta;réponse;Ainda não recebi resposta.;Je n'ai pas encore reçu de réponse.
 qual;quel, lequel, laquelle;Qual preferes?;Lequel préfères-tu ?
-carteira;portefeuille, porte-monnaie;Perdi a carteira.;J'ai perdu mon portefeuille.
+carteira;portefeuille, porte-monnaie;Guardo as notas e os cartões na carteira.;Je range mes billets et mes cartes dans mon portefeuille.
 relógio;montre, horloge;O meu relógio está atrasado.;Ma montre retarde.
 jeans;jean, jeans;Ele anda sempre de jeans.;Il est toujours en jean.
 casaco;manteau, veste;Veste o casaco.;Mets ton manteau.
 bolso;poche;Tenho as chaves no bolso.;J'ai les clés dans ma poche.
-sandália;sandale;A sandália dela partiu-se.;Sa sandale s'est cassée.
-agasalho;manteau, vêtement;Leva um agasalho, está frio.;Prends un vêtement chaud, il fait froid.
+sandália;sandale;No verão, ando de sandálias.;En été, je porte des sandales.
+agasalho;vêtement chaud, manteau;Leva um agasalho, está frio.;Prends un vêtement chaud, il fait froid.
 vestir;mettre, habiller;Vou vestir um casaco.;Je vais mettre une veste.
 capa;cape;O herói usa uma capa vermelha.;Le héros porte une cape rouge.
-luva;gant;Perdi uma luva.;J'ai perdu un gant.
-fantasia;déguisement, costume;Que fantasia vais usar no carnaval?;Quel déguisement vas-tu porter au carnaval ?
+luva;gant;Uso luvas para não ter frio nas mãos.;Je porte des gants pour ne pas avoir froid aux mains.
+disfarce;déguisement;Que disfarce vais usar no Carnaval?;Quel déguisement vas-tu porter au carnaval ?
 bota;botte;A bota esquerda está rota.;La botte gauche est trouée.
-cinto;ceinture;Este cinto é de couro.;Cette ceinture est en cuir.
-camisola;pull, chemise de nuit;Veste uma camisola, está frio.;Mets un pull, il fait froid.
-bolsa;sac, bourse;Ela tem uma bolsa nova.;Elle a un nouveau sac.
+cinto;ceinture;Preciso de um cinto, as calças estão a cair.;J'ai besoin d'une ceinture, mon pantalon tombe.
+camisola;pull, maillot;Veste uma camisola, está frio.;Mets un pull, il fait froid.
+bolsa;sac, bourse;Ela recebeu uma bolsa para estudar em Paris.;Elle a reçu une bourse pour étudier à Paris.
 camisa;chemise;Ele passa a camisa a ferro.;Il repasse sa chemise.
-sapato, calçado;chaussure, soulier;Este sapato aperta-me.;Cette chaussure me serre.
-vestido;robe;Ela comprou um vestido azul.;Elle a acheté une robe bleue.
-chapéu;chapeau;Ele tirou o chapéu.;Il a enlevé son chapeau.
-saia;jupe;Esta saia é curta demais.;Cette jupe est trop courte.
+sapato;chaussure, soulier;Este sapato aperta-me.;Cette chaussure me serre.
+vestido;robe;A noiva usa um vestido branco.;La mariée porte une robe blanche.
+chapéu;chapeau;Põe um chapéu para protegeres a cabeça do sol.;Mets un chapeau pour te protéger la tête du soleil.
+saia;jupe;A saia escocesa chama-se kilt.;La jupe écossaise s'appelle un kilt.
 roupa;vêtement, vêtements;Vou lavar a roupa.;Je vais laver les vêtements.
 tu escreves;tu écris;Tu escreves muito bem.;Tu écris très bien.
 tu és;tu es;Tu és muito simpático.;Tu es très sympathique.
@@ -2002,53 +2002,53 @@ tu tens;tu as;Tu tens razão.;Tu as raison.
 vegetal;végétal;Uso óleo vegetal.;J'utilise de l'huile végétale.
 legume;légume;A cenoura é um legume.;La carotte est un légume.
 vegetariano;végétarien;O meu amigo é vegetariano.;Mon ami est végétarien.
-tomate;tomate;O tomate está maduro.;La tomate est mûre.
+tomate;tomate;O ketchup faz-se com tomate.;Le ketchup se fait avec de la tomate.
 alimento;aliment;O pão é um alimento básico.;Le pain est un aliment de base.
 azeite;huile d'olive;Tempera a salada com azeite.;Assaisonne la salade avec de l'huile d'olive.
 vinho;vin;Um copo de vinho tinto, por favor.;Un verre de vin rouge, s'il vous plaît.
 menu;menu, carte;Pode trazer o menu?;Pouvez-vous apporter le menu ?
 bife;steak, bifteck;Quero um bife bem passado.;Je veux un steak bien cuit.
 azedo;aigre, acide;O leite está azedo.;Le lait est aigre.
-morango;fraise;Este morango é muito doce.;Cette fraise est très sucrée.
-chá;thé;Queres um chá quente?;Tu veux un thé chaud ?
+morango;fraise;O morango é um fruto vermelho que se come com chantili.;La fraise est un fruit rouge qui se mange avec de la chantilly.
+chá;thé;Os ingleses tomam chá às cinco.;Les Anglais prennent le thé à cinq heures.
 açúcar;sucre;Não ponho açúcar no café.;Je ne mets pas de sucre dans le café.
 salada;salade;Fiz uma salada de tomate.;J'ai fait une salade de tomates.
 lanche;goûter, casse-croûte;As crianças comem o lanche às quatro.;Les enfants prennent le goûter à quatre heures.
-sopa;soupe;A sopa está muito quente.;La soupe est très chaude.
+sopa;soupe;A sopa arrefece no prato, pega na colher.;La soupe refroidit dans l'assiette, prends ta cuillère.
 receita;recette;Dás-me a receita do bolo?;Tu me donnes la recette du gâteau ?
 sal;sel;A comida tem muito sal.;Le plat a trop de sel.
 arroz;riz;Fiz arroz de marisco.;J'ai fait du riz aux fruits de mer.
 sandes;sandwich;Quero uma sandes de queijo.;Je veux un sandwich au fromage.
-prato;plat, assiette;O prato está vazio.;L'assiette est vide.
-pimenta;poivre, piment;Junta um pouco de pimenta.;Ajoute un peu de poivre.
+prato;plat, assiette;Põe um prato e um copo para cada convidado.;Mets une assiette et un verre pour chaque invité.
+pimenta;poivre;Junta um pouco de pimenta.;Ajoute un peu de poivre.
 laranja;orange;Bebo um sumo de laranja.;Je bois un jus d'orange.
 cebola;oignon;A cebola faz-me chorar.;L'oignon me fait pleurer.
 batata;pomme de terre, patate;Descasca uma batata.;Épluche une pomme de terre.
 massa;pâtes, pâte;Hoje comemos massa com atum.;Aujourd'hui, nous mangeons des pâtes au thon.
-limonada;limonade;Uma limonada bem fresca, por favor.;Une limonade bien fraîche, s'il vous plaît.
+limonada;citronnade, limonade;A limonada faz-se com limões, água e açúcar.;La citronnade se fait avec des citrons, de l'eau et du sucre.
 refeição;repas;O almoço é a refeição principal.;Le déjeuner est le repas principal.
 limão;citron;Espreme um limão sobre o peixe.;Presse un citron sur le poisson.
-cozinha;cuisine;A cozinha é pequena.;La cuisine est petite.
-comida;nourriture;A comida está deliciosa.;La nourriture est délicieuse.
+cozinha;cuisine;Ele está na cozinha a preparar o jantar.;Il est dans la cuisine en train de préparer le dîner.
+comida;nourriture;Compra comida para o gato.;Achète de la nourriture pour le chat.
 faca;couteau;Esta faca não corta.;Ce couteau ne coupe pas.
-carne;viande;Não como carne.;Je ne mange pas de viande.
-cobra;serpent;Vimos uma cobra no caminho.;Nous avons vu un serpent sur le chemin.
+carne;viande;Os vegetarianos não comem carne.;Les végétariens ne mangent pas de viande.
+cobra;serpent;Esta cobra é venenosa.;Ce serpent est venimeux.
 leão;lion;O leão ruge.;Le lion rugit.
 lobo;loup;O lobo uiva à noite.;Le loup hurle la nuit.
-tigre;tigre;O tigre é um animal selvagem.;Le tigre est un animal sauvage.
-rato;souris, rat;Há um rato na cave.;Il y a une souris dans la cave.
+tigre;tigre;O tigre tem o pelo às riscas.;Le tigre a le pelage rayé.
+rato;souris, rat;O gato apanhou um rato.;Le chat a attrapé une souris.
 tartaruga;tortue;A tartaruga anda devagar.;La tortue marche lentement.
-aranha;araignée;Há uma aranha no teto.;Il y a une araignée au plafond.
-inseto;insecte;Um inseto entrou pela janela.;Un insecte est entré par la fenêtre.
+aranha;araignée;A aranha tece a teia.;L'araignée tisse sa toile.
+inseto;insecte;A abelha é um inseto.;L'abeille est un insecte.
 macaco;singe;O macaco come uma banana.;Le singe mange une banane.
 elefante;éléphant;O elefante tem uma tromba comprida.;L'éléphant a une longue trompe.
-tubarão;requin;Viram um tubarão perto da costa.;Ils ont vu un requin près de la côte.
+tubarão;requin;O tubarão tem várias filas de dentes.;Le requin a plusieurs rangées de dents.
 mosca;mouche;Há uma mosca na sopa.;Il y a une mouche dans la soupe.
 pato;canard;O pato nada no lago.;Le canard nage dans le lac.
-boi;boeuf;O boi puxa o carro.;Le bœuf tire la charrette.
+boi;boeuf;O boi puxa a carroça.;Le bœuf tire la charrette.
 vaca;vache;A vaca dá leite.;La vache donne du lait.
 cão;chien;O cão ladra ao carteiro.;Le chien aboie après le facteur.
-gato;chat;O gato subiu à árvore.;Le chat est monté à l'arbre.
+gato;chat;O gato subiu à árvore.;Le chat est monté dans l'arbre.
 borboleta;papillon;Uma borboleta pousou na flor.;Un papillon s'est posé sur la fleur.
 abelha;abeille;Uma abelha picou-me.;Une abeille m'a piqué.
 cavalo;cheval;O cavalo galopa no campo.;Le cheval galope dans le champ.
@@ -2067,108 +2067,108 @@ livros;livres;Os livros estão na estante.;Les livres sont sur l'étagère.
 frito;frit;Gosto de peixe frito.;J'aime le poisson frit.
 sumo;jus;Quero um sumo de maçã.;Je veux un jus de pomme.
 fruta;fruit, fruits;Come fruta todos os dias.;Mange des fruits tous les jours.
-copo;verre;Parti um copo.;J'ai cassé un verre.
-fome;faim;Tenho muita fome.;J'ai très faim.
-uva;raisin;Cada uva é muito doce.;Chaque raisin est très sucré.
+copo;verre;Enche o meu copo de água.;Remplis mon verre d'eau.
+fome;faim;Tenho fome, vamos almoçar.;J'ai faim, allons déjeuner.
+uva;raisin;O vinho faz-se a partir da uva.;Le vin se fait à partir du raisin.
 ovo;oeuf;Estrela um ovo para mim.;Fais-moi un œuf au plat.
-jantar;dîner;O jantar está pronto.;Le dîner est prêt.
-garfo;fourchette;Falta um garfo na mesa.;Il manque une fourchette sur la table.
+jantar;dîner;O jantar é às oito da noite.;Le dîner est à huit heures du soir.
+garfo;fourchette;Come-se a massa com um garfo.;On mange les pâtes avec une fourchette.
 bebida;boisson, breuvage;Que bebida desejam?;Quelle boisson désirez-vous ?
-peixe;poisson;O peixe está fresco.;Le poisson est frais.
+peixe;poisson;O peixe vive na água.;Le poisson vit dans l'eau.
 regime;régime;Ela está a fazer regime.;Elle suit un régime.
 chocolate;chocolat;Comi um quadrado de chocolate.;J'ai mangé un carré de chocolat.
 ele tem;il a;Ele tem um carro novo.;Il a une voiture neuve.
-café;café;Queres um café?;Tu veux un café ?
-frango;poulet;Jantamos frango assado.;Nous mangeons du poulet rôti.
+café;café;Sem café, não consigo acordar de manhã.;Sans café, je n'arrive pas à me réveiller le matin.
+frango;poulet;Ao jantar, comemos frango assado.;Au dîner, nous mangeons du poulet rôti.
 lata;boîte, canette, boîte de conserve;Abre uma lata de atum.;Ouvre une boîte de thon.
 nós comemos;nous mangeons;Nós comemos juntos.;Nous mangeons ensemble.
 eles comem;ils mangent;Eles comem na cantina.;Ils mangent à la cantine.
 eu cozinho;je cuisine;Eu cozinho todas as noites.;Je cuisine tous les soirs.
-português;portugais;Estou a aprender português.;J'apprends le portugais.
+português;portugais;No Brasil, fala-se português.;Au Brésil, on parle portugais.
 ele fala;il parle;Ele fala três línguas.;Il parle trois langues.
 eu falo;je parle;Eu falo um pouco de português.;Je parle un peu portugais.
 desculpe;pardon, désolé, excusez-moi;Desculpe, que horas são?;Excusez-moi, quelle heure est-il ?
-inglês;anglais;Ele ensina inglês.;Il enseigne l'anglais.
+inglês;anglais;Em Londres, fala-se inglês.;À Londres, on parle anglais.
 olá;salut;Olá, como estás?;Salut, comment vas-tu ?
 parabéns;félicitations;Parabéns pelo teu novo emprego!;Félicitations pour ton nouvel emploi !
-prazer em conhecer;enchanté;Chamo-me Rui, prazer em conhecer.;Je m'appelle Rui, enchanté.
+muito prazer;enchanté;Chamo-me Rui, muito prazer.;Je m'appelle Rui, enchanté.
 bom;bon;Este pão é muito bom.;Ce pain est très bon.
 ananás;ananas;O ananás dos Açores é famoso.;L'ananas des Açores est célèbre.
 eu leio;je lis;Eu leio antes de dormir.;Je lis avant de dormir.
 nós falamos;nous parlons;Nós falamos francês em casa.;Nous parlons français à la maison.
-nós escrevemos;nous écrivons;Nós escrevemos aos avós.;Nous écrivons à nos grands-parents.
+nós escrevemos;nous écrivons;Nós escrevemos aos nossos avós.;Nous écrivons à nos grands-parents.
 jornal;journal;O meu pai lê o jornal.;Mon père lit le journal.
 ele lê;il lit;Ele lê um romance.;Il lit un roman.
 eles escrevem;ils écrivent;Eles escrevem no quadro.;Ils écrivent au tableau.
-ele escreve;il écrit;Ele escreve um e-mail.;Il écrit un courriel.
+ele escreve;il écrit;Ele escreve um e-mail.;Il écrit un e-mail.
 eu escrevo;j'écris;Eu escrevo com a mão esquerda.;J'écris de la main gauche.
-maçã;pomme;Comi uma maçã verde.;J'ai mangé une pomme verte.
+maçã;pomme;A Branca de Neve mordeu a maçã envenenada.;Blanche-Neige a croqué la pomme empoisonnée.
 tu dizes;tu dis;Tu dizes sempre o mesmo.;Tu dis toujours la même chose.
 engrossar;épaissir;Mexe até o molho engrossar.;Remue jusqu'à ce que la sauce épaississe.
 quinhentos;cinq cents;A sala tem quinhentos lugares.;La salle a cinq cents places.
 clara;blanc d'oeuf;Separa a clara da gema.;Sépare le blanc d'œuf du jaune.
-bater as claras em neve, bater as claras em castelo;battre les blancs en neige;Agora é preciso bater as claras em castelo.;Maintenant, il faut battre les blancs en neige.
-amora;mûre;Apanhei uma amora madura no campo.;J'ai cueilli une mûre bien mûre dans les champs.
+bater as claras em castelo;battre les blancs en neige;Agora é preciso bater as claras em castelo.;Maintenant, il faut battre les blancs en neige.
+amora;mûre;A amora é o fruto da silva.;La mûre est le fruit de la ronce.
 emprestar;prêter;Podes emprestar-me a tua bicicleta?;Tu peux me prêter ton vélo ?
-couve;chou;A couve da horta está muito verde.;Le chou du potager est très vert.
+couve;chou;O caldo verde faz-se com couve.;Le caldo verde se fait avec du chou.
 presunto;jambon cru;Comemos melão com presunto.;Nous avons mangé du melon avec du jambon cru.
 assalto;braquage, attaque;Houve um assalto ao banco.;Il y a eu un braquage à la banque.
-ladrão, assaltante;voleur, agresseur;A polícia apanhou o ladrão.;La police a attrapé le voleur.
+ladrão, assaltante;voleur;A polícia apanhou o ladrão.;La police a attrapé le voleur.
 padrasto;beau-père;O meu padrasto casou com a minha mãe há dois anos.;Mon beau-père a épousé ma mère il y a deux ans.
-madrasta;belle-mère;A madrasta é a nova mulher do meu pai.;Ma belle-mère est la nouvelle femme de mon père.
+madrasta;belle-mère;A minha madrasta é a nova mulher do meu pai.;Ma belle-mère est la nouvelle femme de mon père.
 sogra;belle-mère;A minha sogra é a mãe do meu marido.;Ma belle-mère est la mère de mon mari.
-patrão;patron;O patrão deu-nos folga.;Le patron nous a donné congé.
-calcanhar;talon;Dói-me o calcanhar.;J'ai mal au talon.
+patrão;patron;O patrão deu-nos um dia de folga.;Le patron nous a donné un jour de congé.
+calcanhar;talon;O tendão de Aquiles fica por cima do calcanhar.;Le tendon d'Achille est au-dessus du talon.
 ele veio;il est venu;Ele veio de carro.;Il est venu en voiture.
 inscrever;inscrire;Quero inscrever o meu filho na natação.;Je veux inscrire mon fils à la natation.
 corredor;couloir;O quarto fica ao fundo do corredor.;La chambre est au bout du couloir.
 entalhar;entailler;O artesão vai entalhar a madeira.;L'artisan va entailler le bois.
-aprimoramento;amélioration, perfectionnement;O curso visa o aprimoramento da escrita.;Le cours vise le perfectionnement de l'écriture.
+aperfeiçoamento;perfectionnement, amélioration;Fiz um curso de aperfeiçoamento de inglês.;J'ai suivi un cours de perfectionnement en anglais.
 tesouro;trésor;Os piratas esconderam um tesouro.;Les pirates ont caché un trésor.
-brocar, furar;percer;Temos de furar a parede.;Nous devons percer le mur.
+furar;percer;Temos de furar a parede.;Nous devons percer le mur.
 broca;foret, mèche;Preciso de uma broca fina para o berbequim.;J'ai besoin d'un foret fin pour la perceuse.
 afetar;affecter;A seca vai afetar as colheitas.;La sécheresse va affecter les récoltes.
 velhote;vieil homme, papi;O velhote dá pão aos pombos.;Le vieil homme donne du pain aux pigeons.
 loucura;folie;Sair com este tempo é uma loucura.;Sortir par ce temps, c'est de la folie.
 canhão;canon;Há um canhão antigo no castelo.;Il y a un vieux canon au château.
-gordo;gras, gros;O gato está muito gordo.;Le chat est très gros.
+gordo;gras, gros;O gato come demais, está muito gordo.;Le chat mange trop, il est très gros.
 magro;maigre, écrémé;Só bebo leite magro.;Je ne bois que du lait écrémé.
 frigideira, sertã;poêle;Aquece o azeite na frigideira.;Fais chauffer l'huile d'olive dans la poêle.
 casca;coquille, épluchure;A casca do ovo partiu-se.;La coquille de l'œuf s'est cassée.
 talento;talent;Ela tem talento para o desenho.;Elle a du talent pour le dessin.
-obscuridade;obscurité;Os olhos habituaram-se à obscuridade.;Les yeux se sont habitués à l'obscurité.
-cinzento;gris;O céu está cinzento.;Le ciel est gris.
+escuridão;obscurité;Os olhos habituaram-se à escuridão.;Les yeux se sont habitués à l'obscurité.
+cinzento;gris;O céu está cinzento, vai chover.;Le ciel est gris, il va pleuvoir.
 pastelaria;pâtisserie;Tomámos o pequeno-almoço numa pastelaria.;Nous avons pris le petit-déjeuner dans une pâtisserie.
 torneira;robinet;A torneira está a pingar.;Le robinet goutte.
-choupo;peuplier;Há um choupo junto ao rio.;Il y a un peuplier au bord de la rivière.
-plátano;platane;O plátano dá muita sombra.;Le platane donne beaucoup d'ombre.
+choupo;peuplier;O choupo é uma árvore alta e esguia que cresce à beira dos rios.;Le peuplier est un arbre haut et élancé qui pousse au bord des rivières.
+plátano;platane;O plátano é a árvore típica das praças do sul de França.;Le platane est l'arbre typique des places du sud de la France.
 taça;coupe;A equipa ganhou a taça.;L'équipe a gagné la coupe.
 até logo;à tout à l'heure;Vou às compras, até logo.;Je vais faire les courses, à tout à l'heure.
 até breve;à bientôt;Foi um prazer, até breve.;Ce fut un plaisir, à bientôt.
 varanda;balcon;Tomamos café na varanda.;Nous prenons le café sur le balcon.
-estar farto de;en avoir assez de;Começo a estar farto de chuva.;Je commence à en avoir assez de la pluie.
+estar farto de;en avoir assez de;Começo a estar farto da chuva.;Je commence à en avoir assez de la pluie.
 fartura;abondance;Há fartura de figos este ano.;Il y a une abondance de figues cette année.
 lenda;légende;Conta a lenda que há um tesouro.;La légende raconte qu'il y a un trésor.
-mito;mythe;Isso é apenas um mito.;Ce n'est qu'un mythe.
-encarar;dévisager;Não gosto de encarar as pessoas.;Je n'aime pas dévisager les gens.
+mito;mythe;O mito de Ícaro é muito conhecido.;Le mythe d'Icare est très connu.
+encarar;faire face à;Temos de encarar a realidade.;Nous devons faire face à la réalité.
 socar;donner un coup de poing;Começou a socar o saco de boxe.;Il s'est mis à donner des coups de poing dans le sac de frappe.
 estritamente;strictement;É estritamente proibido fumar.;Il est strictement interdit de fumer.
 extremamente;extrêmement;Estou extremamente cansado.;Je suis extrêmement fatigué.
-pisar;fouler;É proibido pisar a relva.;Il est interdit de fouler la pelouse.
+pisar;marcher sur, fouler, piétiner;É proibido pisar a relva.;Il est interdit de marcher sur la pelouse.
 seres humanos;êtres humains;Todos os seres humanos têm direitos.;Tous les êtres humains ont des droits.
-boné;casquette;Ele usa um boné azul.;Il porte une casquette bleue.
+boné;casquette;Ele usa um boné para proteger os olhos do sol.;Il porte une casquette pour se protéger les yeux du soleil.
 que eu faça;que je fasse;Queres que eu faça o jantar?;Tu veux que je fasse le dîner ?
 tampa;couvercle;Perdi a tampa da panela.;J'ai perdu le couvercle de la casserole.
-robalo;bar;Pedimos um robalo grelhado.;Nous avons commandé un bar grillé.
-pregado;turbot;Pedimos um pregado grelhado.;Nous avons commandé un turbot grillé.
-carapau;chinchard;O carapau frito é delicioso.;Le chinchard frit est délicieux.
+robalo;bar;No sul de França, o robalo chama-se loup.;Dans le sud de la France, le bar s'appelle loup.
+pregado;turbot;O pregado é um peixe chato, maior do que o linguado.;Le turbot est un poisson plat, plus grand que la sole.
+carapau;chinchard;O carapau é um peixe pequeno e barato, parecido com a cavala.;Le chinchard est un petit poisson bon marché, semblable au maquereau.
 posta;tranche;Comi uma posta de bacalhau.;J'ai mangé une tranche de morue.
 trator;tracteur;O trator lavra o campo.;Le tracteur laboure le champ.
 buraco;trou;Há um buraco na estrada.;Il y a un trou dans la route.
-grávida;enceinte;A minha irmã está grávida.;Ma sœur est enceinte.
+grávida;enceinte;A minha irmã está grávida de seis meses.;Ma sœur est enceinte de six mois.
 coçar;gratter;Não deves coçar a picada.;Tu ne dois pas gratter la piqûre.
 fornecer;fournir;A empresa vai fornecer o material.;L'entreprise va fournir le matériel.
-pedido;demande;Temos um pedido a fazer.;Nous avons une demande à faire.
+pedido;demande;Tenho um pedido a fazer-te.;J'ai une demande à te faire.
 telhado;toit;O gato está no telhado.;Le chat est sur le toit.
 deputado;député;O deputado votou contra.;Le député a voté contre.
 parlamento;parlement;O parlamento aprovou a lei.;Le parlement a approuvé la loi.
@@ -2196,47 +2196,47 @@ calças;pantalon;Estas calças são compridas.;Ce pantalon est long.
 cuecas;culotte, caleçon;Comprei umas cuecas de algodão.;J'ai acheté un caleçon en coton.
 asneira;bêtise, gaffe;Fiz uma grande asneira.;J'ai fait une grosse bêtise.
 castigar;punir;Não é preciso castigar a criança.;Il n'est pas nécessaire de punir l'enfant.
-geral;général;A reunião geral é na sexta-feira.;L'assemblée générale a lieu vendredi.
-garra;griffe;A águia tem uma garra forte.;L'aigle a une griffe puissante.
-afiada;aiguisé;A faca está muito afiada.;La lame est très aiguisée.
+geral;général;O estado geral do doente melhorou.;L'état général du malade s'est amélioré.
+garra;griffe;O gato cravou uma garra no sofá.;Le chat a planté une griffe dans le canapé.
+afiado;aiguisé;Cuidado, a faca está muito afiada.;Attention, le couteau est très aiguisé.
 trigésimo;trentième;Moro no trigésimo andar.;J'habite au trentième étage.
 mero;pur, simple;Foi um mero acaso.;C'était un pur hasard.
 amostra;échantillon;Recebi uma amostra de perfume.;J'ai reçu un échantillon de parfum.
 agulha;aiguille;A agulha picou-me o dedo.;L'aiguille m'a piqué le doigt.
-dado;donnée, dé;Lança o dado.;Lance le dé.
+dado;dé;O dado tem seis faces.;Le dé a six faces.
 chichi;pipi;O menino quer fazer chichi.;Le petit garçon veut faire pipi.
 leitão;porcelet, cochon de lait;Comemos leitão assado.;Nous avons mangé du cochon de lait rôti.
 surdo;sourd;O meu avô está quase surdo.;Mon grand-père est presque sourd.
 faísca;étincelle;Uma faísca saltou da lareira.;Une étincelle a jailli de la cheminée.
 trocar;échanger;Posso trocar esta camisola?;Je peux échanger ce pull ?
-nabo;navet;A sopa leva um nabo.;La soupe contient un navet.
+nabo;navet;O nabo é uma raiz branca e roxa.;Le navet est une racine blanche et violette.
 esponja;éponge;Lava o prato com a esponja.;Lave l'assiette avec l'éponge.
 ele vê;il voit;Ele vê mal sem óculos.;Il voit mal sans lunettes.
-pronúncia, sotaque;accent;Ele fala com um sotaque do Porto.;Il parle avec un accent de Porto.
+pronúncia, sotaque;accent;Ele fala com sotaque do Porto.;Il parle avec l'accent de Porto.
 quem vê caras não vê corações;les apparences sont trompeuses;Parecia tão simpático, mas quem vê caras não vê corações.;Il avait l'air si gentil, mais les apparences sont trompeuses.
 mijar;pisser;O cão parou para mijar.;Le chien s'est arrêté pour pisser.
-baboseira;sottise, absurdité;Não digas baboseira.;Ne dis pas de sottise.
+baboseira;sottise, absurdité;Não digas baboseiras.;Ne dis pas de sottises.
 despreocupado;insouciant;Ele anda sempre despreocupado.;Il est toujours insouciant.
-abanar;agiter;O cão começou a abanar a cauda.;Le chien s'est mis à agiter la queue.
+abanar;agiter;O vento começou a abanar os ramos.;Le vent s'est mis à agiter les branches.
 que eu perca;que je perde;O meu pai teme que eu perca o comboio.;Mon père craint que je perde le train.
 eu perco;je perds;Eu perco sempre as chaves.;Je perds toujours mes clés.
-foco;foyer, centre;A educação é o foco do debate.;L'éducation est au centre du débat.
+foco;foyer, centre;Os bombeiros apagaram o foco do incêndio.;Les pompiers ont éteint le foyer de l'incendie.
 inimaginável;inimaginable;É um luxo inimaginável.;C'est un luxe inimaginable.
 eficácia;efficacité;A eficácia do remédio está provada.;L'efficacité du remède est prouvée.
-enfatizar;mettre en évidence, accentuer;Quero enfatizar este ponto.;Je veux mettre ce point en évidence.
+enfatizar;souligner, insister sur;Quero enfatizar este ponto.;Je veux souligner ce point.
 incontável;innombrable, incalculable;Há um número incontável de estrelas.;Il y a un nombre incalculable d'étoiles.
 transtorno;trouble, dérangement;Pedimos desculpa pelo transtorno.;Excusez-nous pour le dérangement.
 de acordo;d'accord;Estou de acordo contigo.;Je suis d'accord avec toi.
-vela;bougie;Acendemos uma vela.;Nous avons allumé une bougie.
+vela;bougie;Faltou a luz e acendemos uma vela.;Il y a eu une coupure de courant et nous avons allumé une bougie.
 maremoto;raz-de-marée, tsunami;O maremoto destruiu a costa.;Le raz-de-marée a détruit la côte.
 arrasar;raser;Vão arrasar o prédio antigo.;Ils vont raser le vieil immeuble.
-figo;figue;Este figo está maduro.;Cette figue est mûre.
-trigo;blé;O trigo está pronto para a colheita.;Le blé est prêt pour la récolte.
+figo;figue;O figo seco come-se no Natal.;La figue sèche se mange à Noël.
+trigo;blé;A farinha do pão vem do trigo.;La farine du pain vient du blé.
 cabrito;chevreau, cabri;Na Páscoa comemos cabrito.;À Pâques, nous mangeons du chevreau.
 fugir;fuir, s'enfuir;O gato tentou fugir.;Le chat a essayé de s'enfuir.
-incêndio;incendie;O incêndio foi apagado.;L'incendie a été éteint.
+incêndio;incendie;Os bombeiros apagaram o incêndio.;Les pompiers ont éteint l'incendie.
 apaziguar;apaiser;Tentou apaziguar os ânimos.;Il a essayé d'apaiser les esprits.
-ira;colère, courroux;A ira dele assusta.;Sa colère fait peur.
+ira;colère, courroux;A ira é um dos sete pecados capitais.;La colère est l'un des sept péchés capitaux.
 liderança;commandement, leadership;A liderança dela uniu a equipa.;Son leadership a uni l'équipe.
 praxe;bizutage;A praxe começa em setembro na universidade.;Le bizutage commence en septembre à l'université.
 caloiro;bizut;O caloiro ainda não conhece ninguém.;Le bizut ne connaît encore personne.
@@ -2247,7 +2247,7 @@ arco-íris;arc-en-ciel;Apareceu um arco-íris depois da chuva.;Un arc-en-ciel es
 chuviscar;bruiner, crachiner;Começou a chuviscar.;Il s'est mis à bruiner.
 aliás;d'ailleurs, en fait;Gosto dele, aliás, gosto muito.;Je l'aime bien, d'ailleurs je l'aime beaucoup.
 brilhar;briller;As estrelas começam a brilhar.;Les étoiles commencent à briller.
-cadeia;chaîne, prison;O ladrão foi para a cadeia.;Le voleur est allé en prison.
+cadeia;chaîne;O leão está no topo da cadeia alimentar.;Le lion est au sommet de la chaîne alimentaire.
 traição;trahison;Ele nunca perdoou a traição.;Il n'a jamais pardonné la trahison.
 eis;voici;Eis o resultado do nosso trabalho.;Voici le résultat de notre travail.
 superar;surmonter, surpasser;Ela conseguiu superar o medo.;Elle a réussi à surmonter sa peur.
@@ -3249,3 +3249,19 @@ papel;rôle;Ela tem o papel principal no filme.;Elle a le rôle principal dans l
 local;local, locale;O jornal local fala do incêndio.;Le journal local parle de l'incendie.
 capital;capital;A empresa aumentou o seu capital.;L'entreprise a augmenté son capital.
 serra;montagne;Passámos o fim de semana na serra.;Nous avons passé le week-end à la montagne.
+montar;monter, assembler;Vamos montar a cavalo.;Nous allons monter à cheval.
+contar;compter;O menino já sabe contar até dez.;Le garçon sait déjà compter jusqu'à dix.
+real;royal;A família real vive no palácio.;La famille royale vit au palais.
+metro;métro;Apanho o metro na estação ao lado de casa.;Je prends le métro à la station à côté de chez moi.
+quarto;quatrième;Moro no quarto andar.;J'habite au quatrième étage.
+quarto;quart;São três e um quarto.;Il est trois heures et quart.
+oficial;officier;O oficial deu ordens aos soldados.;L'officier a donné des ordres aux soldats.
+festival;festival;O festival de cinema de Cannes é em maio.;Le festival de cinéma de Cannes a lieu en mai.
+estação;saison;A primavera é a estação das flores.;Le printemps est la saison des fleurs.
+segundo;deuxième, second;Ele ficou em segundo lugar, logo atrás do vencedor.;Il est arrivé à la deuxième place, juste derrière le vainqueur.
+segundo;seconde;O atleta correu cem metros em dez segundos.;L'athlète a couru cent mètres en dix secondes.
+pelos;poils;O gato deixa pelos no sofá.;Le chat laisse des poils sur le canapé.
+partir;casser;Cuidado, vais partir o copo!;Attention, tu vas casser le verre !
+andar;marcher;O bebé já sabe andar.;Le bébé sait déjà marcher.
+lembrar-se de;se souvenir de;Não consigo lembrar-me do nome dele.;Je n'arrive pas à me souvenir de son nom.
+dado;donnée;Falta um dado no formulário, a data de nascimento.;Il manque une donnée dans le formulaire, la date de naissance.
