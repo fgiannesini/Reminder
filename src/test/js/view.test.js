@@ -52,7 +52,6 @@ describe('view', () => {
             expect(view.getWord()).toBe('dog');
             expect(view.getProposedTranslation()).toBe('');
             expect(byId('result-feedback').style.visibility).toBe('hidden');
-            expect(byId('result-feedback').style.opacity).toBe('0');
             expect(byId('result-feedback').classList.contains('matched')).toBe(false);
             expect(document.activeElement).toBe(byId('translation-input'));
         });
@@ -73,14 +72,6 @@ describe('view', () => {
             view.showWord('champignon', false, progress, null);
 
             expect(wordExample().parentElement.hidden).toBe(true);
-        });
-
-        it('keeps the previous sentence in the row while it closes', () => {
-            view.showWord('champignon', false, progress, 'J’ai un champignon.');
-
-            view.showWord('chien', false, progress, null);
-
-            expect(wordExample().textContent).toBe('J’ai un champignon.');
         });
 
         it('shows the sentence of the translation with the feedback only', () => {
@@ -168,7 +159,6 @@ describe('view', () => {
 
             expect(view.isAnswerChecked()).toBe(true);
             expect(byId('result-feedback').style.visibility).toBe('visible');
-            expect(byId('result-feedback').style.opacity).toBe('1');
             expect(byId('result-feedback').classList.contains(cssClass)).toBe(true);
         });
 

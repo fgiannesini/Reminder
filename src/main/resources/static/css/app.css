@@ -11,55 +11,8 @@ button[hidden],
     display: none !important;
 }
 
-:root {
-    interpolate-size: allow-keywords;
-}
-
-#word-progress,
 #result-feedback {
-    transition: opacity var(--speed3), visibility var(--speed3), background-color var(--speed3), border-color var(--speed3);
-}
-
-.row,
-button.circle.transparent,
-#error-span {
-    transition: opacity var(--speed3), display var(--speed3) allow-discrete;
-}
-
-footer button {
-    transition: opacity var(--speed3), transform var(--speed3), border-radius var(--speed2), padding var(--speed3);
-}
-
-#word-example-row {
-    min-block-size: 2.5rem;
-    overflow: clip;
-    transition: height var(--speed3), min-block-size var(--speed3), margin var(--speed3), opacity var(--speed3), display var(--speed3) allow-discrete;
-}
-
-.row[hidden],
-button.circle.transparent[hidden] {
-    opacity: 0;
-}
-
-#word-example-row[hidden] {
-    height: 0;
-    min-block-size: 0;
-    margin-block-start: 0;
-}
-
-@starting-style {
-    .row,
-    button.circle.transparent,
-    #error-span,
-    footer button {
-        opacity: 0;
-    }
-
-    #word-example-row {
-        height: 0;
-        min-block-size: 0;
-        margin-block-start: 0;
-    }
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 /* Feedback states: semantic colours that stay readable in light and dark themes */
@@ -131,16 +84,21 @@ button.loading {
 }
 
 /* Short viewport (phone with the keyboard open): drop the header so the sticky footer stays below the input */
-main > nav {
-    overflow: clip;
-    transition: height var(--speed3), margin var(--speed3), opacity var(--speed3), visibility var(--speed3);
+/* Accordion: Firefox cannot animate to height auto, but it can animate grid rows */
+#header {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--speed3), opacity var(--speed3), visibility var(--speed3);
+}
+
+#header > nav {
+    min-block-size: 0;
+    overflow: hidden;
 }
 
 @media (max-height: 500px) {
-    /* Beer's nav rules are more specific */
-    main > nav {
-        height: 0;
-        margin-block: 0 !important;
+    #header {
+        grid-template-rows: 0fr;
         opacity: 0;
         visibility: hidden;
     }
