@@ -1,6 +1,7 @@
 package com.fgiannesini.web;
 
 import com.fgiannesini.*;
+import com.fgiannesini.original.OriginalDictionary;
 import com.fgiannesini.storage.StorageHandler;
 import com.fgiannesini.web.storage.WordRepository;
 import jakarta.persistence.EntityManagerFactory;
@@ -39,11 +40,14 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
     @Autowired
     private Dictionary dictionary;
 
+    @Autowired
+    private OriginalDictionary originalDictionary;
+
     // The server commits in its own thread, a test transaction would not roll it back: restore the seed by hand
     @AfterEach
     void restoreDatabase() throws IOException {
         wordRepository.deleteAll();
-        dictionary.load(new ReminderConfigurationForTest().originalDictionary().load());
+        dictionary.load(originalDictionary.load());
     }
 
     @ParameterizedTest
@@ -140,10 +144,7 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
     }
 
     private long idOf(String wordToLearn) {
-        return storageHandler.loadCards().stream()
-                .filter(card -> card.key().wordToLearn().equals(wordToLearn))
-                .findFirst().orElseThrow()
-                .id();
+        return TestContainerIntegrationTest.idOf(storageHandler, wordToLearn);
     }
 
     private void givenOnlyWord(Word word) {

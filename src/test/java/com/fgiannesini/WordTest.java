@@ -109,40 +109,26 @@ class WordTest {
 
     @Test
     void should_be_in_learning_phase_when_not_checked() {
-        Word word = new Word("ou seja", "c'est à dire", 0, new SmRepetition(null, 0, 2.5f, 1));
+        Word word = new Word("ou seja", "c'est à dire", 0, SmRepetition.DEFAULT);
         Assertions.assertTrue(word.isLearningPhase());
     }
 
     @Test
     void should_not_be_in_learning_phase_when_checked_enough() {
-        Word word = new Word("ou seja", "c'est à dire", 3, new SmRepetition(null, 0, 2.5f, 1));
+        Word word = new Word("ou seja", "c'est à dire", 3, SmRepetition.DEFAULT);
         Assertions.assertFalse(word.isLearningPhase());
     }
 
     @Test
-    void should_reset_in_learning_phase() {
-        Word word = new Word("ou seja", "c'est à dire", 1, new SmRepetition(null, 0, 2.5f, 1));
-        Word actual = word.reset();
-        Assertions.assertEquals(new Word("ou seja", "c'est à dire", 0, new SmRepetition(null, 0, 2.5f, 1)), actual);
-    }
-
-    @Test
-    void should_not_reset_in_review_phase() {
-        Word word = new Word("ou seja", "c'est à dire", 3, new SmRepetition(LocalDateTime.now(), 1, 2.5f, 3));
-        Word actual = word.reset();
-        Assertions.assertSame(word, actual);
-    }
-
-    @Test
     void should_check_a_not_learned_word() {
-        Word word = new Word("ou seja", "c'est à dire", 1, new SmRepetition(null, 0, 2.5f, 1));
+        Word word = new Word("ou seja", "c'est à dire", 1, SmRepetition.DEFAULT);
         Word actual = word.checked(5, LocalDateTime.now());
-        Assertions.assertEquals(new Word("ou seja", "c'est à dire", 2, new SmRepetition(null, 0, 2.5f, 1)), actual);
+        Assertions.assertEquals(new Word("ou seja", "c'est à dire", 2, SmRepetition.DEFAULT), actual);
     }
 
     @Test
     void should_graduate_word_on_third_matched_check() {
-        Word word = new Word("ou seja", "c'est à dire", 2, new SmRepetition(null, 0, 2.5f, 1));
+        Word word = new Word("ou seja", "c'est à dire", 2, SmRepetition.DEFAULT);
         var learnedMoment = LocalDateTime.now();
         Word actual = word.checked(5, learnedMoment);
         Assertions.assertEquals(new Word("ou seja", "c'est à dire", 3, new SmRepetition(learnedMoment.plusDays(1), 1, 2.6f, 1)), actual);
@@ -150,7 +136,7 @@ class WordTest {
 
     @Test
     void should_graduate_word_on_third_closed_check_with_lower_ef() {
-        Word word = new Word("ou seja", "c'est à dire", 2, new SmRepetition(null, 0, 2.5f, 1));
+        Word word = new Word("ou seja", "c'est à dire", 2, SmRepetition.DEFAULT);
         var learnedMoment = LocalDateTime.now();
         Word actual = word.checked(3, learnedMoment);
         Assertions.assertEquals(new Word("ou seja", "c'est à dire", 3, new SmRepetition(learnedMoment.plusDays(1), 1, 2.36f, 1)), actual);
@@ -198,14 +184,14 @@ class WordTest {
 
     @Test
     void should_respond_matched_increments_count_in_learning_phase() {
-        Word word = new Word("ou seja", "c'est à dire", 1, new SmRepetition(null, 0, 2.5f, 1));
+        Word word = new Word("ou seja", "c'est à dire", 1, SmRepetition.DEFAULT);
         Word actual = word.respond(Matching.MATCHED, LocalDateTime.now());
         Assertions.assertEquals(2, actual.checkedCount());
     }
 
     @Test
     void should_respond_closed_increments_count_in_learning_phase() {
-        Word word = new Word("ou seja", "c'est à dire", 1, new SmRepetition(null, 0, 2.5f, 1));
+        Word word = new Word("ou seja", "c'est à dire", 1, SmRepetition.DEFAULT);
         Word actual = word.respond(Matching.CLOSED, LocalDateTime.now());
         Assertions.assertEquals(2, actual.checkedCount());
     }
@@ -221,7 +207,7 @@ class WordTest {
 
     @Test
     void should_respond_not_matched_resets_count_in_learning_phase() {
-        Word word = new Word("ou seja", "c'est à dire", 2, new SmRepetition(null, 0, 2.5f, 1));
+        Word word = new Word("ou seja", "c'est à dire", 2, SmRepetition.DEFAULT);
         Word actual = word.respond(Matching.NOT_MATCHED, LocalDateTime.now());
         Assertions.assertEquals(0, actual.checkedCount());
     }

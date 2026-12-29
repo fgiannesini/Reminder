@@ -47,7 +47,9 @@ public class DatabaseStorageHandler implements StorageHandler {
 
     @Override
     public void update(Word word) {
-        wordRepository.save(WordDao.fromWord(word));
+        var sm = word.smRepetition();
+        wordRepository.updateProgress(word.id(), word.checkedCount(), sm.nextReview(), sm.repetitions(),
+                sm.easeFactor(), sm.intervalDays());
     }
 
     @Override

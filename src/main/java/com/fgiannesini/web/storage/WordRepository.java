@@ -31,6 +31,18 @@ public interface WordRepository extends JpaRepository<WordDao, Long> {
     @Query("DELETE FROM WordDao w WHERE w.id IN :ids")
     void deleteByIdIn(@Param("ids") Collection<Long> ids);
 
+    @Transactional
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("""
+            UPDATE WordDao w
+            SET w.checkedCount = :checkedCount, w.nextReview = :nextReview, w.smRepetitions = :smRepetitions,
+                w.easeFactor = :easeFactor, w.intervalDays = :intervalDays
+            WHERE w.id = :id
+            """)
+    void updateProgress(@Param("id") long id, @Param("checkedCount") int checkedCount,
+                        @Param("nextReview") LocalDateTime nextReview, @Param("smRepetitions") int smRepetitions,
+                        @Param("easeFactor") float easeFactor, @Param("intervalDays") int intervalDays);
+
     List<WordCardProjection> findAllProjectedBy();
 
     long countByNextReviewIsNull();

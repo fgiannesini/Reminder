@@ -1,5 +1,6 @@
 package com.fgiannesini;
 
+import com.fgiannesini.storage.StorageHandler;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -13,10 +14,14 @@ class DictionaryTest {
         return new Word(wordToLearn, translation, 0, SmRepetition.DEFAULT, false);
     }
 
+    private static Dictionary dictionaryOn(StorageHandler storageHandler) {
+        return new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+    }
+
     @Test
     void should_create_and_store_all_words_if_not_existing() {
         var storageHandler = new MemoryStorageHandler();
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
         dictionary.load(List.of(new Word("ao inves, em vez de", "au lieu de"), new Word("ou seja", "c'est à dire")));
 
         var expected = List.of(new Word("ao inves, em vez de", "au lieu de"), inverse("au lieu de", "ao inves, em vez de"), new Word("ou seja", "c'est à dire"), inverse("c'est à dire", "ou seja"));
@@ -27,7 +32,7 @@ class DictionaryTest {
     @Test
     void should_flag_original_words_as_portuguese_and_their_duplicates_as_not() {
         var storageHandler = new MemoryStorageHandler();
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
         dictionary.load(List.of(new Word("ou seja", "c'est à dire")));
 
         var words = storageHandler.getWords();
@@ -40,7 +45,7 @@ class DictionaryTest {
     @Test
     void should_not_flag_a_french_translation_as_portuguese_when_it_is_also_a_portuguese_headword() {
         var storageHandler = new MemoryStorageHandler();
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
         dictionary.load(List.of(new Word("local", "lieu"), new Word("sítio", "local")));
 
         var sitio = storageHandler.getWords().stream()
@@ -51,20 +56,20 @@ class DictionaryTest {
 
     @Test
     void should_synchronize_words() {
-        var storageHandler = new MemoryStorageHandler(new Word("ao inves, em vez de", "au lieu de", 1, new SmRepetition(null, 0, 2.5f, 1)), new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1), false), new Word("acender", "allumer", 0, new SmRepetition(null, 1, 2.5f, 1)), new Word("allumer", "acender", 0, new SmRepetition(null, 1, 2.5f, 1), false));
+        var storageHandler = new MemoryStorageHandler(new Word("ao inves, em vez de", "au lieu de", 1, SmRepetition.DEFAULT), new Word("au lieu de", "ao inves, em vez de", 2, SmRepetition.DEFAULT, false), new Word("acender", "allumer", 0, new SmRepetition(null, 1, 2.5f, 1)), new Word("allumer", "acender", 0, new SmRepetition(null, 1, 2.5f, 1), false));
 
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
 
         dictionary.load(List.of(new Word("ao inves, em vez de", "au lieu de"), new Word("ou seja", "c'est à dire")));
 
-        var expected = List.of(new Word("ao inves, em vez de", "au lieu de", 1, new SmRepetition(null, 0, 2.5f, 1)), new Word("au lieu de", "ao inves, em vez de", 2, new SmRepetition(null, 0, 2.5f, 1), false), new Word("ou seja", "c'est à dire", 0, new SmRepetition(null, 0, 2.5f, 1)), new Word("c'est à dire", "ou seja", 0, new SmRepetition(null, 0, 2.5f, 1), false));
+        var expected = List.of(new Word("ao inves, em vez de", "au lieu de", 1, SmRepetition.DEFAULT), new Word("au lieu de", "ao inves, em vez de", 2, SmRepetition.DEFAULT, false), new Word("ou seja", "c'est à dire", 0, SmRepetition.DEFAULT), new Word("c'est à dire", "ou seja", 0, SmRepetition.DEFAULT, false));
         Assertions.assertEquals(expected, storageHandler.getWords());
     }
 
     @Test
     void should_keep_a_word_whose_translation_changed() {
         var storageHandler = new MemoryStorageHandler(new Word("casa", "maison"), inverse("maison", "casa"));
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
 
         dictionary.load(List.of(new Word("casa", "demeure")));
 
@@ -74,7 +79,7 @@ class DictionaryTest {
     @Test
     void should_update_the_example_of_an_existing_word_without_losing_its_progress() {
         var storageHandler = new MemoryStorageHandler(new Word("casa", "maison", 2, SmRepetition.DEFAULT));
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
         var example = new Example("A casa é azul.", "La maison est bleue.");
 
         dictionary.load(List.of(new Word("casa", "maison").withExample(example)));
@@ -88,7 +93,7 @@ class DictionaryTest {
     @Test
     void should_keep_a_card_for_each_meaning_of_a_word() {
         var storageHandler = new MemoryStorageHandler();
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
 
         dictionary.load(List.of(new Word("fungo", "champignon"), new Word("cogumelo", "champignon")));
 
@@ -100,7 +105,7 @@ class DictionaryTest {
 
     @Test
     void should_get_next_word() {
-        var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(), new RecentWordsWindow());
+        var dictionary = dictionaryOn(new MemoryStorageHandler());
         dictionary.load(List.of(new Word("desligar", "éteindre"), new Word("acender", "allumer")));
 
         Assertions.assertEquals(new Word("desligar", "éteindre"), dictionary.next());
@@ -111,10 +116,10 @@ class DictionaryTest {
 
     @Test
     void should_pick_the_next_word_among_the_five_first_candidates() {
-        var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(
+        var dictionary = dictionaryOn(new MemoryStorageHandler(
                 new Word("um", "un"), new Word("dois", "deux"), new Word("três", "trois"),
                 new Word("quatro", "quatre"), new Word("cinco", "cinq"), new Word("seis", "six")
-        ), new RecentWordsWindow());
+        ));
 
         // NextGenerator walks through the candidates one after the other
         var picked = Stream.generate(dictionary::next).limit(6).map(Word::wordToLearn).toList();
@@ -124,12 +129,10 @@ class DictionaryTest {
 
     @Test
     void should_not_return_inverse_of_recently_seen_word_when_other_words_available() {
-        var dictionary = new Dictionary(new NextGenerator(),
-                new MemoryStorageHandler(
-                        new Word("desligar", "éteindre"),
-                        new Word("éteindre", "desligar"),
-                        new Word("acender", "allumer")),
-                new RecentWordsWindow());
+        var dictionary = dictionaryOn(new MemoryStorageHandler(
+                new Word("desligar", "éteindre"),
+                new Word("éteindre", "desligar"),
+                new Word("acender", "allumer")));
 
         dictionary.next();
         var second = dictionary.next();
@@ -151,7 +154,7 @@ class DictionaryTest {
     @Test
     void should_check_and_store_the_updated_word() {
         var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre"));
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
 
         var result = dictionary.check(0, "eteindre", false);
 
@@ -163,7 +166,7 @@ class DictionaryTest {
     @Test
     void should_reset_learning_when_check_does_not_match() {
         var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre", 2, SmRepetition.DEFAULT));
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
 
         var result = dictionary.check(0, "autre", false);
 
@@ -175,7 +178,7 @@ class DictionaryTest {
     void should_not_store_anything_on_a_first_almost_matching_attempt() {
         var checkedTwice = new Word("desligar", "éteindre", 2, SmRepetition.DEFAULT);
         var storageHandler = new MemoryStorageHandler(checkedTwice);
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
 
         var result = dictionary.check(0, "éteindr", false);
 
@@ -186,7 +189,7 @@ class DictionaryTest {
     @Test
     void should_fail_a_second_almost_matching_attempt() {
         var storageHandler = new MemoryStorageHandler(new Word("desligar", "éteindre", 2, SmRepetition.DEFAULT));
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
 
         var result = dictionary.check(0, "éteindr", true);
 
@@ -198,7 +201,7 @@ class DictionaryTest {
     @Test
     void should_create_single_entry_when_word_equals_translation() {
         var storageHandler = new MemoryStorageHandler();
-        var dictionary = new Dictionary(new NextGenerator(), storageHandler, new RecentWordsWindow());
+        var dictionary = dictionaryOn(storageHandler);
         dictionary.load(List.of(new Word("volume", "volume")));
 
         Assertions.assertEquals(List.of(new Word("volume", "volume")), storageHandler.getWords());
@@ -206,7 +209,7 @@ class DictionaryTest {
 
     @Test
     void should_throw_exception_when_no_eligible_words() {
-        var dictionary = new Dictionary(new NextGenerator(), new MemoryStorageHandler(), new RecentWordsWindow());
+        var dictionary = dictionaryOn(new MemoryStorageHandler());
         Assertions.assertThrows(NoSuchElementException.class, dictionary::next);
     }
 

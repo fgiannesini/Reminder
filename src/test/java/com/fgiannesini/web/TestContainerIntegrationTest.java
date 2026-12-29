@@ -1,5 +1,6 @@
 package com.fgiannesini.web;
 
+import com.fgiannesini.storage.StorageHandler;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.test.context.ContextConfiguration;
@@ -15,4 +16,11 @@ public interface TestContainerIntegrationTest {
     @Container
     @ServiceConnection
     PostgreSQLContainer postgreSQLContainer = new PostgreSQLContainer("postgres");
+
+    static long idOf(StorageHandler storageHandler, String wordToLearn) {
+        return storageHandler.loadCards().stream()
+                .filter(card -> card.key().wordToLearn().equals(wordToLearn))
+                .findFirst().orElseThrow()
+                .id();
+    }
 }

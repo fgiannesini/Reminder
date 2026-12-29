@@ -89,13 +89,6 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
                 smRepetition.intervalDays());
     }
 
-    public Word reset() {
-        if (isLearningPhase()) {
-            return withCheckedCount(0);
-        }
-        return this;
-    }
-
     public Word checked(int quality, LocalDateTime now) {
         if (!isLearningPhase()) return applySm(quality, now);
         var checkedWord = withCheckedCount(checkedCount + 1);
@@ -104,19 +97,16 @@ public record Word(String wordToLearn, String translation, int checkedCount, SmR
     }
 
     private Word applySm(int quality, LocalDateTime now) {
-        return withSmRepetition(smRepetition.apply(quality, now));
+        return new Word(wordToLearn, translation, checkedCount, smRepetition.apply(quality, now), wordToLearnPortuguese,
+                example, id);
     }
 
     private Word withCheckedCount(int newCheckedCount) {
         return new Word(wordToLearn, translation, newCheckedCount, smRepetition, wordToLearnPortuguese, example, id);
     }
 
-    private Word withSmRepetition(SmRepetition newSmRepetition) {
-        return new Word(wordToLearn, translation, checkedCount, newSmRepetition, wordToLearnPortuguese, example, id);
-    }
-
     public Word respond(Matching matching, LocalDateTime now) {
-        if (matching.quality() < SmRepetition.PASSING_QUALITY && isLearningPhase()) return reset();
+        if (matching.quality() < SmRepetition.PASSING_QUALITY && isLearningPhase()) return withCheckedCount(0);
         return checked(matching.quality(), now);
     }
 

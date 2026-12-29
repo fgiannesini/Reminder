@@ -11,7 +11,7 @@ class SmRepetitionTest {
 
     @Test
     void should_apply_quality_5_on_first_review() {
-        var sm = new SmRepetition(null, 0, 2.5f, 1);
+        var sm = SmRepetition.DEFAULT;
         var now = LocalDateTime.now();
         var result = sm.apply(5, now);
         Assertions.assertEquals(new SmRepetition(now.plusDays(1), 1, 2.6f, 1), result);

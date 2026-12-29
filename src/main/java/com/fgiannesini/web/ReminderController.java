@@ -4,7 +4,6 @@ import com.fgiannesini.Dictionary;
 import com.fgiannesini.Matching;
 import com.fgiannesini.RemainingStats;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -25,8 +24,6 @@ public class ReminderController {
                 word.example().sentence());
     }
 
-    // One transaction around find + update: the entity stays managed, so save() does not re-SELECT it
-    @Transactional
     @PostMapping("/check")
     public TranslationResponseDto check(@RequestBody TranslationDto translation) {
         var result = dictionary.check(translation.id(), translation.proposedTranslation(),

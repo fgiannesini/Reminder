@@ -1,7 +1,6 @@
 package com.fgiannesini.web;
 
 import com.fgiannesini.original.CsvOriginalWord;
-import org.jspecify.annotations.Nullable;
 import org.springframework.aot.hint.MemberCategory;
 import org.springframework.aot.hint.RuntimeHints;
 import org.springframework.aot.hint.RuntimeHintsRegistrar;
@@ -14,7 +13,7 @@ public class NativeHints {
 
     static class Registrar implements RuntimeHintsRegistrar {
         @Override
-        public void registerHints(RuntimeHints hints, @Nullable ClassLoader classLoader) {
+        public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
             hints.resources().registerPattern("dictionary.csv");
             hints.resources().registerPattern("static/**");
             // Spring Data reads the bytecode of a projection interface to find its properties

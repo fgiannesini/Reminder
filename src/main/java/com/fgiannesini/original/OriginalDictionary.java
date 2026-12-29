@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public class OriginalDictionary {
 
@@ -25,10 +24,16 @@ public class OriginalDictionary {
     }
 
     public List<Word> load() throws IOException {
-        return readCsvFile(csvUrl)
-                .stream()
-                .map(CsvOriginalWord::toWord)
-                .toList();
+        try (Reader reader = new InputStreamReader(csvUrl.openStream(), StandardCharsets.UTF_8)) {
+            CsvToBean<CsvOriginalWord> cb = new CsvToBeanBuilder<CsvOriginalWord>(reader)
+                    .withType(CsvOriginalWord.class)
+                    .withSeparator(';')
+                    .build();
+            return cb.parse()
+                    .stream()
+                    .map(CsvOriginalWord::toWord)
+                    .toList();
+        }
     }
 
     public Map<String, List<Word>> findDuplicates(List<Word> words) {
@@ -39,19 +44,8 @@ public class OriginalDictionary {
                 groups.computeIfAbsent(word.translation(), key -> new ArrayList<>()).add(word);
             }
         }
-        return groups.entrySet().stream()
-                .filter(e -> e.getValue().size() > 1
-                        && e.getValue().stream().anyMatch(word -> word.example().equals(Example.NONE)))
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (a, b) -> a, LinkedHashMap::new));
-    }
-
-    private List<CsvOriginalWord> readCsvFile(URL url) throws IOException {
-        try (Reader reader = new InputStreamReader(url.openStream(), StandardCharsets.UTF_8)) {
-            CsvToBean<CsvOriginalWord> cb = new CsvToBeanBuilder<CsvOriginalWord>(reader)
-                    .withType(CsvOriginalWord.class)
-                    .withSeparator(';')
-                    .build();
-            return cb.parse();
-        }
+        groups.values().removeIf(cards -> cards.size() < 2
+                || cards.stream().noneMatch(card -> card.example().equals(Example.NONE)));
+        return groups;
     }
 }
