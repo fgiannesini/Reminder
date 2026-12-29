@@ -65,21 +65,10 @@ const submitTranslation = async () => {
     }
 };
 
-if (speaker.isSupported) {
-    view.enableSpeech();
-    view.onSpeakWord(() => speaker.speak(view.getWord()));
-    view.onSpeakTranslation(() => speaker.speak(view.getRealTranslation()));
-    view.onSpeakWordExample(() => speaker.speak(view.getWordExample()));
-    view.onSpeakTranslationExample(() => speaker.speak(view.getTranslationExample()));
-}
+if (speaker.isSupported) view.onSpeak(speaker.speak);
 
 view.onSubmit(submitTranslation);
 view.onNext(loadNextWord);
-view.onEnterOutsideInput(() => {
-    if (!view.isNextEnabled() || !view.isAnswerChecked()) return false;
-    loadNextWord();
-    return true;
-});
 
 // The placeholder is only shown on start, later refreshes replace the counts in place
 view.setStatsLoading();

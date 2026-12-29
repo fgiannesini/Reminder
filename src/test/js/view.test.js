@@ -49,7 +49,7 @@ describe('view', () => {
 
             view.showWord('dog', false, progress);
 
-            expect(view.getWord()).toBe('dog');
+            expect(byId('word-to-learn-span').textContent).toBe('dog');
             expect(view.getProposedTranslation()).toBe('');
             expect(byId('result-feedback').style.visibility).toBe('hidden');
             expect(byId('result-feedback').classList.contains('matched')).toBe(false);
@@ -95,7 +95,7 @@ describe('view', () => {
         });
 
         it('show only for Portuguese texts once enabled', () => {
-            view.enableSpeech();
+            view.onSpeak(vi.fn());
 
             view.showWord('cão', true, progress);
             expect(byId('speak-word-button').hidden).toBe(false);
@@ -105,7 +105,6 @@ describe('view', () => {
 
             view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'cão', translationPortuguese: true}));
             expect(byId('speak-translation-button').hidden).toBe(false);
-            expect(view.getRealTranslation()).toBe('cão');
 
             view.showWord('chien', false, progress);
             expect(byId('speak-translation-button').hidden).toBe(true);
@@ -114,7 +113,7 @@ describe('view', () => {
         it('show next to Portuguese sentences only', () => {
             const wordButton = () => byId('speak-word-example-button');
             const translationButton = () => byId('speak-translation-example-button');
-            view.enableSpeech();
+            view.onSpeak(vi.fn());
 
             view.showWord('cão', true, progress, 'O cão ladra.');
             expect(wordButton().hidden).toBe(false);
@@ -135,17 +134,20 @@ describe('view', () => {
             expect(translationButton().hidden).toBe(true);
         });
 
-        it('call their handlers on click', () => {
-            const onWord = vi.fn();
-            const onTranslation = vi.fn();
-            view.onSpeakWord(onWord);
-            view.onSpeakTranslation(onTranslation);
+        it('speak the text next to the clicked button', () => {
+            const speak = vi.fn();
+            view.onSpeak(speak);
+            view.showWord('cão', true, progress, 'O cão ladra.');
+            view.showFeedback(answer({
+                matching: 'MATCHED', realTranslation: 'gato', translationExample: 'O gato mia.',
+            }));
 
             byId('speak-word-button').click();
             byId('speak-translation-button').click();
+            byId('speak-word-example-button').click();
+            byId('speak-translation-example-button').click();
 
-            expect(onWord).toHaveBeenCalledTimes(1);
-            expect(onTranslation).toHaveBeenCalledTimes(1);
+            expect(speak.mock.calls).toEqual([['cão'], ['gato'], ['O cão ladra.'], ['O gato mia.']]);
         });
     });
 
@@ -157,7 +159,7 @@ describe('view', () => {
         ])('applies the %s style', (matching, cssClass) => {
             view.showFeedback(answer({matching, realTranslation: 'chien'}));
 
-            expect(view.isAnswerChecked()).toBe(true);
+            expect(byId('next-button').hidden).toBe(false);
             expect(byId('result-feedback').style.visibility).toBe('visible');
             expect(byId('result-feedback').classList.contains(cssClass)).toBe(true);
         });
@@ -202,7 +204,7 @@ describe('view', () => {
 
     describe('showRetry', () => {
         it('asks to check the spelling and keeps the answer editable', () => {
-            view.enableSpeech();
+            view.onSpeak(vi.fn());
             view.showWord('dog', false, progress);
             byId('translation-input').value = 'chein';
             view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'chien', translationPortuguese: true}));
@@ -215,7 +217,7 @@ describe('view', () => {
             expect(byId('progress-message').textContent).toBe('');
             expect(byId('speak-translation-button').hidden).toBe(true);
             expect(byId('submit-button').hidden).toBe(false);
-            expect(view.isAnswerChecked()).toBe(false);
+            expect(byId('next-button').hidden).toBe(true);
             expect(view.getProposedTranslation()).toBe('chein');
         });
 
@@ -252,11 +254,11 @@ describe('view', () => {
 
         it('disables the next button while loading', () => {
             view.setNextLoading(true);
-            expect(view.isNextEnabled()).toBe(false);
+            expect(byId('next-button').disabled).toBe(true);
             expect(byId('next-button').classList.contains('loading')).toBe(true);
 
             view.setNextLoading(false);
-            expect(view.isNextEnabled()).toBe(true);
+            expect(byId('next-button').disabled).toBe(false);
         });
 
         it('disables the input', () => {
@@ -302,10 +304,10 @@ describe('view', () => {
             expect(handler).toHaveBeenCalledTimes(1);
         });
 
-        it('calls the Enter handler outside the input and prevents default when it returns true', () => {
-            const handler = vi.fn().mockReturnValue(true);
-            view.onEnterOutsideInput(handler);
-            byId('next-button').focus();
+        it('calls onNext on Enter outside the input once the answer is checked', () => {
+            const handler = vi.fn();
+            view.onNext(handler);
+            view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'chien'}));
             const event = keydown('Enter');
 
             document.dispatchEvent(event);
@@ -314,12 +316,23 @@ describe('view', () => {
             expect(event.defaultPrevented).toBe(true);
         });
 
-        it('does not call the Enter handler while the input is focused', () => {
+        it.each([
+            ['the answer is not checked', () => {
+            }],
+            ['the next word is loading', () => {
+                view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'chien'}));
+                view.setNextLoading(true);
+            }],
+            ['the input is focused', () => {
+                view.showFeedback(answer({matching: 'MATCHED', realTranslation: 'chien'}));
+                byId('translation-input').focus();
+            }],
+        ])('ignores Enter when %s', (_, arrange) => {
             const handler = vi.fn();
-            view.onEnterOutsideInput(handler);
-            byId('translation-input').focus();
+            view.onNext(handler);
+            arrange();
 
-            byId('translation-input').dispatchEvent(keydown('Enter'));
+            document.dispatchEvent(keydown('Enter'));
 
             expect(handler).not.toHaveBeenCalled();
         });
