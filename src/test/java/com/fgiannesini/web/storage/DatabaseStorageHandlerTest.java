@@ -240,6 +240,17 @@ class DatabaseStorageHandlerTest implements TestContainerIntegrationTest {
         Assertions.assertEquals(1, actual);
     }
 
+    @Test
+    @Transactional
+    void should_count_a_word_with_reset_progress_as_to_confirm() {
+        var resetRepetition = new SmRepetition(LocalDateTime.of(2024, 7, 3, 13, 18, 0), 0, 2.3f, 1);
+        storageHandler.update(stored(new Word("ou seja", "c'est à dire", 3, resetRepetition)));
+
+        var actual = storageHandler.getRemainingWordsCountToConfirm();
+
+        Assertions.assertEquals(1, actual);
+    }
+
     private long idOf(String wordToLearn) {
         return TestContainerIntegrationTest.idOf(storageHandler, wordToLearn);
     }
