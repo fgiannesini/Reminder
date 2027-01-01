@@ -70,8 +70,9 @@ describe('API contract shared with the backend tests', () => {
         expect(byId('real-translation-span').textContent).toBe(checkResponse.realTranslation);
         expect(byId('translation-example').textContent).toBe(checkResponse.translationExample);
         expect(byId('result-feedback').classList.contains('not-matched')).toBe(true);
+        expect(byId('word-progress-label').textContent).toBe('Révision');
         expect(byId('word-progress-count').textContent).toBe('0/8');
         expect(byId('progress-message').textContent).toBe('Progression remise à zéro, à revoir demain');
-        expect(spoken.at(-1)).toBe(checkResponse.realTranslation);
+        expect(spoken).toEqual([nextWord.value, checkResponse.realTranslation]);
     });
 });
