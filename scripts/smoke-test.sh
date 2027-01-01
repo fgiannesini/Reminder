@@ -46,14 +46,17 @@ get /vendor/beer.min.css >/dev/null
 
 word=$(get /reminder/word/next)
 echo "next: $word"
-echo "$word" | jq -e '.id and .value and .progress.phase' >/dev/null
+id=$(grep -oE '"id":[0-9]+' <<<"$word" | cut -d: -f2)
+grep -q '"value":"' <<<"$word"
+grep -q '"phase":"' <<<"$word"
 
 answer=$(curl --fail --silent --show-error -H 'Content-Type: application/json' \
-  -d "$(echo "$word" | jq -c '{id, proposedTranslation: "zzz", secondAttempt: false}')" \
+  -d "{\"id\":$id,\"proposedTranslation\":\"zzz\",\"secondAttempt\":false}" \
   "$base/reminder/word/check")
 echo "check: $answer"
-echo "$answer" | jq -e '.matching == "NOT_MATCHED" and .realTranslation != null' >/dev/null
+grep -q '"matching":"NOT_MATCHED"' <<<"$answer"
+grep -q '"realTranslation":"' <<<"$answer"
 
-get /reminder/word/remaining | jq -e '.countToLearn > 0' >/dev/null
+get /reminder/word/remaining | grep -qE '"countToLearn":[1-9]'
 
 echo "Smoke test passed"
