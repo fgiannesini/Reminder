@@ -13,9 +13,16 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.MediaType;
+import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.servlet.client.RestTestClient;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDateTime;
 import java.util.List;
 
 
@@ -141,6 +148,58 @@ public class ReminderControllerIntegrationTest implements TestContainerIntegrati
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(RemainingStats.class).isEqualTo(new RemainingStats(4, 0));
+    }
+
+    @Test
+    public void Should_honour_the_contract_of_the_next_word() throws IOException {
+        givenOnlyWord(new Word("ou seja", "c'est à dire", 3, new SmRepetition(null, 2, 2.5f, 6), true)
+                .withExample(new Example(PORTUGUESE_SENTENCE, FRENCH_SENTENCE)));
+
+        restTestClient
+                .get().uri("/reminder/word/next")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody().json(contractWithId("next.json", idOf("ou seja")), JsonCompareMode.STRICT);
+    }
+
+    @Test
+    public void Should_honour_the_contract_of_a_translation_check() throws IOException {
+        givenOnlyWord(new Word("c'est à dire", "ou seja", 3, new SmRepetition(null, 2, 2.5f, 6), false)
+                .withExample(new Example(FRENCH_SENTENCE, PORTUGUESE_SENTENCE)));
+
+        restTestClient
+                .post().uri("/reminder/word/check")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(contractWithId("check-request.json", idOf("c'est à dire")))
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody().json(contract("check-response.json"), JsonCompareMode.STRICT);
+    }
+
+    @Test
+    public void Should_honour_the_contract_of_the_remaining_stats() throws IOException {
+        var nextReview = LocalDateTime.now();
+        wordRepository.deleteAll();
+        storageHandler.save(List.of(
+                new Word("obrigado", "merci"),
+                new Word("ou seja", "c'est à dire", 3, new SmRepetition(nextReview, 1, 2.5f, 1)),
+                new Word("bom dia", "bonjour", 3, new SmRepetition(nextReview, 2, 2.5f, 6))));
+
+        restTestClient
+                .get().uri("/reminder/word/remaining")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody().json(contract("remaining.json"), JsonCompareMode.STRICT);
+    }
+
+    private static String contract(String name) throws IOException {
+        return new ClassPathResource("contract/" + name).getContentAsString(StandardCharsets.UTF_8);
+    }
+
+    private static String contractWithId(String name, long id) throws IOException {
+        var mapper = JsonMapper.shared();
+        var node = (ObjectNode) mapper.readTree(contract(name));
+        return mapper.writeValueAsString(node.put("id", id));
     }
 
     private long idOf(String wordToLearn) {

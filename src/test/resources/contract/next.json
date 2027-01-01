@@ -1,0 +1,7 @@
+{
+  "id": 1,
+  "value": "ou seja",
+  "portuguese": true,
+  "progress": {"phase": "REVIEW", "step": 2, "total": 8, "intervalDays": 6},
+  "example": "Ou seja, está feito."
+}
