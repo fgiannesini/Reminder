@@ -10,8 +10,6 @@ spring-boot-starter-web = { module = "org.springframework.boot:spring-boot-start
 spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
 opencsv = { module = "com.opencsv:opencsv", version.ref = "opencsv" }
 commons-text = { module = "org.apache.commons:commons-text", version.ref = "commons-text" }
-spring-boot-test-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa-test" }
-spring-boot-test-restclient = { module = "org.springframework.boot:spring-boot-starter-restclient-test" }
 spring-boot-test-containers = { module = "org.springframework.boot:spring-boot-testcontainers" }
 spring-boot-test-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
 testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter" }

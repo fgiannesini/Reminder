@@ -36,8 +36,6 @@ dependencies {
     implementation(libs.opencsv)
     implementation(libs.commons.text)
 
-    testImplementation(libs.spring.boot.test.data.jpa)
-    testImplementation(libs.spring.boot.test.restclient)
     testImplementation(libs.spring.boot.test.containers)
     testImplementation(libs.spring.boot.test.webmvc)
     testImplementation(libs.testcontainers.junit.jupiter)
@@ -55,9 +53,6 @@ tasks {
             events("passed", "skipped", "failed")
             exceptionFormat = TestExceptionFormat.FULL
         }
-    }
-    withType<JavaCompile>().configureEach {
-        options.encoding = "UTF-8"
     }
     jacocoTestReport {
         dependsOn(test)
