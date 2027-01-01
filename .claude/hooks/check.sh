@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Stop hook: fast checks on uncommitted changes. Exit 2 sends the errors back to Claude.
-# Docker-based tests (./gradlew test) are left to CI.
+# Stop hook: tests for uncommitted changes. Exit 2 sends the errors back to Claude.
+# The Java tests need Docker: without it they are only compiled, and the user is told.
 
 # Already sent back once: let Claude stop, to avoid a loop.
 grep -q '"stop_hook_active": *true' && exit 0
@@ -14,16 +14,26 @@ changed() {
 run() {
   local output
   output=$("$@" 2>&1) && return
-  printf '%s failed:\n%s\n' "$*" "$(tail -n 40 <<<"$output")" >&2
+  printf '%s failed:\n%s\n' "$*" "$(grep -A 5 -E 'FAILED|error:' <<<"$output" | head -n 40)" >&2
+  printf '%s\n' "$(tail -n 20 <<<"$output")" >&2
   exit 2
 }
 
-if changed src/main/java src/test/java '*.gradle.kts' gradle; then
-  run ./gradlew compileJava compileTestJava -q
+warning=
+
+if changed src/main/java src/main/resources/application.yml src/main/resources/dictionary.csv \
+  src/test/java src/test/resources '*.gradle.kts' gradle gradle.properties; then
+  if docker info >/dev/null 2>&1; then
+    run ./gradlew test --console=plain
+  else
+    run ./gradlew compileJava compileTestJava --console=plain
+    warning='Docker est arrêté : les tests Java n’ont pas été lancés (rdctl start).'
+  fi
 fi
 
-if changed src/main/resources/static src/test/js package.json vitest.config.js; then
+if changed src/main/resources/static src/test/js src/test/resources/contract package.json package-lock.json vitest.config.js; then
   run npm test
 fi
 
+[ -n "$warning" ] && printf '{"systemMessage": "%s"}\n' "$warning"
 exit 0
