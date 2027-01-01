@@ -16,6 +16,9 @@ run() {
   output=$("$@" 2>&1) && return
   printf '%s failed:\n%s\n' "$*" "$(grep -A 5 -E 'FAILED|error:' <<<"$output" | head -n 40)" >&2
   printf '%s\n' "$(tail -n 20 <<<"$output")" >&2
+  if grep -qE 'Rule violated|exceed global threshold' <<<"$output"; then
+    printf 'Couverture en baisse : ajoute des tests, ne change pas le seuil sans l’accord de l’utilisateur.\n' >&2
+  fi
   exit 2
 }
 
@@ -24,7 +27,7 @@ warning=
 if changed src/main/java src/main/resources/application.yml src/main/resources/dictionary.csv \
   src/test/java src/test/resources '*.gradle.kts' gradle gradle.properties; then
   if docker info >/dev/null 2>&1; then
-    run ./gradlew test --console=plain
+    run ./gradlew check --console=plain
   else
     run ./gradlew compileJava compileTestJava --console=plain
     warning='Docker est arrêté : les tests Java n’ont pas été lancés (rdctl start).'

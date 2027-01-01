@@ -44,3 +44,4 @@ bin/
 
 ### Node ###
 node_modules/
+coverage/

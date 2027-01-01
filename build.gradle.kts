@@ -2,6 +2,7 @@ import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 
 plugins {
     java
+    jacoco
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
     alias(libs.plugins.graalvm.native)
@@ -57,5 +58,29 @@ tasks {
     }
     withType<JavaCompile>().configureEach {
         options.encoding = "UTF-8"
+    }
+    jacocoTestReport {
+        dependsOn(test)
+        reports { csv.required = true }
+    }
+    jacocoTestCoverageVerification {
+        dependsOn(jacocoTestReport)
+        violationRules {
+            rule {
+                limit {
+                    counter = "LINE"
+                    value = "MISSEDCOUNT"
+                    maximum = "15".toBigDecimal()
+                }
+                limit {
+                    counter = "BRANCH"
+                    value = "MISSEDCOUNT"
+                    maximum = "10".toBigDecimal()
+                }
+            }
+        }
+    }
+    check {
+        dependsOn(jacocoTestCoverageVerification)
     }
 }
