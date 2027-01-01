@@ -18,6 +18,9 @@ run() {
   printf '%s\n' "$(tail -n 20 <<<"$output")" >&2
   if grep -qE 'Rule violated|exceed global threshold' <<<"$output"; then
     printf 'Couverture en baisse : ajoute des tests, ne change pas le seuil sans l’accord de l’utilisateur.\n' >&2
+    [ "$1" = ./gradlew ] &&
+      awk -F, 'NR > 1 && $6 + $8 > 0 { printf "%s.%s : %d ligne(s), %d branche(s) non couverte(s)\n", $2, $3, $8, $6 }' \
+        build/reports/jacoco/test/jacocoTestReport.csv >&2
   fi
   exit 2
 }
